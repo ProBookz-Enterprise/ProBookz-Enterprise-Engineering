@@ -1,0 +1,9 @@
+id,role_task,phase,source_prior_extraction,pattern,decision,limitations
+REF-01,Operator bulk,P04,V2 00:50–02:55 E03/E07,Manual/grid/import/template,ADAPT,"Prior extraction; preserve sequence, not layout"
+REF-02,Manager/CFO,P04,V2.1 03:40–04:44.8 E15–17,Data pool and final approval,ADAPT,Policy and backend checks required
+REF-03,Owner financial position,P08,V2 00:00–00:25 E01–02,"Separate cards, rank and wrap",ADAPT/REJECT,Reject wrapping and unclear signs; reconcile
+REF-04,Customer statements,P08,"V3.1 01:20, 02:20 E28",Scope difference,ADAPT,Check common report population independently
+REF-05,Documents/portal,P07,"Source PB-SC18–22, PB-W15–19","Expiry, docs, portal",ADAPT,Privacy and gated extension
+REF-06,Admin/CMS,P10,Source PB-SC27–30,CMS and organization,ADAPT,Scope gate; no copied assets
+REF-07,Daily jobs,P04/P07,CALL untimed transcript,"Bulk, PRO, Hub",ADAPT,Confirm with owner
+REF-08,Original task-led fallback,P01–P12,Set 02 role contracts 24 Dec 2026,Original schematic,ADOPT,Concept only; actual images not reviewed this revision

@@ -1,0 +1,3 @@
+# P12 final gap and limitation reconciliation
+
+Use canonical GAP_REGISTER.csv across all phases. Pin accepted scope, instructions, final tested source SHA, runtime artifact and Repomix digest. For each issue disposition classify fixed with retest, duplicate, accepted nonblocking limitation, deferred or unresolved/blocking. High-impact correctness, data integrity or tenant-access concerns cannot be accepted as cosmetic. Record reviewer, affected release/tenant, owner, rationale and operational trigger. Link customer question dispositions and technical signoff separately from cutover and commercial go-live. Any correction beyond approved scope needs its own authorization.

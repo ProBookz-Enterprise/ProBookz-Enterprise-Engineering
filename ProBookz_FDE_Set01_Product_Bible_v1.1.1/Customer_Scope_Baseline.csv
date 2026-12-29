@@ -1,0 +1,6 @@
+decision_id,requirement,phase,capability,preservation_boundary,source,proposed_disposition,customer_decision,approved_boundary,exclusion_or_deferral_reason,delivery_impact,customer_approval_ref,ziyabo_approval_ref
+SC-01,PB-R07-06,P07,Extended customer portal,"Multi-account PRO access, scoped statements, document requests/uploads, tickets, invite/revoke",PB-SC22,PRESERVE_IN_INITIAL_RELEASE,OPEN,,,,,
+SC-02,PB-R07-07,P07,Website enquiries and WhatsApp follow-up,"Tenant enquiry queue, statuses, notes, export, manual WhatsApp link; no automated sending",PB-SC23,PRESERVE_IN_INITIAL_RELEASE,OPEN,,,,,
+SC-03,PB-R07-08,P07,Business Hub,"Provider directory, service guides, contacts; paid listing rules separately approved",CALL untimed; PB-R07-08,PRESERVE_IN_INITIAL_RELEASE,OPEN,,,,,
+SC-04,PB-R10-05,P10,English/Arabic website CMS,"Content, RTL preview, publication, selected organization and brand ownership",PB-SC27,PRESERVE_IN_INITIAL_RELEASE,OPEN,,,,,
+SC-05,PB-R10-06,P10,Cross-organization feedback and support,"Tenant feedback, scoped triage, audited read-only support; no cross-tenant mutation",PB-SC29; PB-SC30,PRESERVE_IN_INITIAL_RELEASE,OPEN,,,,,

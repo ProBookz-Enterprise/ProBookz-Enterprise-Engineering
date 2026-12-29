@@ -1,0 +1,6 @@
+id,task,metric,proposed_workload,legacy_baseline,approved_target,approval_ref,environment,fixture_sha,trial_1,trial_2,trial_3,median,tested_sha,evidence,status
+PERF-01,Manual keyboard entry,elapsed seconds and actions,representative batch,,,,,,,,,,,,NOT_RUN
+PERF-02,Paste/import,elapsed seconds,200 rows proposed,,,,,,,,,,,,NOT_RUN
+PERF-03,Validate and submit,elapsed seconds and response,200 mixed rows proposed,,,,,,,,,,,,NOT_RUN
+PERF-04,Correct and resume,elapsed seconds and errors,invalid/repeated rows,,,,,,,,,,,,NOT_RUN
+PERF-05,Replay,duplicate financial effects,same batch; mandatory zero duplicates,,,,,,,,,,,,NOT_RUN

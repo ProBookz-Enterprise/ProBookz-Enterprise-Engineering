@@ -1,0 +1,78 @@
+phase,requirement,validation,work_item,capability,status,tested_sha,fixture_version,observed_result,evidence_reference,review_disposition
+P00,PB-R00-01,PB-V00-01,P00-W01,Pin the source and document provenance,NOT_RUN,,,,,PENDING
+P00,PB-R00-02,PB-V00-02,P00-W02,Characterize the application,NOT_RUN,,,,,PENDING
+P00,PB-R00-03,PB-V00-03,P00-W03,Register parity and defects,NOT_RUN,,,,,PENDING
+P00,PB-R00-04,PB-V00-04,P00-W04,"Approve keep, repair or replace",NOT_RUN,,,,,PENDING
+P00,PB-R00-05,PB-V00-05,P00-W05,Reconcile customer evidence and source adoption decisions,NOT_RUN,,,,,PENDING
+P01,PB-R01-01,PB-V01-01,P01-W01,Verify auth and tenant membership,NOT_RUN,,,,,PENDING
+P01,PB-R01-02,PB-V01-02,P01-W02,Enforce plan and administrative scope,NOT_RUN,,,,,PENDING
+P01,PB-R01-03,PB-V01-03,P01-W03,Stabilize the shell and configuration,NOT_RUN,,,,,PENDING
+P01,PB-R01-04,PB-V01-04,P01-W04,Pin persistence and auditable foundations,NOT_RUN,,,,,PENDING
+P01,PB-R01-05,PB-V01-05,P01-W05,Original role-first shell and transition navigation,NOT_RUN,,,,,PENDING
+P01,PB-R01-06,PB-V01-06,P01-W06,Localization foundation,NOT_RUN,,,,,PENDING
+P02,PB-R02-01,PB-V02-01,P02-W01,Set up parties and role-owned master data,NOT_RUN,,,,,PENDING
+P02,PB-R02-02,PB-V02-02,P02-W02,Configure services and packages,NOT_RUN,,,,,PENDING
+P02,PB-R02-03,PB-V02-03,P02-W03,Initialize financial books,NOT_RUN,,,,,PENDING
+P02,PB-R02-04,PB-V02-04,P02-W04,Version operational policies,NOT_RUN,,,,,PENDING
+P02,PB-R02-05,PB-V02-05,P02-W05,Model customer/PRO hierarchies and independent service-agent relations,NOT_RUN,,,,,PENDING
+P02,PB-R02-06,PB-V02-06,P02-W06,"Version catalog, fee and commission rule selection",NOT_RUN,,,,,PENDING
+P02,PB-R02-07,PB-V02-07,P02-W07,Controlled opening balance workbench and settings,NOT_RUN,,,,,PENDING
+P03,PB-R03-01,PB-V03-01,P03-W01,Establish canonical monetary effects,NOT_RUN,,,,,PENDING
+P03,PB-R03-02,PB-V03-02,P03-W02,Prove payment source and agent cases,NOT_RUN,,,,,PENDING
+P03,PB-R03-03,PB-V03-03,P03-W03,Resolve recognition and tax policy,NOT_RUN,,,,,PENDING
+P03,PB-R03-04,PB-V03-04,P03-W04,"Characterize corrections, retries and state",NOT_RUN,,,,,PENDING
+P03,PB-R03-05,PB-V03-05,P03-W05,Expand independent financial decision matrix,NOT_RUN,,,,,PENDING
+P03,PB-R03-06,PB-V03-06,P03-W06,"Separate document, work, approval and recognition time",NOT_RUN,,,,,PENDING
+P04,PB-R04-01,PB-V04-01,P04-W01,Preserve sales and data entry routes,NOT_RUN,,,,,PENDING
+P04,PB-R04-02,PB-V04-02,P04-W02,Govern work and approval states,NOT_RUN,,,,,PENDING
+P04,PB-R04-03,PB-V04-03,P04-W03,Enforce credit and controlled overrides,NOT_RUN,,,,,PENDING
+P04,PB-R04-04,PB-V04-04,P04-W04,Verify invoice integrity and rendering,NOT_RUN,,,,,PENDING
+P04,PB-R04-05,PB-V04-05,P04-W05,High-productivity daily Bulk Entry workspace,NOT_RUN,,,,,PENDING
+P04,PB-R04-06,PB-V04-06,P04-W06,Maker/manager/CFO review and controlled locking,NOT_RUN,,,,,PENDING
+P04,PB-R04-07,PB-V04-07,P04-W07,"Quote, package, invoice line and work deadline journey",NOT_RUN,,,,,PENDING
+P05,PB-R05-01,PB-V05-01,P05-W01,Allocate customer payments,NOT_RUN,,,,,PENDING
+P05,PB-R05-02,PB-V05-02,P05-W02,Settle service agents,NOT_RUN,,,,,PENDING
+P05,PB-R05-03,PB-V05-03,P05-W03,Record expenses and approved tax evidence,NOT_RUN,,,,,PENDING
+P05,PB-R05-04,PB-V05-04,P05-W04,Post safely across money changes,NOT_RUN,,,,,PENDING
+P05,PB-R05-05,PB-V05-05,P05-W05,Staff cash custody and independent counterparty settlements,NOT_RUN,,,,,PENDING
+P05,PB-R05-06,PB-V05-06,P05-W06,Business expenses versus owner withdrawals,NOT_RUN,,,,,PENDING
+P06,PB-R06-01,PB-V06-01,P06-W01,Reconcile bank statement imports,NOT_RUN,,,,,PENDING
+P06,PB-R06-02,PB-V06-02,P06-W02,Track cash book and card balances,NOT_RUN,,,,,PENDING
+P06,PB-R06-03,PB-V06-03,P06-W03,Qualify reconciliation and adjustments,NOT_RUN,,,,,PENDING
+P06,PB-R06-04,PB-V06-04,P06-W04,Validate loans and transfers,NOT_RUN,,,,,PENDING
+P06,PB-R06-05,PB-V06-05,P06-W05,Balance-only adjustments and reconciliation trace,NOT_RUN,,,,,PENDING
+P07,PB-R07-01,PB-V07-01,P07-W01,Preserve companies and employee records,NOT_RUN,,,,,PENDING
+P07,PB-R07-02,PB-V07-02,P07-W02,Qualify files and document tracker,NOT_RUN,,,,,PENDING
+P07,PB-R07-03,PB-V07-03,P07-W03,Verify customer statements and sharing,NOT_RUN,,,,,PENDING
+P07,PB-R07-04,PB-V07-04,P07-W04,Operate expiry and reminders,NOT_RUN,,,,,PENDING
+P07,PB-R07-05,PB-V07-05,P07-W05,Physical original document custody,NOT_RUN,,,,,PENDING
+P07,PB-R07-06,PB-V07-06,P07-W06,Customer portal service workspace,NOT_RUN,,,,,PENDING
+P07,PB-R07-07,PB-V07-07,P07-W07,Website enquiries and manual follow-up,NOT_RUN,,,,,PENDING
+P07,PB-R07-08,PB-V07-08,P07-W08,Business Hub provider and service directory,NOT_RUN,,,,,PENDING
+P08,PB-R08-01,PB-V08-01,P08-W01,"Reconcile customer, agent, staff and cash reports",NOT_RUN,,,,,PENDING
+P08,PB-R08-02,PB-V08-02,P08-W02,"Qualify P&L, referral and partner reporting",NOT_RUN,,,,,PENDING
+P08,PB-R08-03,PB-V08-03,P08-W03,Qualify VAT period and source registers,NOT_RUN,,,,,PENDING
+P08,PB-R08-04,PB-V08-04,P08-W04,Preserve report reproducibility,NOT_RUN,,,,,PENDING
+P08,PB-R08-05,PB-V08-05,P08-W05,"Explain dashboard, statements and rankings from reconciled facts",NOT_RUN,,,,,PENDING
+P08,PB-R08-06,PB-V08-06,P08-W06,Version referral eligibility and payments,NOT_RUN,,,,,PENDING
+P09,PB-R09-01,PB-V09-01,P09-W01,Reproduce office workflows,NOT_RUN,,,,,PENDING
+P09,PB-R09-02,PB-V09-02,P09-W02,Control cheque lifecycle,NOT_RUN,,,,,PENDING
+P09,PB-R09-03,PB-V09-03,P09-W03,"Validate attendance, leave and payroll calculations",NOT_RUN,,,,,PENDING
+P09,PB-R09-04,PB-V09-04,P09-W04,Secure payroll runs and exports,NOT_RUN,,,,,PENDING
+P09,PB-R09-05,PB-V09-05,P09-W05,Staff reminders and follow-up lifecycle,NOT_RUN,,,,,PENDING
+P10,PB-R10-01,PB-V10-01,P10-W01,Qualify manual SaaS onboarding and licensing,NOT_RUN,,,,,PENDING
+P10,PB-R10-02,PB-V10-02,P10-W02,Rehearse source import in a disposable tenant,NOT_RUN,,,,,PENDING
+P10,PB-R10-03,PB-V10-03,P10-W03,Design currently missing live migration evidence,NOT_RUN,,,,,PENDING
+P10,PB-R10-04,PB-V10-04,P10-W04,Exercise migration rollback and scope,NOT_RUN,,,,,PENDING
+P10,PB-R10-05,PB-V10-05,P10-W05,Bilingual website content management and publication,NOT_RUN,,,,,PENDING
+P10,PB-R10-06,PB-V10-06,P10-W06,Tenant feedback and controlled support workflow,NOT_RUN,,,,,PENDING
+P11,PB-R11-01,PB-V11-01,P11-W01,Qualify dependencies and trust boundaries,NOT_RUN,,,,,PENDING
+P11,PB-R11-02,PB-V11-02,P11-W02,Run integrated source-linked validation,NOT_RUN,,,,,PENDING
+P11,PB-R11-03,PB-V11-03,P11-W03,Measure operational capacity,NOT_RUN,,,,,PENDING
+P11,PB-R11-04,PB-V11-04,P11-W04,Reconcile final blockers and gaps,NOT_RUN,,,,,PENDING
+P11,PB-R11-05,PB-V11-05,P11-W05,Integrated user-experience and volume qualification,NOT_RUN,,,,,PENDING
+P12,PB-R12-01,PB-V12-01,P12-W01,Deploy candidate to approved environment,NOT_RUN,,,,,PENDING
+P12,PB-R12-02,PB-V12-02,P12-W02,Run controlled pilot and financial close,NOT_RUN,,,,,PENDING
+P12,PB-R12-03,PB-V12-03,P12-W03,Rehearse operational recovery,NOT_RUN,,,,,PENDING
+P12,PB-R12-04,PB-V12-04,P12-W04,Record release decision and handover,NOT_RUN,,,,,PENDING
+P12,PB-R12-05,PB-V12-05,P12-W05,"Customer transition, pilot and handover qualification",NOT_RUN,,,,,PENDING

@@ -1,0 +1,29 @@
+case_id,workbook_row,entry_route,book_type,agent_settlement,government_fee,service_charge_typed,discount_typed,vat_enabled,vat_inclusive,agent_commission,agent_fee,work_status,approval_status,service_net,discount_net,expected_vat,expected_customer_due,expected_company_book_outflow_unsigned,expected_agent_payable,expected_agent_receivable,expected_recognized_profit,expected_vat_report,evidence_status
+T01,5,Bulk entry (BILL),Our book,,1000,100,10,No,No,0,0,completed,cfo_approved,100,10,0,1090,1000,0,0,90,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T02,6,Bulk entry (BILL),Our book,,1000,100,10,No,No,0,0,completed,cfo_approved,100,10,0,1090,1000,0,0,90,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T03,7,Bulk entry (BILL),Our book,,1000,100,10,No,No,0,0,completed,cfo_approved,100,10,0,1090,1000,0,0,90,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T04,8,Bulk entry (BILL),Customer's card,,1000,100,10,No,No,0,0,completed,cfo_approved,100,10,0,90,0,0,0,90,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T05,9,Bulk entry (BILL),Our book,deducted,1000,100,10,No,No,30,5,completed,cfo_approved,100,10,0,1090,1000,0,25,115,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T06,10,Bulk entry (BILL),Our book,deferred,1000,100,10,No,No,30,5,completed,cfo_approved,100,10,0,1090,1000,0,25,115,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T07,11,Bulk entry (BILL),Customer's card,deducted,1000,100,10,No,No,30,5,completed,cfo_approved,100,10,0,90,0,0,25,115,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T08,12,Bulk entry (BILL),Agent's card,deducted,1000,100,10,No,No,30,0,completed,cfo_approved,100,10,0,1090,0,970,0,120,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T09,13,Bulk entry (BILL),Agent's card,deferred,1000,100,10,No,No,30,0,completed,cfo_approved,100,10,0,1090,0,1000,30,120,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T10,14,Bulk entry (BILL),Agent's card,deducted,1000,100,10,No,No,30,5,completed,cfo_approved,100,10,0,1090,0,975,0,115,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T11,15,Bulk entry (BILL),Agent's card,deferred,1000,100,10,No,No,30,5,completed,cfo_approved,100,10,0,1090,0,1005,30,115,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T12,16,Quick Entry / Invoice,Our book,,1000,100,10,Yes,No,0,0,completed,cfo_approved,100,10,4.5,1094.5,1000,0,0,90,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T13,17,Quick Entry / Invoice,Our book,,1000,100,10,Yes,No,0,0,completed,cfo_approved,100,10,4.5,1094.5,1000,0,0,90,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T14,18,Quick Entry / Invoice,Our book,,1000,100,10,Yes,No,0,0,completed,cfo_approved,100,10,4.5,1094.5,1000,0,0,90,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T15,19,Quick Entry / Invoice,Customer's card,,1000,100,10,Yes,No,0,0,completed,cfo_approved,100,10,4.5,94.5,0,0,0,90,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T16,20,Quick Entry / Invoice,Our book,deducted,1000,100,10,Yes,No,30,5,completed,cfo_approved,100,10,4.5,1094.5,1000,0,25,115,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T17,21,Quick Entry / Invoice,Our book,deferred,1000,100,10,Yes,No,30,5,completed,cfo_approved,100,10,4.5,1094.5,1000,0,25,115,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T18,22,Quick Entry / Invoice,Customer's card,deducted,1000,100,10,Yes,No,30,5,completed,cfo_approved,100,10,4.5,94.5,0,0,25,115,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T19,23,Quick Entry / Invoice,Agent's card,deducted,1000,100,10,Yes,No,30,0,completed,cfo_approved,100,10,4.5,1094.5,0,970,0,120,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T20,24,Quick Entry / Invoice,Agent's card,deferred,1000,100,10,Yes,No,30,0,completed,cfo_approved,100,10,4.5,1094.5,0,1000,30,120,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T21,25,Quick Entry / Invoice,Agent's card,deducted,1000,100,10,Yes,No,30,5,completed,cfo_approved,100,10,4.5,1094.5,0,975,0,115,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T22,26,Quick Entry / Invoice,Agent's card,deferred,1000,100,10,Yes,No,30,5,completed,cfo_approved,100,10,4.5,1094.5,0,1005,30,115,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T23,27,Quick Entry / Invoice,Our book,,1000,105,0,Yes,Yes,0,0,completed,cfo_approved,100,0,5,1105,1000,0,0,100,5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T24,28,Quick Entry / Invoice,Our book,,1000,100,10,No,No,0,0,completed,cfo_approved,100,10,0,1090,1000,0,0,90,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T25,29,Quick Entry / Invoice,None,,0,50,0,Yes,No,0,0,completed,cfo_approved,50,0,2.5,52.5,0,0,0,50,2.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T26,30,Quick Entry / Invoice,Our book,deducted,1000,100,10,Yes,No,30,5,pending,cfo_approved,100,10,4.5,1094.5,1000,0,25,0,4.5,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T27,31,Bulk entry (BILL),Our book,deducted,1000,100,10,No,No,30,5,completed,rejected,100,10,0,0,0,0,0,0,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL
+T28,32,Bulk entry (BILL),Our book,,1000,100,10,No,No,0,0,completed,pending,100,10,0,1090,1000,0,0,90,0,HISTORICAL_REFERENCE_EXPECTATION_PENDING_FINANCE_APPROVAL

@@ -1,0 +1,23 @@
+P00 extra checks, 2026-12-28. Synthetic data, throwaway local database. App source not changed.
+
+Source   ProBookz_SaaS_Source_Baseline_v1.0.0.zip
+SHA-256  bcf7ed116c625be09d24a3bec7141bb550943b37ca1be275e2aa1f53bd162cce
+Git SHA  none named in the ZIP. This is not a run of commit f789e2ae.
+
+Ubuntu 24.04 | .NET SDK 10.0.116, runtime 10.0.16 | Node 22.24.0 | PostgreSQL 16.16
+
+dotnet build     succeeded, 0 errors, 9 warnings: 4 NU1903 (Microsoft.Bcl.Cryptography 10.0.2, known vulnerability),
+                 3 MSB3277 (EF Core 10.0.15 / 10.0.16 conflict), 2 AD0001 (a build analyzer failed). Corrected 2026-12-29
+dotnet test      29 passed, 0 failed
+npm ci           completed, 0 vulnerabilities reported by npm
+npm run build    succeeded
+/health          ok
+Migration        20261219014207_Initial, EF Core 10.0.16
+Database         50 public tables, 0 with row-level security
+
+To repeat (use a throwaway database, never real data):
+  python evidence/P00_workbook/run_workbook_cases.py         http://localhost:5080 <Set 04 Golden_Fixtures folder> evidence/P00_workbook
+  python evidence/P00_component_probes/run_component_probes.py http://localhost:5080 evidence/P00_component_probes
+  python evidence/P00_component_probes/run_history_probes.py   http://localhost:5080 evidence/P00_component_probes
+  node   evidence/P00_component_probes/run_ui_probe.cjs         needs playwright, the API and the web app running
+The scripts register several businesses. Set App__AuthAttemptsPerMinute=1000 on the local API first, or sign-ups are refused.

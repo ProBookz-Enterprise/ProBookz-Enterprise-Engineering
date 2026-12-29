@@ -1,0 +1,15 @@
+id,role,journey,origin_phase,execution_phase,scope_gate,expected_result,fixture_ref,tested_sha,witness_ref,observed_result,evidence,gap_id,approval_ref,status
+UAT-01,Operator,"Bulk capture, error correction, retry",P04,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-02,Manager/CFO,"Review, approve, lock, deny unauthorized change",P04,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-03,Operations,"Quote, package, partial completion, invoice",P04,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-04,Finance,"Advance, staff custody, agent settlement",P05,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-05,Finance,Bank/card reconciliation and adjustment,P06,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-06,Document staff,"Expiry, original custody and return",P07,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-07,Owner/Finance,"Dashboard, statements, P&L and VAT reconcile",P08,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-08,PRO/customer,"Multi-account portal, requests and tickets",P07,P11/P12,SC-01,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-09,Enquiry staff,Website enquiry and manual follow-up,P07,P11/P12,SC-02,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-10,Owner,Business Hub search and listing,P07,P11/P12,SC-03,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-11,CMS admin,English/Arabic preview and publish,P10,P11/P12,SC-04,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-12,SaaS support,Feedback and audited scoped support,P10,P11/P12,SC-05,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-13,HR/admin,"Payroll, reminders and office workflows",P09,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN
+UAT-14,Technical lead/Finance,"Migration, restore, rollback and reconciliation",P12,P11/P12,CORE,Approved phase acceptance and independent oracle where applicable,,,,,,,,NOT_RUN

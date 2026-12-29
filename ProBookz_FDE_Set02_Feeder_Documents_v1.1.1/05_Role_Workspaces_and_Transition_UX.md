@@ -1,0 +1,31 @@
+# Role workspaces and visual direction
+
+**CONCEPTUAL TASK CONTRACT — NOT ACTUAL APPLICATION.** Apply FDE_UI_UX_QUALITY_AND_VISUAL_DIFFERENTIATION.md. Original professional operations workspace: compact, legible desktop workbench, grouped role-specific navigation (Work, Money, Customers & Documents, Reports, Office, Administration as approved), persistent active tenant, clear primary action, shared controls and original visual identity. Neutral surfaces, semantic status with text as well as color, consistent typography, spacing and focus. Right-align tabular money with sign, digits and decimals intact; AED/currency context. Intentional grid scroll for narrow view, no digit wrap. Use approved brand only. Resource strings and logical RTL CSS for approved languages; canonical dates and monetary values independent of locale. No copied layout, invented KPI, fake state or unauthorized action.
+
+The following compact screen contracts define default and detail hierarchy. Actual accepted UI and API/DTO/source paths must be inspected; no prescribed speculative schema. For every applicable role, scoped search/filter/sort/page and return context, accessible labels/keyboard/focus, narrow layout, loading/empty/error/partial/stale/permission denied and truthful pending/completed. UI hide is not authorization; browser never calculates authoritative amounts. Preserve necessary detail in intentional drilldown. Role task and actual API/DB evidence required, not screenshot alone.
+| Workspace/phase | Persona | Primary task/default | Detail or restricted | Truth/negative proof |
+| --- | --- | --- | --- | --- |
+| Shell / P01 | Staff/manager/finance | Find action; active tenant, authorized New Entry/search | Admin/config/audit restricted | Tenant/role/plan; direct API denial and keyboard |
+| Master / P02 | Owner/accountant | Search/edit authorized customer, PRO, agent, service and current rule | History, aliases, rate versions, protected values | Scoped master, version and archive; invalid refs |
+| Opening / P02/P10 | Accountant | Tabs, date, enter/import, validate preview/save | Original batch metadata and rejects | Exact preview and atomic replay-safe save |
+| Quick Entry / P04 | Operator | Service, customer/beneficiary/date, funding, permitted fee; Save | Advanced fee and trace only permitted role | Normalized server transaction; missing/duplicate input |
+| Bulk / P04 | Operator | Template/paste editable grid, row errors, validate/submit | Archive/download, hashes, failures | Actual rows, selected scope and duplicate prevention; ~200-row task |
+| Data Pool / P04 | Manager/CFO | Pending queue, date/status filter, selection, approve/final/lock | TXN/BILL, versions, reasons and evidence | Server stage/role/version; stale selection and denied action |
+| Quote/invoice/work / P04 | Operator/manager | Create/convert quote; work due and completion per line | Pricing/VAT, print, work and payment details | Separate financial and work states; equivalent routes |
+| Payments / P05 | Accountant | Counterparty/direction, amount, outstanding, settle/receipt | Staff custody, agent receivable/payable, expense/drawing history | Signed account effects; allocation, reversal and replay |
+| Reconciliation / P06 | Finance | Account/date, actual vs system, match/difference | Source and approval history | Correct snapshot, open variance, reversal |
+| Documents/custody / P07 | Staff/manager | Company/beneficiary, expiry queue, holder/receive/return | Version, attachment and holder events | Actual document and custody records, tenant file scope |
+| Portal / P07 GATED | Customer/support | Granted account switch, statement/ticket/upload | Due date/thread and file info only for grant | Grant/revoke/authenticated file and ticket lifecycle |
+| Enquiries/Hub / P07 GATED | Staff/public visitor | Approved lead queue or provider search/contact | Notes/status/moderation; no payment | Tenant routing, privacy/rate limit; no sent claim |
+| Reports / P08 | Owner/finance | Date, currency, reconciled positions and exception drilldown | Metric basis, cutoff, ledger and export | Canonical signed report version; UI/export reconcile |
+| Office/payroll / P09 | Office/HR | Assigned due tasks, cheque/reminder, authorized payroll | Seen/reply and confidential pay details | Recipient role, authorized transitions and repeat-safe payout |
+| Org/CMS/support / P10 | Owner/platform admin | Plan setup; gated drafts/feedback, permitted triage | Support audit, publish history, secrets omitted | Scoped entitlement/publish; no cross-tenant edits |
+| Integrated / P11/P12 | All approved roles | Real journey and next permitted action | Support info separate | Actual running app/DB; source SHA, negative cases, regression |
+
+## User transition and references
+
+Compare old task completion sequence, terminology, keystrokes, errors, readability and confidence vs new original UI where reference access is permitted. Staff work queue, manager review, finance reconciliation, owner position; do not display all backend entities on one homepage. Document task changes for training; retain familiar operations, not old unsafe behavior. Existing customer clips were reviewed by extractor, not replayed in this revision. No current source UI or permitted screenshots supplied; original task contracts are documented fallback. Before major new UI work obtain 2–3 permitted actual examples (customer screenshots or official product/design-system patterns) and register actual source/date, task and Adopt/Adapt/Reject; include allowed images or justify unavailability. Do not claim a competitor review that did not occur. See UI_REFERENCE_REGISTER.csv. Optional ideas do not authorize new endpoints, schemas, functions or redesign. P00 and P03 UI SKIP; P11/P12 actual qualification. Real phase proof covers UI-01..UI-11 in Set 04.
+
+
+## v1.1.1 strengthened acceptance
+ST-01 scope authority (Set 01 07_Customer_Scope_and_Transition_Authority.md); ST-02 screen reference and ST-03 productivity (Set 02 06/07); ST-04 representative data and ST-05 witnessed UAT (Set 04 06/07). Apply phase-specific gates in feeders, validation and posts. Set 03 03_Customer_Transition_Acceptance_Guardrails.md governs. All gates NOT_RUN; five gated capabilities preservation-first, not automatically approved.

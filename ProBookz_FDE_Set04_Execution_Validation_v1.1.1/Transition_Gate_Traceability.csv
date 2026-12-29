@@ -1,0 +1,6 @@
+gate,requirements,phases,authority,status,evidence_ref,approval_ref
+ST-01,PB-R00-05;PB-R07-06;PB-R07-07;PB-R07-08;PB-R10-05;PB-R10-06,P00;P07;P10,Customer + Ziyabo,NOT_RUN,,
+ST-02,PB-R01-05;PB-R11-05,P01–P12,Customer role witness + technical lead,NOT_RUN,,
+ST-03,PB-R04-05;PB-R11-05,P04;P11;P12,Operator + customer,NOT_RUN,,
+ST-04,PB-R03-05;PB-R11-05,P03–P08;P11;P12,Finance + technical lead,NOT_RUN,,
+ST-05,PB-R11-05;PB-R12-05,P11;P12,Customer + finance + technical + Ziyabo,NOT_RUN,,

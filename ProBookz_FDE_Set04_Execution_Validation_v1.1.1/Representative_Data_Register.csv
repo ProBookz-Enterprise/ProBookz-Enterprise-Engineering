@@ -1,0 +1,7 @@
+id,phase,coverage,source_type,permission_ref,fixture_version,sha256,row_count,opening_control,expected_output_ref,finance_approval,privacy_review,retention_plan,actual_evidence,status
+DATA-01,P03,"Funding, VAT, recognition",PENDING,,,,,,,,,,,NOT_RUN
+DATA-02,P04,"Bulk, invoice, approval",PENDING,,,,,,,,,,,NOT_RUN
+DATA-03,P05,"Payments, custody, settlement",PENDING,,,,,,,,,,,NOT_RUN
+DATA-04,P06,"Bank, card, reconciliation",PENDING,,,,,,,,,,,NOT_RUN
+DATA-05,P07,"Documents, expiry, portal",PENDING,,,,,,,,,,,NOT_RUN
+DATA-06,P08,"Statements, P&L, VAT",PENDING,,,,,,,,,,,NOT_RUN

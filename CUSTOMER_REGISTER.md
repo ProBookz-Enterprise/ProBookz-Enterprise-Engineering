@@ -1,0 +1,160 @@
+# Customer Register: P00 findings
+
+This is the Customer Feedback and Clarification Register. It joins the first P00 register with the extra P00 checks. Every item is **OPEN**. Nobody has approved an answer, and nothing here changes the app.
+
+Until an item is answered, its affected work waits and other approved work continues. Record each answer with the name, date and place of approval.
+
+## 1. Scope choices (ST-01)
+
+The proposal in Set 01 is to keep all five in the first release. The customer decides.
+
+| ID | Choice | In the app now | Answer needed | Owner | Phase | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| SC-01 | Extended customer portal | Absent | Include now, defer or exclude, with the exact limits | Customer owner and Ziyabo | P07 | OPEN |
+| SC-02 | Website enquiries and WhatsApp follow-up | Manual enquiry list only | Include now, defer or exclude, with the exact limits | Customer owner and Ziyabo | P07 | OPEN |
+| SC-03 | Business Hub | Service guide and contact lists, inside one business | Include now, defer or exclude, with the exact limits | Customer owner and Ziyabo | P07 | OPEN |
+| SC-04 | English/Arabic website content | Absent | Include now, defer or exclude, with the exact limits | Customer owner and Ziyabo | P10 | OPEN |
+| SC-05 | Feedback and support across businesses | Absent | Include now, defer or exclude, with the exact limits | Customer owner and Ziyabo | P10 | OPEN |
+
+## 2. Money decisions
+
+| ID | What the app does now | Decision needed | Owner | Phase | Status |
+| --- | --- | --- | --- | --- | --- |
+| P7 (PB-D05) | Fixed referral commission counts when work is saved, even if it is not finished. Percentage commission waits until it is finished. | Should fixed commission count when work is saved, or when it is finished? | Owner and finance | P03, P08 | OPEN |
+| Negative tax (PB-D05, PB-D08) | Service 50 with discount 100: bulk entry saves VAT -2.50 and customer total -52.50. Quick entry and invoice refuse it. | Block it, cap the discount, allow it with a warning, or treat it as a credit with its own VAT rule? | Owner and finance | P03, P08 | OPEN |
+| P4 (PB-D04) | The agent fee is included in what we owe the agent. | Is this correct for every type of entry? | Finance | P03 | OPEN |
+| P6 (PB-D08) | The VAT report has no government-fee figure, so that part could not be compared. | Is a government-fee figure needed in the VAT report? | Finance | P08 | OPEN |
+| Invoice VAT rate (PB-Q09) | Editing an issued invoice applies today's VAT rate from Settings. | Should the original rate stay? What can be corrected, and how? | Owner and finance | P03, P08 | OPEN |
+| Commission rounding (GAP-032) | Percentage commission rounds an exact half differently from other amounts. Read in source, not run. | Which rounding rule applies? | Finance | P08 | OPEN |
+
+## 3. Questions for P00
+
+| ID | Question | Why it matters | Owner | Phase | Status |
+| --- | --- | --- | --- | --- | --- |
+| PB-Q56 | Confirm source code, repository, cloud, domains, credentials, licenses, documentation and support handover using the signed agreement. | Needed for handover and ownership | Customer owner, Ziyabo | P00, P12 | OPEN |
+| PB-Q58 | Which preservation candidates and recommendations are mandatory initial scope? Who signs financial examples, states, permissions, migration and release acceptance? | Needed for the signed scope (ST-01) | Customer owner, Ziyabo, FDE | P00, P12 | OPEN |
+| PB-Q63 | Confirm source rights, supplier licenses, candidate adoption vs clean rebuild, and which reference screens may be shared. | Needed for the reuse decision (PB-D01) | Sahir, technical lead, rights owner | P00 | OPEN |
+| Ownership | Who owns the source code, and who can approve publication? PENDING CONFIRMATION. | Needed before any public access (PB-D01) | Project lead, code owner | P00 | OPEN |
+| Move | When should the repositories move to the Ziyabo GitHub organization? | Pending discussion with Sahir and Mubashira | Project lead | P12 | OPEN |
+
+## 4. Questions raised by the test results
+
+| ID | Question | Linked gap or need | Owner | Phase | Status |
+| --- | --- | --- | --- | --- | --- |
+| Walk-in | How should bulk entry handle a blank or walk-in customer: create a walk-in customer, or save the row without one? | GAP-003 | Customer owner, Operations | P04 | OPEN |
+| PB-Q17 | Who may submit, approve, reject, final approve, unlock, delete and reverse? Can one person approve own entries? Which actions need reasons? | GAP-012, GAP-021, GAP-022 | Customer owner, Finance, Admin | P04 | OPEN |
+| PB-Q18 | Do unapproved/ordinary-approved entries post to cash, statements, agent balances, VAT or only after final approval? Which reports obey the optional gate? | Approval timing in reports | Customer owner, Finance | P03 | OPEN |
+| PB-Q19 | Does Approve All act on one page, all loaded rows or every matching row across pages/server? What happens with blank dates or concurrent edits? | GAP-014 | Customer owner, Finance | P04 | OPEN |
+| PB-Q46 | Replace current manual auth workflow with which invitation/recovery policy? Confirm multi-org staff login rule, role permissions, account suspension and support consent. | GAP-022 | Customer owner, Admin, FDE | P01, P07, P10 | OPEN |
+| PB-Q52 | Specify backup scope including attachments, frequency, retention, location, encryption, restore ownership, RPO/RTO and restore-test acceptance. | GAP-020 | Customer owner, FDE | P12 | OPEN |
+| PB-Q54 | Confirm tenant/users/concurrency/monthly entries/document volume, cloud region, budget, SLA, support, monitoring and measurable response-time targets. | GAP-030 | Customer owner, FDE | P11 | OPEN |
+| PB-Q60 | How do service application due dates, service expiry, document expiry and completion differ; who may change them and what alerts apply? | Work due dates and package steps | Operations owner | P04 | OPEN |
+| PB-Q61 | Confirm ~200 daily rows, real batch sizes, required speed, Google Sheets process, paste/Excel templates, failed row handling and number of concurrent operators. | Bulk entry of about 200 rows a day | Operations owner, finance | P04 | OPEN |
+| PB-Q62 | Confirm many company relationships, service agent payable/receivable, referrer versus salaried staff, customer/PRO fee and role naming. | PRO people and service agents | Customer owner, finance | P02 | OPEN |
+
+## 5. Other open questions
+
+These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_Clarification_Trace.csv`. Sections 2 to 5 together cover all 63 questions.
+
+| ID | Topic | Owner | Phase | Status |
+| --- | --- | --- | --- | --- |
+| PB-Q01 | Account sign model | Customer owner, Finance | P03 | OPEN |
+| PB-Q02 | Dashboard formula | Customer owner, Finance | P08 | OPEN |
+| PB-Q03 | Customer totals | Customer owner, Finance | P08 | OPEN |
+| PB-Q04 | Staff totals | Customer owner, Finance | P08 | OPEN |
+| PB-Q05 | Service charge equation | Customer owner, Finance | P03 | OPEN |
+| PB-Q06 | Funding scenario matrix | Customer owner, Finance | P03 | OPEN |
+| PB-Q07 | Fee-only row | Customer owner, Finance | P03, P04 | OPEN |
+| PB-Q08 | VAT basis | Customer owner, Finance | P03 | OPEN |
+| PB-Q10 | Input VAT | Customer owner, Finance | P05, P08 | OPEN |
+| PB-Q11 | Credit timing versus completion | Customer owner, Finance | P03 | OPEN |
+| PB-Q12 | Advance and allocation | Customer owner, Finance | P05 | OPEN |
+| PB-Q13 | Recognition | Customer owner, Finance | P03 | OPEN |
+| PB-Q14 | Work changes | Customer owner, Finance | P04 | OPEN |
+| PB-Q15 | Invoice/package workflow | Customer owner, Operations | P04 | OPEN |
+| PB-Q16 | Numbering | Customer owner, Finance | P04 | OPEN |
+| PB-Q20 | Correction/reversal | Customer owner, Finance | P03 | OPEN |
+| PB-Q21 | Commission histories | Customer owner, Finance | P02 | OPEN |
+| PB-Q22 | Threshold edges | Customer owner, Finance | P02 | OPEN |
+| PB-Q23 | Agent modes | Customer owner, Finance | P03, P05 | OPEN |
+| PB-Q24 | Agent payment allocation | Customer owner, Finance | P05 | OPEN |
+| PB-Q25 | Settlement ageing | Customer owner, Finance | P05 | OPEN |
+| PB-Q26 | Card liability and limits | Customer owner, Finance | P06 | OPEN |
+| PB-Q27 | Transfer validity | Customer owner, Finance | P05 | OPEN |
+| PB-Q28 | Referral counting | Customer owner, Finance | P08 | OPEN |
+| PB-Q29 | Referral history | Customer owner, Finance | P08 | OPEN |
+| PB-Q30 | Referral payout | Customer owner, Finance | P08 | OPEN |
+| PB-Q31 | Owner finance | Customer owner, Finance | P05, P08 | OPEN |
+| PB-Q32 | Payroll and gratuity | Customer owner, Finance | P09 | OPEN |
+| PB-Q33 | Loans | Customer owner, Finance | P06 | OPEN |
+| PB-Q34 | Reconciliation sides | Customer owner, Finance | P06 | OPEN |
+| PB-Q35 | Balance-only adjustments | Customer owner, Finance | P06 | OPEN |
+| PB-Q36 | Adjustment approval | Customer owner, Finance | P06 | OPEN |
+| PB-Q37 | Opening cutover | Customer owner, Finance | P02 | OPEN |
+| PB-Q38 | Historical migration | Customer owner, Finance, FDE | P10 | OPEN |
+| PB-Q39 | Opening corrections | Customer owner, Finance | P02 | OPEN |
+| PB-Q40 | Document versions | Customer owner, Operations | P07 | OPEN |
+| PB-Q41 | Document data validation | Customer owner, Operations, FDE | P07 | OPEN |
+| PB-Q42 | Expiry reminders | Customer owner, Operations | P07, P09 | OPEN |
+| PB-Q43 | Original custody | Customer owner, Operations | P07 | OPEN |
+| PB-Q44 | Portal boundary | Customer owner, Admin, FDE | P07 | OPEN |
+| PB-Q45 | Portal tickets/documents | Customer owner, Operations | P07 | OPEN |
+| PB-Q47 | Organization versus branch | Customer owner, FDE | P10 | OPEN |
+| PB-Q48 | SaaS editions/subscriptions | Customer owner, Product owner | P10 | OPEN |
+| PB-Q49 | Languages | Customer owner, Product owner | P01, P10 | OPEN |
+| PB-Q50 | Website publishing/routing | Customer owner, Product owner | P07, P10 | OPEN |
+| PB-Q51 | Integrations | Customer owner, Product owner, FDE | P07, P12 | OPEN |
+| PB-Q53 | Audit/destruction | Customer owner, Admin, FDE | P11 | OPEN |
+| PB-Q55 | Mobile/offline | Customer owner, Product owner | P11 | OPEN |
+| PB-Q57 | Catalog/report UX | Customer owner, Operations, FDE | P01, P04 | OPEN |
+| PB-Q59 | Business Hub scope | Customer owner, Sahir | P07 | OPEN |
+
+## 6. Assumptions used in P00
+
+| No. | Assumption | Used for | Who confirms | Status |
+| --- | --- | --- | --- | --- |
+| A1 | Workbook figures are old reference figures, not approved results. | Comparing P1 to P7 | Finance | OPEN |
+| A2 | VAT of 5% is a test value only. No legal claim is made. | Workbook cases | Finance | OPEN |
+| A3 | Results from the baseline ZIP also apply to the tested commit, because 74 of 75 source files have matching text. `web/package-lock.json` was not compared. | All extra P00 checks | Project lead | OPEN |
+| A4 | PostgreSQL 18.4 (manual test, as reported) and 16.16 (extra checks) are acceptable for P00, although the instructions name 17. | Test environment | Project lead | OPEN |
+| A5 | Made-up data is enough for P00. No customer data was used. | All P00 tests | Project lead and customer | OPEN |
+| A6 | The plan limits written in the code are only what the app does now, not the agreed plans (PB-D02, PB-Q48). | Basic and Full comparison below | Product owner and finance | OPEN |
+| A7 | The "expected" result in each gap is a proposal. | `GAP_REGISTER.md` | Project lead | OPEN |
+| A8 | A walk-in customer in bulk entry is expected to work without choosing an existing customer. The app refuses it today. | GAP-003 | Customer owner | OPEN |
+| A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
+
+## 7. Basic and Full plans in the app now
+
+Read from `api/src/ProBookz.Domain/Common.cs:101`. This is not an agreed product list.
+
+| Modules | Basic | Full |
+| --- | --- | --- |
+| Core, sales, daily work, customers, money, reports, HR, payroll | Yes | Yes |
+| Documents, banking, VAT, office, partners, Business Hub | No | Yes |
+
+**Decision needed (PB-D02, PB-Q48):** is this the correct split, and exactly which screens and APIs belong to Basic? Owner: product owner and finance. Status: OPEN.
+
+## 8. Feedback and possible improvements
+
+These come from the customer call notes in Set 01 and the mapping. The notes are a paraphrase, so Kasim must confirm the meaning.
+
+| Topic | In the app now | To confirm | Phase | Status |
+| --- | --- | --- | --- | --- |
+| Paste or import rows from a spreadsheet | Typed bulk rows only | Real batch size and process (PB-Q61) | P04 | OPEN |
+| Lock rows after final approval | Two approvals, but no lock | Who may unlock (PB-Q17) | P04 | OPEN |
+| PRO people working for many companies | No such link in the app | Relationships and names (PB-Q62) | P02 | OPEN |
+| Packages with steps and due dates | A package is only a list of priced lines | Steps and alerts (PB-Q60) | P04 | OPEN |
+| WhatsApp button on enquiries | Not present | Link only, or sending through a service (PB-Q51) | P07 | OPEN |
+| Arabic and other languages | English back office | Which languages and where (PB-Q49) | P01, P10 | OPEN |
+
+## 9. Evidence notes from the manual test
+
+- Quick entry VAT: government fee 100, service charge 50 and VAT 2.50 gave 152.50.
+- Separate businesses: Beta Stores could not see Alpha Traders invoices.
+- Negative tax: discount 100 on service charge 50 showed a customer total of -52.50. The extra checks showed that bulk entry saves it, and quick entry refuses to save it.
+
+## Answers (leave blank until approved)
+
+| ID | Answer | Approved by | Date | Proof |
+| --- | --- | --- | --- | --- |
+| | | | | |

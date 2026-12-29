@@ -1,0 +1,86 @@
+[
+ {
+  "area": "history",
+  "tried": "audit rows added by a settings change",
+  "observed": 0
+ },
+ {
+  "area": "history",
+  "tried": "audit rows added by approving one row",
+  "observed": 1
+ },
+ {
+  "area": "history",
+  "tried": "approve-all: rows approved, audit rows added",
+  "observed": [
+   1,
+   0
+  ]
+ },
+ {
+  "area": "history",
+  "tried": "issued invoice [rate, VAT]: when issued, after Settings changed to 10%, after editing only the note",
+  "observed": [
+   [
+    5.0,
+    5.0
+   ],
+   [
+    5.0,
+    5.0
+   ],
+   [
+    10.0,
+    10.0
+   ]
+  ]
+ },
+ {
+  "area": "history",
+  "tried": "saved invoice: edit both lines / remove one line / add one new line",
+  "observed": [
+   [
+    200,
+    2
+   ],
+   [
+    200,
+    1
+   ],
+   [
+    500,
+    {
+     "error": "Something went wrong. Please try again."
+    }
+   ]
+  ]
+ },
+ {
+  "area": "history",
+  "tried": "saved quotation: edit both lines / remove one line / add one new line",
+  "observed": [
+   [
+    200,
+    2
+   ],
+   [
+    200,
+    1
+   ],
+   [
+    500,
+    {
+     "error": "Something went wrong. Please try again."
+    }
+   ]
+  ]
+ },
+ {
+  "area": "history",
+  "tried": "customer opening changed on the normal form without a reason: new opening, audit rows added",
+  "observed": [
+   5000,
+   1
+  ]
+ }
+]

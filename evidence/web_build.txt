@@ -1,0 +1,16 @@
+P00 web build, run by Sahir V on their own computer. Reported 2026-12-29.
+This is a copy of the results they reported, not a new run. The full console log is not included.
+
+Folder           probookz-saas/web, after "git restore ." and "git clean -fd"
+git status       clean before the build
+
+npm ci           PASSED, 69 packages added, 0 vulnerabilities
+npm run build    PASSED (tsc -b && vite build)
+                 vite v7.3.8, 42 modules, built in 2.56s
+
+Output files
+  dist/index.html                   0.39 kB
+  dist/assets/index-BHMBpkAK.css    7.51 kB
+  dist/assets/index-BYq5jHRe.js   395.32 kB
+
+Commit, from the output reported later the same day: f789e2ae9ffb704caa7beb565a20a0506cde120e

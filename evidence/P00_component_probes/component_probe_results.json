@@ -1,0 +1,299 @@
+[
+ {
+  "area": "tenancy",
+  "tried": "B: GET A's customers",
+  "observed": 404
+ },
+ {
+  "area": "tenancy",
+  "tried": "B: GET A's invoices",
+  "observed": 404
+ },
+ {
+  "area": "tenancy",
+  "tried": "B: POST A's invoices",
+  "observed": 400
+ },
+ {
+  "area": "tenancy",
+  "tried": "B: POST A's records",
+  "observed": 400
+ },
+ {
+  "area": "tenancy",
+  "tried": "B: DELETE A's customers",
+  "observed": 404
+ },
+ {
+  "area": "tenancy",
+  "tried": "B: GET A's reports",
+  "observed": 404
+ },
+ {
+  "area": "tenancy",
+  "tried": "B list of records / customers contains A's rows",
+  "observed": [
+   0,
+   false
+  ]
+ },
+ {
+  "area": "tenancy",
+  "tried": "B bulk entry using A's customer id",
+  "observed": [
+   400,
+   {
+    "error": "Row 1: choose the customer."
+   }
+  ]
+ },
+ {
+  "area": "tenancy",
+  "tried": "B bulk entry paid from A's cash book id",
+  "observed": [
+   200,
+   {
+    "saved": 1
+   }
+  ]
+ },
+ {
+  "area": "tenancy",
+  "tried": "A's cash book balance after that",
+  "observed": 0.0
+ },
+ {
+  "area": "tenancy",
+  "tried": "B's saved row still holds A's cash book id",
+  "observed": true
+ },
+ {
+  "area": "tenancy",
+  "tried": "B payment from A's customer id",
+  "observed": [
+   400,
+   {
+    "error": "The selected customer was not found."
+   }
+  ]
+ },
+ {
+  "area": "tenancy",
+  "tried": "no token",
+  "observed": 401
+ },
+ {
+  "area": "roles",
+  "tried": "staff approves",
+  "observed": 403
+ },
+ {
+  "area": "roles",
+  "tried": "status after two approvals by the same owner login",
+  "observed": "cfo_approved"
+ },
+ {
+  "area": "roles",
+  "tried": "STAFF edits a finally approved row (100 to 999)",
+  "observed": [
+   200,
+   999,
+   "cfo_approved"
+  ]
+ },
+ {
+  "area": "roles",
+  "tried": "PRO edits a finally approved row",
+  "observed": [
+   200,
+   555,
+   "cfo_approved"
+  ]
+ },
+ {
+  "area": "roles",
+  "tried": "PRO posts bulk entry",
+  "observed": 200
+ },
+ {
+  "area": "roles",
+  "tried": "PRO creates a customer with a 5000 opening balance",
+  "observed": 200
+ },
+ {
+  "area": "roles",
+  "tried": "staff opens P&L / VAT / audit",
+  "observed": [
+   403,
+   403,
+   403
+  ]
+ },
+ {
+  "area": "roles",
+  "tried": "staff record list returns profit figures",
+  "observed": true
+ },
+ {
+  "area": "roles",
+  "tried": "staff list seen by a staff login shows salary",
+  "observed": [
+   200,
+   4000.0,
+   "SYNTHETIC"
+  ]
+ },
+ {
+  "area": "roles",
+  "tried": "accountant approves",
+  "observed": 403
+ },
+ {
+  "area": "files",
+  "tried": "upload a PDF to a customer",
+  "observed": [
+   200,
+   "application/pdf",
+   35
+  ]
+ },
+ {
+  "area": "files",
+  "tried": "download returns the same bytes",
+  "observed": [
+   200,
+   true
+  ]
+ },
+ {
+  "area": "files",
+  "tried": "tenant B downloads / deletes it",
+  "observed": [
+   404,
+   404
+  ]
+ },
+ {
+  "area": "files",
+  "tried": "HTML renamed to .pdf",
+  "observed": [
+   400,
+   {
+    "error": "Only PDF, JPG, PNG or WEBP files can be uploaded."
+   }
+  ]
+ },
+ {
+  "area": "files",
+  "tried": "file just over 10 MB",
+  "observed": [
+   400,
+   {
+    "error": "The file is larger than 10 MB."
+   }
+  ]
+ },
+ {
+  "area": "files",
+  "tried": "staff login reads another person's HR file",
+  "observed": 400
+ },
+ {
+  "area": "files",
+  "tried": "PRO login reads a customer's file",
+  "observed": 200
+ },
+ {
+  "area": "files",
+  "tried": "backup export mentions the uploaded file",
+  "observed": false
+ },
+ {
+  "area": "files",
+  "tried": "delete by uploader, then download",
+  "observed": [
+   204,
+   404
+  ]
+ },
+ {
+  "area": "numbering",
+  "tried": "40 invoices posted by 12 parallel clients: saved, unique numbers",
+  "observed": [
+   40,
+   40
+  ]
+ },
+ {
+  "area": "retry",
+  "tried": "same quotation converted by 6 parallel requests: answers, invoices made",
+  "observed": [
+   [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   6
+  ]
+ },
+ {
+  "area": "retry",
+  "tried": "identical bulk row sent twice: rows added",
+  "observed": 2
+ },
+ {
+  "area": "input",
+  "tried": "bulk entry with a negative government fee and service charge",
+  "observed": [
+   200,
+   {
+    "saved": 1
+   }
+  ]
+ },
+ {
+  "area": "input",
+  "tried": "customer over a BLOCK credit limit: invoice / bulk entry",
+  "observed": [
+   400,
+   200
+  ]
+ },
+ {
+  "area": "input",
+  "tried": "badly formed JSON body",
+  "observed": 500
+ },
+ {
+  "area": "backup",
+  "tried": "export B, import into empty C",
+  "observed": [
+   200,
+   {
+    "customers": 1,
+    "cashBooks": 1,
+    "invoices": 47,
+    "records": 50
+   }
+  ]
+ },
+ {
+  "area": "backup",
+  "tried": "customer balance total / records / invoices, B then C",
+  "observed": [
+   [
+    -184.0,
+    50,
+    46
+   ],
+   [
+    -184.0,
+    50,
+    46
+   ]
+  ]
+ }
+]
