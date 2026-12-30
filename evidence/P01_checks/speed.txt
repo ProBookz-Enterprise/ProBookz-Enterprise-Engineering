@@ -1,0 +1,16 @@
+entries,page,median ms,slowest ms
+5000,/dashboard,87,103
+5000,/records,58,107
+5000,/reports/receivables,113,128
+5000,/reports/profit-loss,59,67
+5000,/search?q=Customer%201,7,9
+60000,/dashboard,594,949
+60000,/records,146,152
+60000,/reports/receivables,787,832
+60000,/reports/profit-loss,161,192
+60000,/search?q=Customer%201,4,5
+120000,/dashboard,1383,1634
+120000,/records,252,263
+120000,/reports/receivables,2465,3332
+120000,/reports/profit-loss,316,346
+120000,/search?q=Customer%201,5,14

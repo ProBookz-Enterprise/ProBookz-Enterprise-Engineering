@@ -1,0 +1,55 @@
+Source: clean clone of the application repository at f789e2ae9ffb704caa7beb565a20a0506cde120e
+    9 Warning(s)
+    0 Error(s)
+Passed!  - Failed:     0, Passed:    29, Skipped:     0, Total:    29, Duration: 60 ms - ProBookz.Tests.dll (net10.0)
+Supplied ZIP compared with this commit: 75 of 75 files have the same text, with web/package-lock.json
+Workbook (PostgreSQL 16.16): 28 cases, 43 runs: 43 match, 0 different; the sales and VAT table is identical to the one submitted in P00
+Component probes and history probes: every result is identical to the P00 submission
+
+[tenancy] B: GET A's customers -> 404
+[tenancy] B: GET A's invoices -> 404
+[tenancy] B: POST A's invoices -> 400
+[tenancy] B: POST A's records -> 400
+[tenancy] B: DELETE A's customers -> 404
+[tenancy] B: GET A's reports -> 404
+[tenancy] B list of records / customers contains A's rows -> [0, False]
+[tenancy] B bulk entry using A's customer id -> (400, {'error': 'Row 1: choose the customer.'})
+[tenancy] B bulk entry paid from A's cash book id -> [200, {'saved': 1}]
+[tenancy] A's cash book balance after that -> 0.0
+[tenancy] B's saved row still holds A's cash book id -> True
+[tenancy] B payment from A's customer id -> [400, {'error': 'The selected customer was not found.'}]
+[tenancy] no token -> 401
+[roles] staff approves -> 403
+[roles] status after two approvals by the same owner login -> cfo_approved
+[roles] STAFF edits a finally approved row (100 to 999) -> [200, 999, 'cfo_approved']
+[roles] PRO edits a finally approved row -> [200, 555, 'cfo_approved']
+[roles] PRO posts bulk entry -> 200
+[roles] PRO creates a customer with a 5000 opening balance -> 200
+[roles] staff opens P&L / VAT / audit -> [403, 403, 403]
+[roles] staff record list returns profit figures -> True
+[roles] staff list seen by a staff login shows salary -> [200, 4000.0, 'SYNTHETIC']
+[roles] accountant approves -> 403
+[files] upload a PDF to a customer -> [200, 'application/pdf', 35]
+[files] download returns the same bytes -> [200, True]
+[files] tenant B downloads / deletes it -> [404, 404]
+[files] HTML renamed to .pdf -> [400, {'error': 'Only PDF, JPG, PNG or WEBP files can be uploaded.'}]
+[files] file just over 10 MB -> [400, {'error': 'The file is larger than 10 MB.'}]
+[files] staff login reads another person's HR file -> 400
+[files] PRO login reads a customer's file -> 200
+[files] backup export mentions the uploaded file -> False
+[files] delete by uploader, then download -> [204, 404]
+[numbering] 40 invoices posted by 12 parallel clients: saved, unique numbers -> [40, 40]
+[retry] same quotation converted by 6 parallel requests: answers, invoices made -> [[200, 200, 200, 200, 200, 200], 6]
+[retry] identical bulk row sent twice: rows added -> 2
+[input] bulk entry with a negative government fee and service charge -> [200, {'saved': 1}]
+[input] customer over a BLOCK credit limit: invoice / bulk entry -> [400, 200]
+[input] badly formed JSON body -> 500
+[backup] export B, import into empty C -> [200, {'customers': 1, 'cashBooks': 1, 'invoices': 47, 'records': 50}]
+[backup] customer balance total / records / invoices, B then C -> [[-184.0, 50, 46], [-184.0, 50, 46]]
+audit rows added by a settings change -> 0
+audit rows added by approving one row -> 1
+approve-all: rows approved, audit rows added -> [1, 0]
+issued invoice [rate, VAT]: when issued, after Settings changed to 10%, after editing only the note -> [[5.0, 5.0], [5.0, 5.0], [10.0, 10.0]]
+saved invoice: edit both lines / remove one line / add one new line -> [[200, 2], [200, 1], [500, {'error': 'Something went wrong. Please try again.'}]]
+saved quotation: edit both lines / remove one line / add one new line -> [[200, 2], [200, 1], [500, {'error': 'Something went wrong. Please try again.'}]]
+customer opening changed on the normal form without a reason: new opening, audit rows added -> [5000, 1]

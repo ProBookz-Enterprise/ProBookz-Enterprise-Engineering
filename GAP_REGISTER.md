@@ -1,512 +1,1061 @@
 # Cumulative Gap Register
 
-**32 gaps: 12 High, 12 Medium, 8 Low.** All were found in P00 and all are Open. No fix was made.
+**Updated for P01 after the independent P00 review (2026-12-30). 57 gaps: 23 Resolved, 32 Open, 2 Deferred, 0 Accepted.**
+Still open or deferred: 2 Critical, 11 High, 17 Medium, 4 Low.
 
-- **GAP-001 to GAP-010** come from the manual P00 test. The original description is kept, and the category follows the lead's list. GAP-009 and GAP-010 have a correction beside it.
-- **GAP-011 to GAP-032** come from the extra P00 checks.
-- Importance, correction and target phase are proposals. The project lead decides them and names the owners.
+- GAP-001 to GAP-032 come from P00. GAP-033 to GAP-055 were added in P01, and GAP-056 and GAP-057 after the review. No number was reused or removed.
+- **Resolved** means corrected and tested by us. It is not an independent acceptance: every resolved gap says "Independent verification: PENDING" until the reviewer confirms it.
+- Severity and target of 14 gaps come from the independent P00 review, section 9. For the others, severity, owner and target are our proposals.
+- **Commit** names the exact source: the P00 commit by its SHA, the P01 commit by its Git tree, because the tree is known before the commit exists. `git rev-parse "HEAD^{tree}"` shows it, and `P01_SUBMISSION.md` has the SHA. "Sahir" is the person who runs the step on the real repository.
+- Paths starting with `evidence/` are in this repository. Other paths are in the application repository.
 
-## Register
+## Overview
 
-| ID | Category | Gap | Phase identified | Importance | Target phase | Status | Owner |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GAP-001 | Financial | Fixed commission counts before the work is finished | P00 | Medium | P03 | Open | TBD |
-| GAP-002 | Financial | VAT goes negative when the discount is above the service charge | P00 | High | P03 | Open | TBD |
-| GAP-003 | Functional | Bulk entry fails with a blank customer | P00 | Medium | P04 | Open | TBD |
-| GAP-004 | Security | A package has a known high severity vulnerability | P00 | High | P01 | Open | TBD |
-| GAP-005 | Engineering | Mixed EF Core versions | P00 | Low | P01 | Open | TBD |
-| GAP-006 | Engineering | EF tools are older than the runtime | P00 | Low | P01 | Open | TBD |
-| GAP-007 | Engineering | Development certificate is not trusted | P00 | Low | P01 | Open | TBD |
-| GAP-008 | Engineering | Build files are saved in Git | P00 | Medium | P01 | Open | TBD |
-| GAP-009 | Engineering | PostgreSQL version differs from the README | P00 | Low | P01 | Open | TBD |
-| GAP-010 | UI/UX | Quick entry offers to save a negative total, then refuses | P00 | Low | P04 | Open | TBD |
-| GAP-011 | Functional | Cannot add a line to a saved invoice or quotation | P00 | High | P04 | Open | TBD |
-| GAP-012 | Security | Approved rows can be edited by staff | P00 | High | P04 | Open | TBD |
-| GAP-013 | Financial | One quotation can become several invoices | P00 | High | P03 | Open | TBD |
-| GAP-014 | Security | Approve all leaves no audit record | P00 | High | P04 | Open | TBD |
-| GAP-015 | Security | Bulk entry accepts another business's cash book | P00 | High | P01 | Open | TBD |
-| GAP-016 | Security | Pay data is visible to every staff login | P00 | High | P01 | Open | TBD |
-| GAP-017 | Security | No row-level security in the database | P00 | High | P01 | Open | TBD |
-| GAP-018 | Financial | Bulk entry skips the negative-amount and credit checks | P00 | High | P03 | Open | TBD |
-| GAP-019 | Financial | Editing an issued invoice changes its VAT rate | P00 | High | P03 | Open | TBD |
-| GAP-020 | Engineering | Backup leaves out uploaded files | P00 | High | P12 | Open | TBD |
-| GAP-021 | Security | One person can give both approvals | P00 | Medium | P04 | Open | TBD |
-| GAP-022 | Security | PRO login has wide rights | P00 | Medium | P01 | Open | TBD |
-| GAP-023 | Security | Settings changes are not logged | P00 | Medium | P02 | Open | TBD |
-| GAP-024 | UI/UX | Five dashboard alert links are broken | P00 | Medium | P01 | Open | TBD |
-| GAP-025 | UI/UX | Expiry link opens the list, not the company | P00 | Low | P07 | Open | TBD |
-| GAP-026 | UI/UX | Staff cannot see their reminders | P00 | Medium | P09 | Open | TBD |
-| GAP-027 | Financial | Same bulk entry can be saved twice | P00 | Medium | P03 | Open | TBD |
-| GAP-028 | Engineering | Documents do not match the source | P00 | Low | P01 | Open | TBD |
-| GAP-029 | Clean Architecture | Business rules sit in the API layer | P00 | Medium | P01 | Open | TBD |
-| GAP-030 | Performance | Reports load the whole business | P00 | Medium | P11 | Open | TBD |
-| GAP-031 | Engineering | No warning when two people edit one record | P00 | Medium | P03 | Open | TBD |
-| GAP-032 | Financial | Two rounding rules are used | P00 | Low | P08 | Open | TBD |
+| ID | Gap | Category | Severity | From | Target | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| GAP-001 | Fixed commission counts before the work is finished | Financial correctness | Medium | P00 | P03 | Open |
+| GAP-002 | VAT goes negative when the discount is above the service charge | Financial correctness | High | P00 | P03 | Open |
+| GAP-003 | Bulk entry fails with a blank customer | Functional parity | Medium | P00 | P04 | Open |
+| GAP-004 | A package has a known high severity vulnerability | Security and tenant isolation | High | P00 | P01 | Resolved |
+| GAP-005 | Mixed EF Core versions | Engineering quality | Low | P00 | P01 | Resolved |
+| GAP-006 | EF tools are older than the runtime | Engineering quality | Low | P00 | P01 | Resolved |
+| GAP-007 | Development certificate is not trusted | Engineering quality | Low | P00 | P01 | Open |
+| GAP-008 | Build files are saved in Git | Engineering quality | Medium | P00 | P01 | Resolved |
+| GAP-009 | PostgreSQL version differs from the README | Engineering quality | Low | P00 | P01 | Resolved |
+| GAP-010 | Quick entry offers to save a negative total, then refuses | UI/UX | Low | P00 | P04 | Open |
+| GAP-011 | Cannot add a line to a saved invoice or quotation | Functional parity | High | P00 | P04 | Open |
+| GAP-012 | Approved rows can be edited by staff | Security and tenant isolation | Critical | P00 | P01 (who may change), P04 (workflow) | Open |
+| GAP-013 | One quotation can become several invoices | Financial correctness | Critical | P00 | P03, P04 | Open |
+| GAP-014 | Approve all leaves no audit record | Security and tenant isolation | High | P00 | P04 | Open |
+| GAP-015 | Bulk entry accepts another business's cash book | Security and tenant isolation | Critical | P00 | P01 | Resolved |
+| GAP-016 | Pay data is visible to every staff login | Security and tenant isolation | High | P00 | P01 | Resolved |
+| GAP-017 | No row-level security in the database | Security and tenant isolation | High | P00 | P01 | Resolved |
+| GAP-018 | Bulk entry skips the negative-amount and credit checks | Financial correctness | High | P00 | P03 | Open |
+| GAP-019 | Editing an issued invoice changes its VAT rate | Financial correctness | High | P00 | P03 | Open |
+| GAP-020 | Backup leaves out uploaded files | Engineering quality | High | P00 | P07, P12 | Open |
+| GAP-021 | One person can give both approvals | Security and tenant isolation | Medium | P00 | P04 | Open |
+| GAP-022 | PRO login has wide rights | Security and tenant isolation | Medium | P00 | P01 | Resolved |
+| GAP-023 | Settings changes are not logged | Security and tenant isolation | Medium | P00 | P02 | Open |
+| GAP-024 | Five dashboard alert links are broken | UI/UX | Medium | P00 | P01 | Resolved |
+| GAP-025 | Expiry link opens the list, not the company | UI/UX | Low | P00 | P01 (was P07) | Resolved |
+| GAP-026 | Staff cannot see their reminders | UI/UX | Medium | P00 | P09 | Open |
+| GAP-027 | Same bulk entry can be saved twice | Financial correctness | High | P00 | P03, P04 | Open |
+| GAP-028 | Documents do not match the source | Engineering quality | Low | P00 | P01 | Resolved |
+| GAP-029 | Business rules sit in the API layer | Clean Architecture | High | P00 | P01 onward, step by step | Open |
+| GAP-030 | Reports load the whole business | Database and performance | High | P00 | P03 onward, P11 | Open |
+| GAP-031 | No warning when two people edit one record | Engineering quality | High | P00 | P03, P04 | Open |
+| GAP-032 | Two rounding rules are used | Financial correctness | Low | P00 | P08 | Open |
+| GAP-033 | Removed people kept access until their token ended | Security and tenant isolation | High | P01 | P01 | Resolved |
+| GAP-034 | Switching business left the old business's figures on the dashboard | Security and tenant isolation | High | P01 | P01 | Resolved |
+| GAP-035 | Two browser tabs could mix two businesses | Security and tenant isolation | High | P01 | P01 | Resolved |
+| GAP-036 | Platform admin skipped the rules inside a business and left no trace | Security and tenant isolation | High | P01 | P01 | Resolved |
+| GAP-037 | Role changes, invitations and reset links were not in the audit log | Security and tenant isolation | High | P01 | P01 | Resolved |
+| GAP-038 | Private reminders were visible to everyone | Security and tenant isolation | Medium | P01 | P01 | Resolved |
+| GAP-039 | A badly formed request gave error 500 | Functional parity | Medium | P01 | P01 | Resolved |
+| GAP-040 | Most screens still have English text inside | UI/UX | Medium | P01 | P02 to P10 | Open |
+| GAP-041 | Arabic and right-to-left are not released | Functional parity | Medium | P01 | P10 | Deferred |
+| GAP-042 | Staff could see profit figures of entries | Security and tenant isolation | High | P01 | P01 | Resolved |
+| GAP-043 | Signing out does not end the access token at once | Security and tenant isolation | Medium | P01 | P11 | Open |
+| GAP-044 | The database has no foreign keys between business tables | Database and performance | Medium | P01 | P03 to P06 | Open |
+| GAP-045 | Row security changes backup and hand work in the database | Deployment readiness | Medium | P01 | P12 | Open |
+| GAP-046 | Old entries may still hold ids of another business | Security and tenant isolation | Medium | P01 | P10 | Open |
+| GAP-047 | No approved reference screens for the shell | UI/UX | Low | P01 | P04 | Deferred |
+| GAP-048 | Basic plan in the code differs from the README | Functional parity | Medium | P01 | P10 | Open |
+| GAP-049 | Accessibility is only partly checked | UI/UX | Medium | P01 | P11 | Open |
+| GAP-050 | No automatic build and test on each push | Testing and regression | Medium | P01 | P11 | Open |
+| GAP-051 | Source ownership and publication permission are not confirmed | Pending approvals | High | P00 | P12 | Open |
+| GAP-052 | P00 scope baseline (ST-01) and signatures are missing | Pending approvals | Medium | P00 | P12 | Open |
+| GAP-053 | Two workbook parts could not be compared | Testing and regression | Medium | P00 | P08 | Open |
+| GAP-054 | P00 and P01 checks had run on the baseline ZIP, not on the Git commit | Testing and regression | Medium | P00 | P01 | Resolved |
+| GAP-055 | Support can make a password link for any user | Security and tenant isolation | Medium | P01 | P10 | Open |
+| GAP-056 | Code analyzer crashed on every build | Engineering quality | Low | P00 | P01 | Resolved |
+| GAP-057 | P00 Repomix was not complete and its checksum was not verified by the reviewer | Testing and regression | Low | P00 | P01 | Resolved |
 
-| Category | Gaps |
-| --- | --- |
-| Functional | 2 |
-| Clean Architecture | 1 |
-| Engineering | 8 |
-| Security | 9 |
-| Performance | 1 |
-| Financial | 7 |
-| UI/UX | 4 |
+## By category
 
-## How the extra checks were run
-
-- Source: `ProBookz_SaaS_Source_Baseline_v1.0.0.zip`. The ZIP names no Git commit, so this is **not** a run of commit `f789e2ae`.
-- Link to the commit: 74 of the 75 source files in the submitted Repomix match this ZIP in text. `web/package-lock.json` was left out of the Repomix.
-- Tools: Ubuntu 24.04, .NET SDK 10.0.116, Node 22.24.0, PostgreSQL 16.16 (the instructions name 17).
-- Data: synthetic only, in a throwaway local database. Date: 2026-12-28.
-- The app code was not changed.
+| Category | All | Not resolved |
+| --- | --- | --- |
+| Clean Architecture | 1 | 1 |
+| Database and performance | 2 | 2 |
+| Deployment readiness | 1 | 1 |
+| Engineering quality | 9 | 3 |
+| Financial correctness | 7 | 7 |
+| Functional parity | 5 | 4 |
+| Pending approvals | 2 | 2 |
+| Security and tenant isolation | 19 | 7 |
+| Testing and regression | 4 | 2 |
+| UI/UX | 7 | 5 |
 
 ## Details
 
 ### GAP-001: Fixed commission counts before the work is finished
 
-- **Category:** Financial
-- **Original description:** Fixed referral commissions counted before job completion
-- **Expected:** The commission counts at the moment that the owner and finance approve.
-- **Impact:** Profit is reduced before the work is done. In the test, unfinished work showed a net of -20.00.
+- **Originating phase:** P00
+- **Category:** Financial correctness
+- **Description:** Fixed referral commissions counted before job completion
 - **Evidence:** `evidence/P00_workbook/decision_and_defect_results.json`. This is workbook issue P7
-- **Source:** `api/src/ProBookz.Application/Ledger/Ledger.cs:217`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Profit is reduced before the work is done. In the test, unfinished work showed a net of -20.00.
+- **Provisional decision:** Keep the supplied behaviour. No rule is invented. The unfinished-work commission stays visible as a known difference.
 - **Proposed correction:** Apply one rule after the owner and finance decide (PB-D05). Keep the rule by date, so old figures do not change.
+- **Owner:** Development, with the owner and finance for the rule
 - **Target phase:** P03
-- **Requirement:** PB-R08-06
-- **Proposed importance:** Medium
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Source at P00:** `api/src/ProBookz.Application/Ledger/Ledger.cs:217`. **Requirement:** PB-R08-06
 
 ### GAP-002: VAT goes negative when the discount is above the service charge
 
-- **Category:** Financial
-- **Original description:** VAT goes negative when discount exceeds service charge (Tested: Service charge 50, Discount 100 -> Customer total -52.50, VAT -2.50)
-- **Expected:** The same approved rule on every entry route.
-- **Impact:** Bulk entry saves this row, so output VAT and the customer balance become too low. Quick entry and invoice refuse it with error 400.
+- **Originating phase:** P00
+- **Category:** Financial correctness
+- **Description:** VAT goes negative when discount exceeds service charge (Tested: Service charge 50, Discount 100 -> Customer total -52.50, VAT -2.50)
 - **Evidence:** Manual P00 test (reported); `evidence/P00_workbook/decision_and_defect_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Bulk entry saves this row, so output VAT and the customer balance become too low. Quick entry and invoice refuse it with error 400.
+- **Provisional decision:** Keep the supplied behaviour. No rule is invented. Finance decides before P03.
 - **Proposed correction:** After finance decides (PB-D05, PB-D08), use one shared check for every entry route.
+- **Owner:** Development, with the owner and finance for the rule
 - **Target phase:** P03
-- **Requirement:** PB-R03-05
-- **Proposed importance:** High
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Linked gaps:** GAP-018
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`. **Requirement:** PB-R03-05
 
 ### GAP-003: Bulk entry fails with a blank customer
 
-- **Category:** Functional
-- **Original description:** Bulk Entry fails when Customer is left blank/walk-in: API throws BadHttpRequestException because empty customerId cannot be parsed as Guid. Frontend shows "Something went wrong. Please try again."
-- **Expected:** A clear message on the row, or a walk-in customer if the customer wants that.
-- **Impact:** Staff cannot save a walk-in row and are not told why. The extra checks also got error 500, not 400, for any badly formed request.
+- **Originating phase:** P00
+- **Category:** Functional parity
+- **Description:** Bulk Entry fails when Customer is left blank/walk-in: API throws BadHttpRequestException because empty customerId cannot be parsed as Guid. Frontend shows "Something went wrong. Please try again."
 - **Evidence:** Manual P00 test (reported), `evidence/01_bulk_entry_error.png`; `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:18`, `api/src/ProBookz.Api/Common/Common.cs:28`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Staff cannot save a walk-in row and are not told why. The extra checks also got error 500, not 400, for any badly formed request.
+- **Provisional decision:** A blank customer is refused with a clear message. Walk-in rows wait for the customer (register item Walk-in).
 - **Proposed correction:** Check for a blank customer before sending. Return error 400 with a clear message for bad input. Add walk-in only after the customer answers.
+- **Owner:** Development
 - **Target phase:** P04
-- **Requirement:** PB-R04-05
-- **Proposed importance:** Medium
 - **Status:** Open
+- **Closure evidence:** Part done: a badly formed request now gets error 400 with a clear message (GAP-039).
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:18`, `api/src/ProBookz.Api/Common/Common.cs:28`. **Requirement:** PB-R04-05
 
 ### GAP-004: A package has a known high severity vulnerability
 
-- **Category:** Security
-- **Original description:** Build warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability (GHSA-jhxf-6qff-p2jg)
-- **Expected:** No package with a known high severity vulnerability.
-- **Impact:** The app ships a package with a published security problem. Whether this app can be attacked through it was not checked.
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
+- **Description:** Build warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability (GHSA-jhxf-6qff-p2jg)
 - **Evidence:** Manual P00 test (reported); `evidence/P00_component_probes/environment_and_build.txt`. The NuGet vulnerability list names versions 10.0.0 to 10.0.15 as affected (checked 2026-12-29)
-- **Source:** `api/src/ProBookz.Api/ProBookz.Api.csproj`. The package comes in through the JWT sign-in package
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** The app ships a package with a published security problem. Whether this app can be attacked through it was not checked.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Use version 10.0.16 or later, which is outside the affected range. Then run the tests and check that NU1903 is gone.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R11-01
-- **Proposed importance:** High
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** Fixed by exact package versions. `dotnet list package --vulnerable` reports no vulnerable package in all 5 projects (`evidence/P01_checks/build.txt`). Independent verification: PENDING.
+- **Independent P00 review:** High, target P01
+- **Source at P00:** `api/src/ProBookz.Api/ProBookz.Api.csproj`. The package comes in through the JWT sign-in package. **Requirement:** PB-R11-01
 
 ### GAP-005: Mixed EF Core versions
 
-- **Category:** Engineering
-- **Original description:** EF Core version conflicts during build/test: Microsoft.EntityFrameworkCore 10.0.15 vs 10.0.16 (and Relational, Abstractions)
-- **Expected:** One version everywhere and no conflict warnings.
-- **Impact:** The build works, but the version used at run time is not obvious. This causes 3 of the 9 build warnings.
+- **Originating phase:** P00
+- **Category:** Engineering quality
+- **Description:** EF Core version conflicts during build/test: Microsoft.EntityFrameworkCore 10.0.15 vs 10.0.16 (and Relational, Abstractions)
 - **Evidence:** Manual P00 test (reported); `evidence/P00_component_probes/environment_and_build.txt`
-- **Source:** `api/src/ProBookz.Infrastructure/ProBookz.Infrastructure.csproj`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Low
+- **Business and technical impact:** The build works, but the version used at run time is not obvious. This causes 3 of the 9 build warnings.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Set one EF Core version for all projects and run the tests again.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R00-02
-- **Proposed importance:** Low
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** One EF Core version (10.0.16) in `api/Directory.Packages.props`. The build shows no version conflict (`evidence/P01_checks/build.txt`). Independent verification: PENDING.
+- **Source at P00:** `api/src/ProBookz.Infrastructure/ProBookz.Infrastructure.csproj`. **Requirement:** PB-R00-02
 
 ### GAP-006: EF tools are older than the runtime
 
-- **Category:** Engineering
-- **Original description:** EF tools version 10.0.14 is older than runtime 10.0.16 during migration
-- **Expected:** The tools and the runtime use the same version.
-- **Impact:** The migration ran. A later migration could behave differently on another computer.
+- **Originating phase:** P00
+- **Category:** Engineering quality
+- **Description:** EF tools version 10.0.14 is older than runtime 10.0.16 during migration
 - **Evidence:** Manual P00 test (reported)
-- **Source:** Local tool on the test computer
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Low
+- **Business and technical impact:** The migration ran. A later migration could behave differently on another computer.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Fix the tool version in the repository, so that everyone uses the same one.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R00-02
-- **Proposed importance:** Low
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** `api/.config/dotnet-tools.json` fixes dotnet-ef 10.0.16. The P01 migration was made and applied with it. Independent verification: PENDING.
+- **Source at P00:** Local tool on the test computer. **Requirement:** PB-R00-02
 
 ### GAP-007: Development certificate is not trusted
 
-- **Category:** Engineering
-- **Original description:** ASP.NET Core developer certificate is not trusted (warning during API startup)
-- **Expected:** No warning on a prepared development computer.
-- **Impact:** Local only. HTTPS on the test computer shows a warning.
+- **Originating phase:** P00
+- **Category:** Engineering quality
+- **Description:** ASP.NET Core developer certificate is not trusted (warning during API startup)
 - **Evidence:** Manual P00 test (reported)
-- **Source:** Local computer setup
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Low
+- **Business and technical impact:** Local only. HTTPS on the test computer shows a warning.
+- **Provisional decision:** Add the setup step. No app change.
 - **Proposed correction:** Add `dotnet dev-certs https --trust` to the setup steps. No app change.
+- **Owner:** Sahir
 - **Target phase:** P01
-- **Requirement:** PB-R00-02
-- **Proposed importance:** Low
 - **Status:** Open
+- **Closure evidence:** The setup step is in README section 2. It was not run on a Windows computer yet.
+- **Source at P00:** Local computer setup. **Requirement:** PB-R00-02
 
 ### GAP-008: Build files are saved in Git
 
-- **Category:** Engineering
-- **Original description:** Initial baseline commit included build artifacts (`obj/`, `bin/`) instead of ignoring them
-- **Expected:** Only source files are in Git.
-- **Impact:** Reviews are noisy, and some files show a local Windows folder path.
+- **Originating phase:** P00
+- **Category:** Engineering quality
+- **Description:** Initial baseline commit included build artifacts (`obj/`, `bin/`) instead of ignoring them
 - **Evidence:** `git ls-files` counted 64 tracked `bin` and `obj` files in commit `f789e2ae` (reported 2026-12-29)
-- **Source:** Repository files
-- **Proposed correction:** Add a root `.gitignore` for `bin`, `obj` and `*.tsbuildinfo`, and untrack those files in P01. **Not now**, because that would change the tested commit.
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Medium
+- **Business and technical impact:** Reviews are noisy, and some files show a local Windows folder path.
+- **Provisional decision:** Corrected in P01.
+- **Proposed correction:** Add a root `.gitignore` for `bin`, `obj` and `*.tsbuildinfo`, and untrack those files in P01. Not now, because that would change the tested commit.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R00-04
-- **Proposed importance:** Medium
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** `Apply-P01.ps1` untracks the files and the new `.gitignore` keeps them out. Proof on the real commit: line "Tracked build files: 0" in `evidence/P01_local/SUMMARY.txt`. Independent verification: PENDING.
+- **Source at P00:** Repository files. **Requirement:** PB-R00-04
 
 ### GAP-009: PostgreSQL version differs from the README
 
-- **Category:** Engineering
-- **Original description:** PostgreSQL 18.4 used locally instead of README's PostgreSQL 17 (minor version difference)
-- **Expected:** Tests run on the version that will be used in production.
-- **Impact:** A result could differ on another version. The extra checks passed on 16.16. Correction: 17 to 18 is a major version change, not a minor one.
+- **Originating phase:** P00
+- **Category:** Engineering quality
+- **Description:** PostgreSQL 18.4 used locally instead of README's PostgreSQL 17 (minor version difference)
 - **Evidence:** Manual P00 test (reported); `evidence/P00_component_probes/environment_and_build.txt`
-- **Source:** `README.md`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Low
+- **Business and technical impact:** A result could differ on another version. The extra checks passed on 16.16. Correction: 17 to 18 is a major version change, not a minor one.
+- **Provisional decision:** PostgreSQL 17 is the supported version, as documented. 16 and 18 are tested as well. .NET SDK 10.0 is fixed in `api/global.json`.
 - **Proposed correction:** The project lead chooses one version. Run the tests again on it.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R00-02
-- **Proposed importance:** Low
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** 101 automated tests passed on PostgreSQL 16.16, 17.12 and 18.7. The 43 workbook runs match on 16.16 and 18.7. README and `api/global.json` name the versions. Independent verification: PENDING.
+- **Source at P00:** `README.md`. **Requirement:** PB-R00-02
 
 ### GAP-010: Quick entry offers to save a negative total, then refuses
 
+- **Originating phase:** P00
 - **Category:** UI/UX
-- **Original description:** Quick Entry allows saving negative customer total and negative profit with only a red text warning (Discount > Service charge)
-- **Expected:** The screen says that this entry cannot be saved, and why.
-- **Impact:** **Correction: the negative total is not saved in the supplied source.** The screen shows the red text and asks "Save anyway?", but the server then refuses with "A discount can't be more than the service charge." This misleads staff. From the code, a loss caused by an agent fee can still be saved after the same question.
+- **Description:** Quick Entry allows saving negative customer total and negative profit with only a red text warning (Discount > Service charge)
 - **Evidence:** Manual P00 test (reported); `evidence/P00_workbook/decision_and_defect_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:194`, `web/src/pages/Sales.tsx:343`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Low
+- **Business and technical impact:** Correction: the negative total is not saved in the supplied source. The screen shows the red text and asks "Save anyway?", but the server then refuses with "A discount can't be more than the service charge." This misleads staff. From the code, a loss caused by an agent fee can still be saved after the same question.
+- **Provisional decision:** Keep the server refusal. Only the screen text is wrong.
 - **Proposed correction:** Show the refusal on the screen before saving. Ask finance whether a loss from an agent fee needs approval.
+- **Owner:** Development
 - **Target phase:** P04
-- **Requirement:** PB-R04-05
-- **Proposed importance:** Low
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:194`, `web/src/pages/Sales.tsx:343`. **Requirement:** PB-R04-05
 
 ### GAP-011: Cannot add a line to a saved invoice or quotation
 
-- **Category:** Functional
+- **Originating phase:** P00
+- **Category:** Functional parity
 - **Description:** Adding a new line to a saved invoice or quotation fails with error 500. Editing or removing existing lines works.
-- **Expected:** Add a line and save.
-- **Impact:** Users cannot extend a saved document. The server log says "Cross-tenant write blocked".
 - **Evidence:** `evidence/P00_component_probes/history_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:86`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Users cannot extend a saved document. The server log says "Cross-tenant write blocked".
+- **Provisional decision:** No change in P01. Users make a new document.
 - **Proposed correction:** Save the new line as a new record with its business ID. Add a test that adds, edits and removes lines.
+- **Owner:** Development
 - **Target phase:** P04
-- **Requirement:** PB-R04-04
-- **Proposed importance:** High
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:86`. **Requirement:** PB-R04-04
 
 ### GAP-012: Approved rows can be edited by staff
 
-- **Category:** Security
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
 - **Description:** STAFF and PRO logins can edit a finally approved row. It stays approved.
-- **Expected:** Only authorised roles can reopen and change an approved row, with a reason.
-- **Impact:** Approved amounts can change without a new approval.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:144`
-- **Proposed correction:** Lock approved rows. Let only approved roles reopen them, with a reason and an audit entry. Roles need PB-Q17.
-- **Target phase:** P04
-- **Requirement:** PB-R04-06
-- **Proposed importance:** High
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Critical
+- **Business and technical impact:** Approved amounts can change without a new approval.
+- **Provisional decision:** While a business uses approvals, only the owner or CFO changes, rejects or deletes an entry with the final approval, and only a manager, the owner or the CFO one with the first approval. Invoices follow their entries. Finishing the work stays possible. Only the owner or CFO can switch approvals on or off.
+- **Proposed correction:** P01 part is done. P04: controlled reopening with a reason, a new approval after a change, and the same rule for simultaneous saves (GAP-031). PB-Q17 decides the details.
+- **Owner:** Development
+- **Target phase:** P01 (who may change), P04 (workflow)
 - **Status:** Open
+- **Closure evidence:** Part done in P01. Test: `Approved_entries_can_only_be_changed_by_who_may_approve`. The P00 probe "STAFF edits a finally approved row" now gets 400 instead of 200 (`evidence/P01_checks/component_probe_p01.txt`). The gap stays open for the P04 workflow.
+- **Independent P00 review:** Critical, target P01 (who may change), P04 (workflow) (we proposed High)
+- **Linked gaps:** GAP-031, GAP-021
+- **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:144`. **Requirement:** PB-R04-06
 
 ### GAP-013: One quotation can become several invoices
 
-- **Category:** Financial
+- **Originating phase:** P00
+- **Category:** Financial correctness
 - **Description:** Six simultaneous conversions of one quotation created six invoices.
-- **Expected:** One quotation makes one invoice.
-- **Impact:** Customer can be billed more than once.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:99`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Critical
+- **Business and technical impact:** Customer can be billed more than once.
+- **Provisional decision:** No change in P01. It is in the money phase.
 - **Proposed correction:** Make the conversion a single atomic step and add a database rule: one invoice per quotation.
-- **Target phase:** P03
-- **Requirement:** PB-R03-04
-- **Proposed importance:** High
+- **Owner:** Development, with the owner and finance for the rule
+- **Target phase:** P03, P04
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** Critical, target P03, P04 (we proposed High)
+- **Linked gaps:** GAP-027
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:99`. **Requirement:** PB-R03-04
 
 ### GAP-014: Approve all leaves no audit record
 
-- **Category:** Security
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
 - **Description:** Approve all changes rows without writing to the audit log. It also ignores the dates and filters on screen.
-- **Expected:** Every approval is logged and the exact rows are known.
-- **Impact:** No record of who approved. The filter part was read in source, not run.
 - **Evidence:** `evidence/P00_component_probes/history_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:194`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** No record of who approved. The filter part was read in source, not run.
+- **Provisional decision:** No change in P01. Each single approval is still audited.
 - **Proposed correction:** Send the exact row IDs or the filters shown on screen, and write one audit entry per row. Scope needs PB-Q19.
+- **Owner:** Development
 - **Target phase:** P04
-- **Requirement:** PB-R04-06
-- **Proposed importance:** High
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** High, target P04
+- **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:194`. **Requirement:** PB-R04-06
 
 ### GAP-015: Bulk entry accepts another business's cash book
 
-- **Category:** Security
-- **Description:** Bulk entry accepts another business's cash book ID and saves it. The other business's balance did not change.
-- **Expected:** IDs from another business are refused.
-- **Impact:** Tenant boundary check is missing on this field.
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
+- **Description:** Bulk entry accepts another business's cash book ID and saves it. The other business's balance did not change. The same was true for companies, employees, documents, departments and commission groups (found in P01).
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:169`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Critical
+- **Business and technical impact:** Tenant boundary check is missing on this field.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Check that every ID in a request belongs to the current business. Add a two-business test for each field.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R01-01
-- **Proposed importance:** High
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** Every id sent by a user is checked in one place (`ReferenceGuard.cs`), for all screens. The P00 probe now gets "The selected cash book was not found." Tests: `Ids_of_another_business_are_refused_in_every_entry_form`, `ReferenceGuardTests`. Independent verification: PENDING.
+- **Independent P00 review:** Critical, target P01 (we proposed High)
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:169`. **Requirement:** PB-R01-01
 
 ### GAP-016: Pay data is visible to every staff login
 
-- **Category:** Security
-- **Description:** Any staff login receives the staff list with salary and IBAN.
-- **Expected:** Pay data is limited to approved roles.
-- **Impact:** Private pay data is exposed.
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
+- **Description:** Any staff login receives the staff list with salary and IBAN. The HR overview, the staff report, expenses and the cash book showed pay as well (found in P01).
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/ListEndpoints.cs:16`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** Private pay data is exposed.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Remove salary and IBAN from the general staff list. Return them only to approved roles.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R09-04
-- **Proposed importance:** High
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** Staff and PRO get names and contacts only. Salary payments and advances are hidden from them in expenses and named only as "Staff payment" in the cash book. Test: `Pay_is_visible_to_finance_and_to_the_person_only`. Which roles may see pay is provisional (PB-Q46). Independent verification: PENDING.
+- **Independent P00 review:** High, target P01
+- **Linked gaps:** GAP-042
+- **Source at P00:** `api/src/ProBookz.Api/Features/ListEndpoints.cs:16`. **Requirement:** PB-R09-04
 
 ### GAP-017: No row-level security in the database
 
-- **Category:** Security
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
 - **Description:** No database table has row-level security, but the architecture document says it is a second guard.
-- **Expected:** Add it or correct the document.
-- **Impact:** One missed filter has no second protection.
 - **Evidence:** `evidence/P00_component_probes/environment_and_build.txt`
-- **Source:** `api/src/ProBookz.Infrastructure/AppDbContext.cs:134`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** One missed filter has no second protection.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Add PostgreSQL row-level security to business tables, or correct the document if the lead chooses one guard only.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R01-04
-- **Proposed importance:** High
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** Migration `TenantRowSecurity` protects 43 tables. Tests: `PostgreSQL_hides_other_businesses_even_from_a_query_without_a_filter`, `Every_tenant_table_has_a_policy`. It works only with a normal database login (GAP-045). Independent verification: PENDING.
+- **Independent P00 review:** High, target P01
+- **Source at P00:** `api/src/ProBookz.Infrastructure/AppDbContext.cs:134`. **Requirement:** PB-R01-04
 
 ### GAP-018: Bulk entry skips the negative-amount and credit checks
 
-- **Category:** Financial
+- **Originating phase:** P00
+- **Category:** Financial correctness
 - **Description:** Bulk entry saves negative fees and charges. It also saves work for a customer who is over a BLOCK credit limit, which the invoice route refuses.
-- **Expected:** The same rule on every entry route, once approved.
-- **Impact:** Wrong amounts and unapproved credit can enter the books. The discount part of the same problem is GAP-002.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Wrong amounts and unapproved credit can enter the books. The discount part of the same problem is GAP-002.
+- **Provisional decision:** Keep the supplied behaviour until finance confirms the rules.
 - **Proposed correction:** Use one shared check for every entry route, after finance confirms the rules (PB-D06, PB-D08).
+- **Owner:** Development, with the owner and finance for the rule
 - **Target phase:** P03
-- **Requirement:** PB-R03-04; PB-R04-03
-- **Proposed importance:** High
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** High, target P03
+- **Linked gaps:** GAP-002
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`. **Requirement:** PB-R03-04; PB-R04-03
 
 ### GAP-019: Editing an issued invoice changes its VAT rate
 
-- **Category:** Financial
+- **Originating phase:** P00
+- **Category:** Financial correctness
 - **Description:** Editing only the note of an issued invoice changed its VAT rate from 5% to 10% after Settings changed.
-- **Expected:** The issued rate stays unless an approved correction changes it.
-- **Impact:** Links to PB-Q09.
 - **Evidence:** `evidence/P00_component_probes/history_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:79`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Links to PB-Q09.
+- **Provisional decision:** Keep the supplied behaviour until PB-Q09 is answered. Do not edit issued invoices after a VAT change.
 - **Proposed correction:** Keep the rate that was used at issue. Change it only by an approved correction, after PB-Q09 is answered.
+- **Owner:** Development, with the owner and finance for the rule
 - **Target phase:** P03
-- **Requirement:** PB-R03-03
-- **Proposed importance:** High
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** High, target P03
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:79`. **Requirement:** PB-R03-03
 
 ### GAP-020: Backup leaves out uploaded files
 
-- **Category:** Engineering
+- **Originating phase:** P00
+- **Category:** Engineering quality
 - **Description:** The backup file does not include uploaded documents.
-- **Expected:** Backup scope covers files or clearly says it does not.
-- **Impact:** Documents would be lost if this were the only backup.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/DataEndpoints.cs:46`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Documents would be lost if this were the only backup.
+- **Provisional decision:** Uploaded files are safe only in a full database backup. The README says so.
 - **Proposed correction:** Include the files, or state clearly that they need a separate backup. Prove it with a restore test. Scope needs PB-Q52.
-- **Target phase:** P12
-- **Requirement:** PB-R12-03
-- **Proposed importance:** High
+- **Owner:** Development
+- **Target phase:** P07, P12
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** High, target P07, P12
+- **Source at P00:** `api/src/ProBookz.Api/Features/DataEndpoints.cs:46`. **Requirement:** PB-R12-03
 
 ### GAP-021: One person can give both approvals
 
-- **Category:** Security
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
 - **Description:** The same login can give both approvals.
-- **Expected:** Separate people, if the customer wants that.
-- **Impact:** Needs answer PB-Q17.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:172`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Needs answer PB-Q17.
+- **Provisional decision:** Allow it, as supplied, until PB-Q17 is answered.
 - **Proposed correction:** If the customer wants two people, refuse the second approval from the same login. Needs PB-Q17.
+- **Owner:** Development
 - **Target phase:** P04
-- **Requirement:** PB-R04-06
-- **Proposed importance:** Medium
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:172`. **Requirement:** PB-R04-06
 
 ### GAP-022: PRO login has wide rights
 
-- **Category:** Security
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
 - **Description:** A PRO login can bulk-enter work, create a customer with a 5000 opening balance and open a customer's file.
-- **Expected:** The permission matrix defines this.
-- **Impact:** Needs answers PB-Q17 and PB-Q46.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/ListEndpoints.cs:32`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Medium
+- **Business and technical impact:** Needs answers PB-Q17 and PB-Q46.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Write a permission matrix with the customer, then check it on the server for each action. Needs PB-Q17 and PB-Q46.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R01-02
-- **Proposed importance:** Medium
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** PRO is limited to work items, documents, own HR, own reminders and the hub. Test: `Role_table`. The rule is provisional until PB-Q17 and PB-Q46 are answered. Independent verification: PENDING.
+- **Source at P00:** `api/src/ProBookz.Api/Features/ListEndpoints.cs:32`. **Requirement:** PB-R01-02
 
 ### GAP-023: Settings changes are not logged
 
-- **Category:** Security
+- **Originating phase:** P00
+- **Category:** Security and tenant isolation
 - **Description:** Settings changes are not in the audit log.
-- **Expected:** Settings changes are logged.
-- **Impact:** VAT and approval switches can change unseen.
 - **Evidence:** `evidence/P00_component_probes/history_probe_results.json`
-- **Source:** `api/src/ProBookz.Infrastructure/AppDbContext.cs:139`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** VAT and approval switches can change unseen.
+- **Provisional decision:** No change in P01. Only owner, manager and CFO can change settings.
 - **Proposed correction:** Add settings to the audited types, with old value, new value and user.
+- **Owner:** Development
 - **Target phase:** P02
-- **Requirement:** PB-R02-04
-- **Proposed importance:** Medium
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Source at P00:** `api/src/ProBookz.Infrastructure/AppDbContext.cs:139`. **Requirement:** PB-R02-04
 
 ### GAP-024: Five dashboard alert links are broken
 
+- **Originating phase:** P00
 - **Category:** UI/UX
 - **Description:** Five dashboard alert links open "Page not found": cards, cheques, expiry, reminders and enquiries.
-- **Expected:** Each alert opens its page.
-- **Impact:** The work-item alert uses `/work-items`, which is also missing from the routes (read, not run).
 - **Evidence:** `evidence/P00_component_probes/ui_probe_results.txt`
-- **Source:** `api/src/ProBookz.Application/Ledger/Ledger.Assets.cs:139`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Medium
+- **Business and technical impact:** The work-item alert uses `/work-items`, which is also missing from the routes (read, not run).
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Point each alert to an existing page and add a test that opens every alert link.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R01-03
-- **Proposed importance:** Medium
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** All alert links open an existing page, and each person sees only alerts they can open. Test: `Every_link_from_the_API_opens_an_existing_screen`; the P00 UI probe was repeated (`evidence/P01_checks/ui_probe.txt`). Independent verification: PENDING.
+- **Source at P00:** `api/src/ProBookz.Application/Ledger/Ledger.Assets.cs:139`. **Requirement:** PB-R01-03
 
 ### GAP-025: Expiry link opens the list, not the company
 
+- **Originating phase:** P00
 - **Category:** UI/UX
 - **Description:** A company link in Expiry opens the Companies list, not that company.
-- **Expected:** The link opens the named company.
-- **Impact:** The employee link has the same pattern (read, not run).
 - **Evidence:** `evidence/P00_component_probes/ui_probe_results.txt`
-- **Source:** `api/src/ProBookz.Application/Ledger/Ledger.Assets.cs:99`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Low
+- **Business and technical impact:** The employee link has the same pattern (read, not run).
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Open the named company or employee from the link.
-- **Target phase:** P07
-- **Requirement:** PB-R07-04
-- **Proposed importance:** Low
-- **Status:** Open
+- **Owner:** Development
+- **Target phase:** P01 (was P07)
+- **Status:** Resolved
+- **Closure evidence:** Done early, with GAP-024. The link opens the named company or employee (`evidence/P01_checks/ui_probe.txt`). Independent verification: PENDING.
+- **Source at P00:** `api/src/ProBookz.Application/Ledger/Ledger.Assets.cs:99`. **Requirement:** PB-R07-04
 
 ### GAP-026: Staff cannot see their reminders
 
+- **Originating phase:** P00
 - **Category:** UI/UX
 - **Description:** Staff have no screen to see, answer or finish reminders sent to them.
-- **Expected:** Recipients can see and answer reminders.
-- **Impact:** The server part exists.
 - **Evidence:** source read only, not run
-- **Source:** `web/src/App.tsx:56`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** The server part exists.
+- **Provisional decision:** No change in P01. The server part now shows staff only their own reminders and records the real name on a reply.
 - **Proposed correction:** Add a reminder screen for staff that uses the existing server part.
+- **Owner:** Development
 - **Target phase:** P09
-- **Requirement:** PB-R09-05
-- **Proposed importance:** Medium
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Source at P00:** `web/src/App.tsx:56`. **Requirement:** PB-R09-05
 
 ### GAP-027: Same bulk entry can be saved twice
 
-- **Category:** Financial
+- **Originating phase:** P00
+- **Category:** Financial correctness
 - **Description:** The same bulk row sent twice is saved twice.
-- **Expected:** A repeated submission is detected.
-- **Impact:** A retry can duplicate money.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** A retry can duplicate money.
+- **Provisional decision:** No change in P01.
 - **Proposed correction:** Send a unique key with each submission and refuse a repeat.
-- **Target phase:** P03
-- **Requirement:** PB-R03-04
-- **Proposed importance:** Medium
+- **Owner:** Development, with the owner and finance for the rule
+- **Target phase:** P03, P04
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** High, target P03, P04 (we proposed Medium)
+- **Linked gaps:** GAP-013
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`. **Requirement:** PB-R03-04
 
 ### GAP-028: Documents do not match the source
 
-- **Category:** Engineering
+- **Originating phase:** P00
+- **Category:** Engineering quality
 - **Description:** README section 10 and the migration note are out of date, and ARCHITECTURE.md describes parts that are not in the source.
-- **Expected:** Documents match the source.
-- **Impact:** A new developer can be misled.
 - **Evidence:** `KEEP_REPAIR_REPLACE.md`
-- **Source:** `README.md:46`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Low
+- **Business and technical impact:** A new developer can be misled.
+- **Provisional decision:** Corrected in P01.
 - **Proposed correction:** Correct the README and architecture document.
+- **Owner:** Development
 - **Target phase:** P01
-- **Requirement:** PB-R00-04
-- **Proposed importance:** Low
-- **Status:** Open
+- **Status:** Resolved
+- **Closure evidence:** README and `docs/ARCHITECTURE.md` corrected. Planned parts are marked as planned. Independent verification: PENDING.
+- **Source at P00:** `README.md:46`. **Requirement:** PB-R00-04
 
 ### GAP-029: Business rules sit in the API layer
 
+- **Originating phase:** P00
 - **Category:** Clean Architecture
-- **Description:** All 13 files in the API `Features` folder use the database class directly. Invoice and money rules sit in the API project, not in the Application project.
-- **Expected:** Business rules sit in the Application layer and can be tested without the web or the database.
-- **Impact:** Rules are harder to test and can differ between entry routes, as GAP-018 shows.
+- **Description:** All 13 files in the API `Features` folder use the database class directly. Invoice and money rules sit in the API project, not in the Application project. Most API features also use the database context directly (all 14 files in the Features folder use it).
 - **Evidence:** source read only, not run
-- **Source:** `api/src/ProBookz.Api/Features/InvoiceService.cs:22`
-- **Proposed correction:** Move the invoice, bulk entry and money rules into the Application project step by step, when each one is repaired. No large rewrite.
-- **Target phase:** P01
-- **Requirement:** PB-R01-03
-- **Proposed importance:** Medium
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Rules are harder to test and can differ between entry routes, as GAP-018 shows.
+- **Provisional decision:** No large rewrite. Move each rule when its phase repairs it. No new repository layer only for a pattern.
+- **Proposed correction:** Follow `ARCHITECTURE_ASSESSMENT.md`: shared money checks and calculations first (P03), then approval and conversion (P04).
+- **Owner:** Development
+- **Target phase:** P01 onward, step by step
 - **Status:** Open
+- **Closure evidence:** Assessment done in P01 (`ARCHITECTURE_ASSESSMENT.md`). Part done: ids, roles, approval and row security are checked in shared places. The financial code is not moved yet.
+- **Independent P00 review:** High, target P01 onward, step by step (we proposed Medium)
+- **Linked gaps:** GAP-030
+- **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:22`. **Requirement:** PB-R01-03
 
 ### GAP-030: Reports load the whole business
 
-- **Category:** Performance
+- **Originating phase:** P00
+- **Category:** Database and performance
 - **Description:** Each report loads the full ledger data of the business into memory.
-- **Expected:** Reports stay fast at the approved data volume.
-- **Impact:** Reports may slow down as data grows. No load test was run.
 - **Evidence:** source read only, not run
-- **Source:** `api/src/ProBookz.Infrastructure/LedgerLoader.cs:10`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Reports may slow down as data grows. No load test was run.
+- **Provisional decision:** Accept for the small volumes of today. Measure again in each money phase.
 - **Proposed correction:** Measure with the approved volume (PB-Q54). Then filter and total in the database where needed.
-- **Target phase:** P11
-- **Requirement:** PB-R11-03
-- **Proposed importance:** Medium
+- **Owner:** Development
+- **Target phase:** P03 onward, P11
 - **Status:** Open
+- **Closure evidence:** First measurement in P01 (`evidence/P01_checks/speed.txt`): with 60,000 entries, about one year at 200 a day, the dashboard needs 0.6 seconds and receivables 0.8 seconds. With 120,000 entries they need 1.4 and 2.5 seconds. Not corrected yet.
+- **Independent P00 review:** High, target P03 onward, P11 (we proposed Medium)
+- **Linked gaps:** GAP-029
+- **Source at P00:** `api/src/ProBookz.Infrastructure/LedgerLoader.cs:10`. **Requirement:** PB-R11-03
 
 ### GAP-031: No warning when two people edit one record
 
-- **Category:** Engineering
+- **Originating phase:** P00
+- **Category:** Engineering quality
 - **Description:** No table has a version check for simultaneous edits. If two people edit the same record, the last save should win without a warning.
-- **Expected:** The second person is told that the record changed.
-- **Impact:** One person's change can be lost unseen. The error handler exists, but no version field is configured. Not run.
 - **Evidence:** source read only, not run
-- **Source:** `api/src/ProBookz.Api/Common/Common.cs:20`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** One person's change can be lost unseen. The error handler exists, but no version field is configured. Not run.
+- **Provisional decision:** Keep last save wins.
 - **Proposed correction:** Add a version field to records that carry money and return the existing "someone else changed this" message.
-- **Target phase:** P03
-- **Requirement:** PB-R03-04
-- **Proposed importance:** Medium
+- **Owner:** Development
+- **Target phase:** P03, P04
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** High, target P03, P04 (we proposed Medium)
+- **Linked gaps:** GAP-012
+- **Source at P00:** `api/src/ProBookz.Api/Common/Common.cs:20`. **Requirement:** PB-R03-04
 
 ### GAP-032: Two rounding rules are used
 
-- **Category:** Financial
+- **Originating phase:** P00
+- **Category:** Financial correctness
 - **Description:** Percentage commission rounds an exact half to the nearest even fils. Other money amounts round the half up.
-- **Expected:** One rounding rule, approved by finance.
-- **Impact:** 5% of 100.10 gives 5.00 here and would give 5.01 with the other rule. Worked out from the code, not run.
 - **Evidence:** source read only, not run
-- **Source:** `api/src/ProBookz.Application/Ledger/Ledger.cs:218`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Low
+- **Business and technical impact:** 5% of 100.10 gives 5.00 here and would give 5.01 with the other rule. Worked out from the code, not run.
+- **Provisional decision:** Keep the supplied rounding until finance chooses.
 - **Proposed correction:** Use one rounding rule after finance chooses it.
+- **Owner:** Development, with the owner and finance for the rule
 - **Target phase:** P08
-- **Requirement:** PB-R08-06
-- **Proposed importance:** Low
 - **Status:** Open
+- **Closure evidence:** None yet.
+- **Source at P00:** `api/src/ProBookz.Application/Ledger/Ledger.cs:218`. **Requirement:** PB-R08-06
+
+### GAP-033: Removed people kept access until their token ended
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** A person removed from a business could still read and write with the token they already had, for up to 15 minutes.
+- **Evidence:** `evidence/P01_checks/before_fix.txt` (baseline: read 200, write 200 after removal)
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** A dismissed employee could copy or change data.
+- **Provisional decision:** Check user, membership, role and plan in the database on every request.
+- **Proposed correction:** Done in P01.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** Refused on the next click. Tests: `Removed_member_loses_access_with_the_same_token`, `Role_and_plan_changes_work_at_once`, `Changing_the_password_ends_every_other_session`. Independent verification: PENDING.
+
+### GAP-034: Switching business left the old business's figures on the dashboard
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** After choosing another business, the dashboard still showed the sales and balances of the previous one.
+- **Evidence:** `evidence/P01_screenshots/baseline-after-switch.png`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** Wrong figures under the wrong business name.
+- **Provisional decision:** Start every screen again after a switch.
+- **Proposed correction:** Done in P01.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** `evidence/P01_screenshots/p01-after-switch.png` and `ui_results.json`, area "switch". Independent verification: PENDING.
+
+### GAP-035: Two browser tabs could mix two businesses
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** After a token refresh, a tab could move to the business chosen in another tab and repeat a save there.
+- **Evidence:** Source read (`web/src/api.ts`, `Auth.cs` refresh). Not reproduced on the baseline.
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** An entry could be saved in the wrong business.
+- **Provisional decision:** A tab keeps its business. A save is never repeated in another business.
+- **Proposed correction:** Done in P01.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** `ui_results.json`: the save went to the business shown in the tab. Test: `Refresh_keeps_the_business_of_the_tab_and_never_picks_another_one`. Independent verification: PENDING.
+
+### GAP-036: Platform admin skipped the rules inside a business and left no trace
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** The ProBookz super admin passed every role and plan check inside a business, and plan changes and reset links were not logged.
+- **Evidence:** Source read (`Common.cs`, `AdminEndpoints.cs`); `evidence/P01_checks/before_fix.txt`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** Support staff could act in a business unseen.
+- **Provisional decision:** No shortcut inside a business. Every plan change and reset link is in that business's audit log.
+- **Proposed correction:** Done in P01. Support access rules need PB-Q46.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** Test: `Super_admin_manages_plans_but_cannot_open_a_business`. Independent verification: PENDING.
+
+### GAP-037: Role changes, invitations and reset links were not in the audit log
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** Inviting, changing a role, removing a person and making a reset link left 0 audit rows. Audit rows could also be changed in the database.
+- **Evidence:** `evidence/P01_checks/before_fix.txt`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** Nobody could see who gave access.
+- **Provisional decision:** Log each action. The database refuses to change or delete audit rows.
+- **Proposed correction:** Done in P01.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** Tests: `Team_changes_are_in_the_audit_log`, `Audit_log_can_only_be_added_to`. Independent verification: PENDING.
+
+### GAP-038: Private reminders were visible to everyone
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** "My reminders" of one person were shown to all, and a reply to a staff reminder could carry any name.
+- **Evidence:** `evidence/P01_checks/before_fix.txt`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Medium
+- **Business and technical impact:** Private notes were exposed and replies could be forged.
+- **Provisional decision:** A reminder belongs to its writer. The server sets the name on a reply.
+- **Proposed correction:** Done in P01.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** Test: `Reminders_are_private_and_replies_carry_the_real_name`. Independent verification: PENDING.
+
+### GAP-039: A badly formed request gave error 500
+
+- **Originating phase:** P01
+- **Category:** Functional parity
+- **Description:** Missing or wrong fields gave "Something went wrong" and error 500.
+- **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Medium
+- **Business and technical impact:** Users and support could not see what was wrong.
+- **Provisional decision:** Answer error 400 with a clear message.
+- **Proposed correction:** Done in P01. Row-by-row messages in bulk entry stay in GAP-003.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** Test: `Bad_input_is_a_clear_400`. Independent verification: PENDING.
+
+### GAP-040: Most screens still have English text inside
+
+- **Originating phase:** P01
+- **Category:** UI/UX
+- **Description:** The shell, sign-in, dashboard and shared parts use the text file. About 1,220 texts are still inside other screens and server messages are English. Amounts are shown without "AED".
+- **Evidence:** `evidence/P01_checks/strings_inventory.txt`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** A second language is not possible yet.
+- **Provisional decision:** Release English only.
+- **Proposed correction:** Move the texts of each screen when its phase repairs it. `npm run strings` counts the rest.
+- **Owner:** Development
+- **Target phase:** P02 to P10
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-041: Arabic and right-to-left are not released
+
+- **Originating phase:** P01
+- **Category:** Functional parity
+- **Description:** The base works with two test languages. No Arabic text, printed document or right-to-left release exists.
+- **Evidence:** `evidence/P01_screenshots/layout-rtl-1366.png` (test language only)
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Arabic users must work in English.
+- **Provisional decision:** BLOCKED on PB-Q49. No translation is invented.
+- **Proposed correction:** Add the approved languages and check screens and printed documents.
+- **Owner:** Customer owner and Product owner
+- **Target phase:** P10
+- **Status:** Deferred
+- **Closure evidence:** None yet.
+
+### GAP-042: Staff could see profit figures of entries
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** The server sent the profit of each entry to staff and PRO logins (records list, invoice, work items, CSV file, staff report). Quick entry showed it on the screen.
+- **Evidence:** `evidence/P00_component_probes/component_probe_results.json`; P00 review, section 9
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** High
+- **Business and technical impact:** Staff can learn the margins.
+- **Provisional decision:** Profit goes only to roles that may open the profit and loss report: owner, manager, CFO and accountant (PB-Q46).
+- **Proposed correction:** Done in P01. Staff still see service charge, commission and fee, because they enter them; they could work out the profit from these. Hiding them needs a customer decision (PB-Q46).
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** Test: `Profit_is_sent_only_to_finance`; screenshot `approved-staff.png`. Independent verification: PENDING.
+- **Independent P00 review:** Separate security finding. Severity High is our proposal
+- **Linked gaps:** GAP-016
+
+### GAP-043: Signing out does not end the access token at once
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** After sign-out the short token stays valid for up to 15 minutes. Re-use of an old refresh cookie is refused, but it does not end the other sessions.
+- **Evidence:** Source read (`Auth.cs`)
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** A copied token works a little longer.
+- **Provisional decision:** Accept 15 minutes. Changing the password or removing the person ends access at once.
+- **Proposed correction:** End the session on the server at sign-out and react to a re-used cookie.
+- **Owner:** Development
+- **Target phase:** P11
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-044: The database has no foreign keys between business tables
+
+- **Originating phase:** P01
+- **Category:** Database and performance
+- **Description:** Links between records are checked by the application only, apart from invoice lines and payment parts.
+- **Evidence:** Migration `Initial`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** A direct change in the database can leave broken links.
+- **Provisional decision:** `ReferenceGuard` checks every save.
+- **Proposed correction:** Add foreign keys that include the business id, table by table.
+- **Owner:** Development
+- **Target phase:** P03 to P06
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-045: Row security changes backup and hand work in the database
+
+- **Originating phase:** P01
+- **Category:** Deployment readiness
+- **Description:** A normal login sees no rows without a chosen business, `pg_dump` needs an administrator, and a data-changing migration must take care of it. The guard is off if the API signs in as a superuser.
+- **Evidence:** README sections 2 and 13; `api/scripts/create-app-login.sql`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e (the P01 change itself)
+- **Severity:** Medium
+- **Business and technical impact:** A backup made with the wrong login fails.
+- **Provisional decision:** Migrations and backups run as administrator, the API as `probookz_app`. The API warns and `/health/ready` reports it.
+- **Proposed correction:** Write and test the production runbook.
+- **Owner:** Development
+- **Target phase:** P12
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-046: Old entries may still hold ids of another business
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** Rows saved before P01 through GAP-015 are not searched or changed by the upgrade.
+- **Evidence:** GAP-015
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** A wrong link could stay in old data.
+- **Provisional decision:** No old data is changed. Only synthetic data exists today, as far as we know.
+- **Proposed correction:** Add a check report before real data is migrated.
+- **Owner:** Development
+- **Target phase:** P10
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-047: No approved reference screens for the shell
+
+- **Originating phase:** P01
+- **Category:** UI/UX
+- **Description:** No authorised captures of the old system were supplied for the comparison (ST-02).
+- **Evidence:** Requirement UI-06
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Low
+- **Business and technical impact:** The new shell was not compared with the old screens.
+- **Provisional decision:** Use our own task-first design. Nothing was copied.
+- **Proposed correction:** Compare when the customer supplies screens that may be used (PB-Q57, PB-Q63).
+- **Owner:** Customer owner
+- **Target phase:** P04
+- **Status:** Deferred
+- **Closure evidence:** None yet.
+
+### GAP-048: Basic plan in the code differs from the README
+
+- **Originating phase:** P01
+- **Category:** Functional parity
+- **Description:** The README lists enquiries and approvals under Full. The code gives them to Basic too.
+- **Evidence:** `api/src/ProBookz.Domain/Common.cs`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Customers may get more, or less, than they pay for.
+- **Provisional decision:** Keep the code as supplied and say so in the README.
+- **Proposed correction:** Set the split after PB-Q48.
+- **Owner:** Product owner
+- **Target phase:** P10
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-049: Accessibility is only partly checked
+
+- **Originating phase:** P01
+- **Category:** UI/UX
+- **Description:** Shell, search and dashboard were checked with the keyboard. In other screens a table row opens only with a click. No screen-reader test was made.
+- **Evidence:** `evidence/P01_screenshots/ui_results.json`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Some users cannot work with the keyboard alone.
+- **Provisional decision:** Accept for P01.
+- **Proposed correction:** Make rows reachable by keyboard and test with a screen reader.
+- **Owner:** Development
+- **Target phase:** P11
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-050: No automatic build and test on each push
+
+- **Originating phase:** P01
+- **Category:** Testing and regression
+- **Description:** There is no CI. The browser checks are a script in the engineering repository and are run by hand.
+- **Evidence:** Repository files
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** A later change can break something unseen.
+- **Provisional decision:** Run `Check-P01.ps1` for every submission.
+- **Proposed correction:** Add a pipeline with PostgreSQL and the browser checks.
+- **Owner:** Development
+- **Target phase:** P11
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-051: Source ownership and publication permission are not confirmed
+
+- **Originating phase:** P00
+- **Category:** Pending approvals
+- **Description:** Nobody has confirmed in writing who owns the source and whether it may be public (PB-D01, PB-Q63). The independent review reports that both repositories were made public on or before 2026-12-30. We have no written permission on file.
+- **Evidence:** P00 submission
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** High
+- **Business and technical impact:** Publishing without consent can break rights.
+- **Provisional decision:** The permission stays recorded as not confirmed. Sahir and the lead decide whether the repositories stay public until it is given.
+- **Proposed correction:** Written answer from the code owner.
+- **Owner:** Project lead and code owner
+- **Target phase:** P12
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-052: P00 scope baseline (ST-01) and signatures are missing
+
+- **Originating phase:** P00
+- **Category:** Pending approvals
+- **Description:** SC-01 to SC-05, the customer mapping, the component decisions and the finance figures are not signed.
+- **Evidence:** P00 submission
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Scope can still change.
+- **Provisional decision:** Build only the approved P01 to P12 work. Leave SC-01 to SC-05 unbuilt.
+- **Proposed correction:** Get the signatures and record them in the customer register.
+- **Owner:** Project lead, customer owner, finance
+- **Target phase:** P12
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent P00 review:** ST-01 stays OPEN
+
+### GAP-053: Two workbook parts could not be compared
+
+- **Originating phase:** P00
+- **Category:** Testing and regression
+- **Description:** Case R05 has no figures. The government-fee part of P6 has no matching figure in the app.
+- **Evidence:** `WORKBOOK_RESULTS.md`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** These two results are unknown.
+- **Provisional decision:** Report them as not run.
+- **Proposed correction:** Compare when finance supplies the figures (PB-D08).
+- **Owner:** Finance
+- **Target phase:** P08
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-054: P00 and P01 checks had run on the baseline ZIP, not on the Git commit
+
+- **Originating phase:** P00
+- **Category:** Testing and regression
+- **Description:** The extra P00 checks and the P01 browser checks ran on the supplied ZIP plus the P01 files, because the private repository could not be reached. `web/package-lock.json` was not compared with the commit in P00.
+- **Evidence:** P00 review, sections 1 to 4
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Medium
+- **Business and technical impact:** A difference between ZIP and commit would be missed.
+- **Provisional decision:** Corrected in P01.
+- **Proposed correction:** Repeat the checks on the exact commit.
+- **Owner:** Sahir
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** All 75 supplied files, with `web/package-lock.json`, are the same in the commit. The P00 build, 29 tests, 43 workbook runs and all probes were repeated on a clean clone of f789e2ae9ffb704caa7beb565a20a0506cde120e: same results (`evidence/P01_checks/p00_exact_commit.txt`). The P01 checks ran on that commit plus the P01 files, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7. `evidence/P01_local/SUMMARY.txt` shows the tree of the submitted commit. Independent verification: PENDING.
+
+### GAP-055: Support can make a password link for any user
+
+- **Originating phase:** P01
+- **Category:** Security and tenant isolation
+- **Description:** The platform admin can make a reset link for any user and so take over an account.
+- **Evidence:** `AdminEndpoints.cs`
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Severity:** Medium
+- **Business and technical impact:** Misuse of support rights.
+- **Provisional decision:** Keep as supplied, because there is no email service. It is now in the audit log of each business of that person.
+- **Proposed correction:** Set the support consent rule (PB-Q46) and add email reset.
+- **Owner:** Customer owner and Development
+- **Target phase:** P10
+- **Status:** Open
+- **Closure evidence:** None yet.
+
+### GAP-056: Code analyzer crashed on every build
+
+- **Originating phase:** P00
+- **Category:** Engineering quality
+- **Description:** The .NET route analyzer stopped with an internal error (warning AD0001), so its checks did not run. Cause: two routes in `Crud.cs` take a body of a generic type.
+- **Evidence:** `evidence/P01_checks/build.txt`; P00 build with 9 warnings
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Low
+- **Business and technical impact:** Real warnings could be missed.
+- **Provisional decision:** Corrected in P01.
+- **Proposed correction:** Give the two route handlers through a variable, so the analyzer skips them. No change in behaviour.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** The build shows 0 warnings and 0 errors (`evidence/P01_checks/build.txt`). Independent verification: PENDING.
+- **Source at P00:** P00 independent review. **Requirement:** Section 10
+
+### GAP-057: P00 Repomix was not complete and its checksum was not verified by the reviewer
+
+- **Originating phase:** P00
+- **Category:** Testing and regression
+- **Description:** The P00 Repomix left out `web/package-lock.json`. The reviewer did not recompute the checksum.
+- **Evidence:** P00 review, sections 1 and 10
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Severity:** Low
+- **Business and technical impact:** The review copy could differ from the source.
+- **Provisional decision:** A new Repomix is made in P01.
+- **Proposed correction:** Include every tracked file and compare each one with the commit.
+- **Owner:** Development
+- **Target phase:** P01
+- **Status:** Resolved
+- **Closure evidence:** `evidence/repomix-P01.xml` has all 96 files; each was compared with the source. To check the file: `Get-FileHash evidenceepomix-P01.xml` and compare with `P01_SUBMISSION.md`. Independent verification: PENDING.
+- **Source at P00:** P00 independent review. **Requirement:** Section 10

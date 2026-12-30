@@ -1,0 +1,5 @@
+Source: P00 commit f789e2ae plus the P01 files, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+PostgreSQL 16.16: Passed!  - Failed:     0, Passed:   101, Skipped:     0, Total:   101, Duration: 20 s - ProBookz.Tests.dll (net10.0)
+PostgreSQL 17.12: Passed!  - Failed:     0, Passed:   101, Skipped:     0, Total:   101, Duration: 20 s - ProBookz.Tests.dll (net10.0)
+PostgreSQL 18.7: Passed!  - Failed:     0, Passed:   101, Skipped:     0, Total:   101, Duration: 20 s - ProBookz.Tests.dll (net10.0)
+Without a database: Passed!  - Failed:     0, Passed:    78, Skipped:    23, Total:   101, Duration: 223 ms - ProBookz.Tests.dll (net10.0)

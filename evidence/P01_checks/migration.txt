@@ -1,0 +1,9 @@
+Copy of a baseline database (PostgreSQL 16.16), made-up data: 57 businesses, 55 entries, 36 invoices, 467 audit rows
+Applying migration '20261229095929_TenantRowSecurity'.
+  all rows of 48 tables unchanged
+Reverting migration '20261229095929_TenantRowSecurity'.
+  all rows of 48 tables unchanged
+Applying migration '20261229095929_TenantRowSecurity'.
+  all rows of 48 tables unchanged
+Tables with row security: 43
+Customers seen by the app login without a chosen business: 0 of 57

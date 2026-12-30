@@ -1,0 +1,13 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  ProBookz.Domain -> <app repo>\api\src\ProBookz.Domain\bin\Debug\net10.0\ProBookz.Domain.dll
+  ProBookz.Application -> <app repo>\api\src\ProBookz.Application\bin\Debug\net10.0\ProBookz.Application.dll
+  ProBookz.Infrastructure -> <app repo>\api\src\ProBookz.Infrastructure\bin\Debug\net10.0\ProBookz.Infrastructure.dll
+  ProBookz.Api -> <app repo>\api\src\ProBookz.Api\bin\Debug\net10.0\ProBookz.Api.dll
+  ProBookz.Tests -> <app repo>\api\tests\ProBookz.Tests\bin\Debug\net10.0\ProBookz.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:41.00

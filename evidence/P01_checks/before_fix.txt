@@ -1,0 +1,8 @@
+Supplied source (baseline ZIP v1.0.0), PostgreSQL 16.16, synthetic data
+removed staff member still reads customers with old token: 200 writes: 200
+staff login sees gross pay: 200 4000.0
+staff sees owner's 'My reminders': ['owner private']
+audit rows for role/invite/reset actions: 0 of 2
+reference check /payments 400
+reference check /companies 200
+bad json: 500

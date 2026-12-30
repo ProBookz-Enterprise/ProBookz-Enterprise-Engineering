@@ -1,0 +1,8 @@
+After P01, same checks
+removed staff member still reads customers with old token: 403 writes: 403
+staff login sees gross pay: 200 no pay data
+staff sees owner's 'My reminders': []
+audit rows for role/invite/reset actions: 5 of 7
+reference check /payments 400
+reference check /companies 400
+bad json: 400

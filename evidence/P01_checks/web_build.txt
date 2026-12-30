@@ -1,0 +1,20 @@
+
+added 68 packages, and audited 69 packages in 4s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> probookz-web@1.0.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 46 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:   0.26 kB
+dist/assets/index-jAWwGqVU.css    8.85 kB │ gzip:   2.63 kB
+dist/assets/index-CiykQXiq.js   410.93 kB │ gzip: 117.76 kB
+✓ built in 1.34s

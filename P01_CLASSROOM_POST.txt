@@ -1,0 +1,51 @@
+P01 SUBMISSION: ProBookz, application shell, tenancy and permission foundation
+
+RECOMMENDATION: PASS WITH ACCEPTED LIMITATIONS
+This is our recommendation. The independent reviewer makes the decision. The points from the P00 review are answered in P00_REVIEW_RESPONSE.md.
+
+REPOSITORIES
+Application: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Business-Management
+Engineering: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Engineering
+App SHA (tested commit): <APP SHA>
+App SHA of P00: f789e2ae9ffb704caa7beb565a20a0506cde120e
+Engineering SHA: <ENGINEERING SHA>
+Repomix: evidence/repomix-P01.xml, 96 files, SHA-256 b9c92f934242e7b3843383ae0ab5db8e8bcd6aeb23a800ceaa7c72d18c6fbc17
+
+WHAT IS NEW
+Sign-in, membership, role and plan are checked on every request. A removed person loses access at once.
+Ids of another business are refused everywhere. PostgreSQL row security is the second guard.
+Pay data, profit and PRO rights are limited. An approved entry can be changed only by a role that may give that approval. Access and plan changes are in the audit log.
+New shell: business and role always visible, Ctrl+K search, + New button, working alert links, clear error messages, phone layout.
+Base for more languages. Only English is released.
+No money rule or calculation was changed.
+
+RESULTS ON THE TESTED COMMIT (evidence/P01_local/SUMMARY.txt)
+<PASTE THE RESULT LINES OF SUMMARY.txt HERE>
+
+EXTRA CHECKS (separate Linux environment, clean clone of f789e2ae plus the P01 files, made-up data)
+Git tree tested: f6cd0e097785e5403311144e208ba7586e5d9ef7 (SUMMARY.txt shows the tree of the submitted commit)
+101 of 101 tests on PostgreSQL 16.16, 17.12 and 18.7
+43 of 43 browser checks, with screenshots
+Regression: 43 of 43 workbook runs match.
+P00 limitation closed on our side: all 75 supplied files, with package-lock.json, match the commit, and the P00 checks gave the same results on a clean clone of f789e2ae.
+
+REGISTERS
+Gap register: 57 gaps, 23 resolved (independent verification pending), 32 open, 2 deferred. 2 Critical and 11 High are still open. Severity and targets follow the P00 review.
+Customer register: 6 provisional decisions, the provisional role table, all questions and assumptions.
+
+OPEN CRITICAL AND HIGH GAPS
+Critical: GAP-012 (who may change an approved entry is done in P01, the workflow is P04), GAP-013 (P03, P04)
+High, money rules and entry: GAP-002, 018, 019 (P03), GAP-011, 014 (P04), GAP-027, 031 (P03, P04)
+High, backup of files: GAP-020 (P07, P12)
+High, structure and speed: GAP-029, 030 (step by step)
+High, source ownership and publication permission: GAP-051 (not confirmed)
+
+LIMITATIONS
+The role table is our safe assumption until the customer answers PB-Q46 and PB-Q17.
+Arabic is blocked until PB-Q49 is answered. Most other screens still have English text inside.
+The shell was not compared with the old screens, because no authorised screens were supplied.
+No test with many users at once, no screen-reader test and no cloud deployment was made.
+Details: P01_SUBMISSION.md
+
+NEXT
+P02 starts under the standing authorization.

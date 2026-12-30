@@ -1,8 +1,39 @@
-# Customer Register: P00 findings
+# Customer Register
 
-This is the Customer Feedback and Clarification Register. It joins the first P00 register with the extra P00 checks. Every item is **OPEN**. Nobody has approved an answer, and nothing here changes the app.
+**Updated for P01 after the independent P00 review (2026-12-30).** P01 changes: section 0 is new, PB-Q17, PB-Q46, PB-Q48, PB-Q49 and PB-Q57 have a provisional decision, and assumptions A10 to A19 were added. No customer answer was received in P01.
+
+This is the Customer Feedback and Clarification Register. Every item is **OPEN**. Nobody has approved an answer. A provisional decision is ours; it lets the work continue and can be changed.
 
 Until an item is answered, its affected work waits and other approved work continues. Record each answer with the name, date and place of approval.
+
+## 0. Provisional decisions made in P01
+
+| ID | Approval or answer requested | Why we continue | Provisional decision in the app | What is affected if the answer differs | Gaps | Resolve in |
+| --- | --- | --- | --- | --- | --- | --- |
+| PB-Q46 (roles) | Is the table below right for each role? | The app already has six roles, and the supplied rights exposed pay and money | The table below. It only removes rights; no role received a new right | One rule per page and per API route. No data changes | GAP-016, 022, 042 | P04 |
+| PB-Q46 (access) | Who may invite, remove and recover users? May ProBookz support enter a business? | Access control cannot wait | Owner, manager and CFO invite. Only the owner makes an owner or CFO. Links last 7 days (invite) and 24 hours (password). Support cannot enter a business without an invitation | Invitation and reset screens | GAP-036, 037, 055 | P07, P10 |
+| PB-Q17 | Who may edit, approve, unlock and delete? | The P00 review asks for the access rule in P01 and the workflow in P04 | PRO cannot edit entries. While approvals are on, only the owner or CFO changes, rejects or deletes an entry with the final approval, and only a manager, the owner or the CFO one with the first approval. Only the owner or CFO switches approvals on or off | Approvals and record editing | GAP-012, 021 | P04 |
+| PB-Q48 | Which screens belong to Basic and Full? | Plan checks already work | The split in the supplied code | Menu and plan checks | GAP-048 | P10 |
+| PB-Q49 | Which languages, on which screens and documents? | English work is not affected | English only. Numbers use 0 to 9, dates use day month year | Texts and layout. Amounts, dates and rights never depend on the language | GAP-040, 041 | P10 |
+| PB-Q57 | Which searches, lists and reports do users need, and are old screens available for comparison? | A basic search was required in P01 | Ctrl+K finds customers, invoices, quotations, work items, companies and employees by name, phone or number | Search only | GAP-047 | P04 |
+
+### Provisional role table
+
+| Area | Owner | Manager | CFO | Accountant | Staff | PRO |
+| --- | --- | --- | --- | --- | --- | --- |
+| Change an entry with final approval (approvals on) | Yes | No | Yes | No | No | No |
+| Change an entry with the first approval (approvals on) | Yes | Yes | Yes | No | No | No |
+| Profit of an entry | Yes | Yes | Yes | Yes | No | No |
+| Dashboard | Full | Full | Full | Without profit | Without profit | Work and own reminders only |
+| Work items, companies, employees, document tracker, hub | Yes | Yes | Yes | Yes | Yes | Yes |
+| Quick and bulk entry, invoices, customers, enquiries | Yes | Yes | Yes | Yes | Yes | No |
+| Payments, expenses, cash and bank | Yes | Yes | Yes | Yes | Yes, without pay details | No |
+| Reconcile, bank statement, profit and loss, VAT, commission | Yes | Yes | Yes | Yes | No | No |
+| Pay, IBAN and identity details, payroll | Yes | Yes | Yes | Yes | Own only | Own only |
+| Settings, users, staff list changes | Yes | Yes | Yes | No | No | No |
+| Audit log, backup, partner shares | Yes | No | Yes | No | No | No |
+
+Documents, hub, banking and VAT also need the Full plan.
 
 ## 1. Scope choices (ST-01)
 
@@ -34,7 +65,7 @@ The proposal in Set 01 is to keep all five in the first release. The customer de
 | PB-Q56 | Confirm source code, repository, cloud, domains, credentials, licenses, documentation and support handover using the signed agreement. | Needed for handover and ownership | Customer owner, Ziyabo | P00, P12 | OPEN |
 | PB-Q58 | Which preservation candidates and recommendations are mandatory initial scope? Who signs financial examples, states, permissions, migration and release acceptance? | Needed for the signed scope (ST-01) | Customer owner, Ziyabo, FDE | P00, P12 | OPEN |
 | PB-Q63 | Confirm source rights, supplier licenses, candidate adoption vs clean rebuild, and which reference screens may be shared. | Needed for the reuse decision (PB-D01) | Sahir, technical lead, rights owner | P00 | OPEN |
-| Ownership | Who owns the source code, and who can approve publication? PENDING CONFIRMATION. | Needed before any public access (PB-D01) | Project lead, code owner | P00 | OPEN |
+| Ownership | Who owns the source code, and who can approve publication? PENDING CONFIRMATION. The P00 reviewer reports that both repositories are public now. | Needed before any public access (PB-D01) | Project lead, code owner | P00 | OPEN |
 | Move | When should the repositories move to the Ziyabo GitHub organization? | Pending discussion with Sahir and Mubashira | Project lead | P12 | OPEN |
 
 ## 4. Questions raised by the test results
@@ -121,6 +152,16 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A6 | The plan limits written in the code are only what the app does now, not the agreed plans (PB-D02, PB-Q48). | Basic and Full comparison below | Product owner and finance | OPEN |
 | A7 | The "expected" result in each gap is a proposal. | `GAP_REGISTER.md` | Project lead | OPEN |
 | A8 | A walk-in customer in bulk entry is expected to work without choosing an existing customer. The app refuses it today. | GAP-003 | Customer owner | OPEN |
+| A10 | The role table in section 0 is a safe start. | P01 rights | Customer owner | OPEN |
+| A11 | An accountant may see pay data, because they run payroll in the supplied app. | GAP-016 | Customer owner | OPEN |
+| A12 | "My reminders" are private. | GAP-038 | Customer owner | OPEN |
+| A13 | Staff see their own leave and attendance only. | P01 rights | Customer owner | OPEN |
+| A14 | A cash book shows staff the amount of a salary payment, but not the person. | GAP-016 | Customer owner and finance | OPEN |
+| A15 | A changed role or password works at once, and the person may have to sign in again. | GAP-033 | Customer owner | OPEN |
+| A16 | The menu starts with money for an accountant and with reports for a CFO. All pages keep their old names. | Menu | Customer owner | OPEN |
+| A17 | PostgreSQL 17 is the supported version; 16 and 18 are tested too. | GAP-009 | Project lead | OPEN |
+| A19 | Profit is for the owner, manager, CFO and accountant. Staff and PRO do not get it. | GAP-042 | Customer owner | OPEN |
+| A18 | No real customer data is in any database yet. | GAP-046 | Sahir | OPEN |
 | A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
 
 ## 7. Basic and Full plans in the app now
@@ -147,7 +188,19 @@ These come from the customer call notes in Set 01 and the mapping. The notes are
 | WhatsApp button on enquiries | Not present | Link only, or sending through a service (PB-Q51) | P07 | OPEN |
 | Arabic and other languages | English back office | Which languages and where (PB-Q49) | P01, P10 | OPEN |
 
-## 9. Evidence notes from the manual test
+## 9. What users will notice after P01
+
+Useful for training. No customer feedback on it was received yet.
+
+- Everybody signs in once again after the update.
+- Search (Ctrl+K) and **+ New** are at the top. The role is shown beside the business name.
+- Staff no longer see colleagues' pay, leave and attendance. PRO logins lose the money, sales and customer pages.
+- When approvals are on, staff cannot change an approved entry. A manager cannot change one with the final approval.
+- Staff no longer see the profit in Quick entry and in Staff performance.
+- A page that is not allowed says why, instead of showing an error.
+- The amounts, invoice numbers and calculations did not change.
+
+## 10. Evidence notes from the manual test
 
 - Quick entry VAT: government fee 100, service charge 50 and VAT 2.50 gave 152.50.
 - Separate businesses: Beta Stores could not see Alpha Traders invoices.
