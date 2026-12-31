@@ -1,0 +1,17 @@
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.85
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `ProBookz.Api` has no vulnerable packages given the current sources.
+The given project `ProBookz.Application` has no vulnerable packages given the current sources.
+The given project `ProBookz.Domain` has no vulnerable packages given the current sources.
+The given project `ProBookz.Infrastructure` has no vulnerable packages given the current sources.
+The given project `ProBookz.Tests` has no vulnerable packages given the current sources.
+dist/assets/index-BhMxViUS.css   10.07 kB │ gzip:   2.98 kB
+dist/assets/index-BMCcjZxz.js   499.10 kB │ gzip: 145.08 kB
+✓ built in 899ms
+found 0 vulnerabilities

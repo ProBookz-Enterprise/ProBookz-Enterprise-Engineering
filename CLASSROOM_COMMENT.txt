@@ -1,0 +1,25 @@
+ANSWER TO THE INDEPENDENT P03 REVIEW (ProBookz)
+
+Thank you for the review. We note the outcome: PASS WITH ACCEPTED LIMITATIONS, financial acceptance pending, no production approval.
+
+The P03 and P04 commits stay as submitted. We checked every finding against the P04 source and added one commit on top of P04.
+
+App SHA: <PASTE APP SHA>
+Engineering SHA: <PASTE ENGINEERING SHA>
+Git tree: c2e02efb8e8de141a55d8dc4dd91e6620c929f92
+Repomix: evidence/repomix-P04-followup.xml, 131 files, SHA-256 b5e0cb47913b3cb8f74227515cc37ac79f59dbb548a50f8eaacef234085b072f
+
+CORRECTED
+1. Repeated requests: lists that hold money (cheques, bills, cash books, card statements) are now covered, and a repeat after the role changed is refused. This is a bounded protection, not a guarantee against every duplicate.
+2. An invoice that goes back to its first customer shows the details of the first issue again.
+3. Reports of an ended period say that they are a provisional view and not a certified account.
+
+STILL OPEN, NOT DECIDED BY US
+Negative VAT (GAP-002), fixed commission (GAP-001), reversal policy (GAP-081), closed periods and later rejections (GAP-082), signature of finance (GAP-085), publication permission (GAP-051).
+
+CHECKS
+258 of 258 tests on PostgreSQL 16.16, 17.10 and 18.4 in our test environment. The result on the submitted commit is in evidence/P04_followup_local/SUMMARY.txt.
+Finance cases: 32 match, 3 are refused as expected. Finance has not signed them.
+
+DOCUMENTS
+P03_REVIEW_RESPONSE.md (answer to every finding), P03_FINANCE_CASES_EXPLAINED.md, GAP_REGISTER.md, CUSTOMER_REGISTER.md

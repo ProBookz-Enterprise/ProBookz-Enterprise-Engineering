@@ -1,0 +1,2 @@
+80 businesses x 16 answers: 1280 identical, 0 different; old status codes {200: 1280}
+fields that are new in P04: 

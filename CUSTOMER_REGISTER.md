@@ -1,6 +1,6 @@
 # Customer Register
 
-**Updated for P04 (2026-12-31).** P04 changes: section 0c is new (provisional decisions on entry, approvals and credit), the role table has new lines, assumptions A36 to A44 come from P04 (A45 to A50 from P03), section 3a lists what is missing for P04, section 8 is up to date, and section 9c says what users will notice. The P02 review is answered in P03 (`P02_REVIEW_RESPONSE.md`), and P04 is built on the corrected P03. No customer answer and no P03 review was received.
+**Updated after the P03 review (2026-12-31): section 0d and assumptions A51 to A53 are new.** P04 before that: P04 changes: section 0c is new (provisional decisions on entry, approvals and credit), the role table has new lines, assumptions A36 to A44 come from P04 (A45 to A50 from P03), section 3a lists what is missing for P04, section 8 is up to date, and section 9c says what users will notice. The P02 review is answered in P03 (`P02_REVIEW_RESPONSE.md`), and P04 is built on the corrected P03. No customer answer was received.
 
 This is the Customer Feedback and Clarification Register. Every item is **OPEN**. Nobody has approved an answer. A provisional decision is ours; it lets the work continue and can be changed.
 
@@ -68,6 +68,19 @@ Nobody has approved these. Each one can be changed in one place.
 | PB-Q61 | Real batch size, speed, file format, what happens with wrong rows? | A tested way for 200 rows was asked for | Typing, pasting from Excel, or CSV with a template, up to 1,000 rows. Wrong rows stay on the screen with the reason; the good ones can be saved alone. A job counts as "saved before" when customer, service and application number are the same, or without a number when all facts are the same; a person can say that it is another job. The file is kept. No .xlsx | Bulk entry | GAP-066, 088 | P10 |
 | PB-Q07 | Commission or agent fee without an agent? | Supplied behaviour | Allowed, with a warning before saving | One check | GAP-076 | P08 |
 | Walk-in | Walk-in customer in bulk entry? | Rows would be lost without a rule | A row needs a customer. Walk-in sales use Quick entry | One check | GAP-003 | P05 |
+
+## 0d. After the independent P03 review
+
+The reviewer accepted P03 as bounded engineering work. **This is not a financial approval.** These answers are still needed from the owner and finance:
+
+| ID | Answer requested | What the app does until then | Gaps | Resolve in |
+| --- | --- | --- | --- | --- |
+| PB-D05 (P7) | Does fixed commission count before the work is finished? | Supplied behaviour, shown apart | GAP-001 | P08 |
+| PB-D05, PB-D08 | What is right when the discount is above the charge with VAT? | Refused. This is a technical safety measure, not a tax rule. Old entries stay as they are | GAP-002 | P08, old data in P10 |
+| PB-D04 | Is the agent fee added to what we owe the agent, as the app does? | Supplied behaviour, no automatic set-off between the two agent balances | GAP-085 | P05 |
+| PB-Q13 | If an entry is rejected later, does an old report change, or does the rejection count from its own day? | The old report changes, and says that it is provisional | GAP-082 | P08 |
+| PB-Q20 | How is a posted entry or an issued invoice taken back, and when is a month closed? May an invoice with a payment go to another customer? | Reject, cancel or delete with a reason and the log. No reversal document and no lock. The payment stays with the person who paid | GAP-081, 082 | P08 |
+| ST-04 | Who from finance checks and signs the 35 cases? | Nothing is called approved | GAP-085 | P08 |
 
 ### Provisional role table
 
@@ -269,6 +282,9 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A42 | A date in a file is read day first (31/12/2026). An unclear name, date or amount is never guessed. | PB-Q61 | Operations | OPEN |
 | A43 | The file and the rows of a batch are kept without an end date, because deleting them must not hide posted money. | PB-Q53, PB-Q61 | Customer owner | OPEN |
 | A44 | Work can be marked as finished after the final approval. | PB-Q14 | Operations and finance | OPEN |
+| A51 | A repeated request after the role of the person changed is refused, even if the new role may do the same. | GAP-027 | Development | OPEN |
+| A52 | An issued invoice that goes back to an earlier customer shows the name, TRN and address of that time. | GAP-068 | Finance | OPEN |
+| A53 | A payment stays with the customer who paid when the invoice goes to another customer. | GAP-081 | Finance | OPEN |
 | A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
 
 ## 7. Basic and Full plans in the app now
@@ -350,6 +366,12 @@ Useful for training. No customer feedback on it was received yet.
 - The employee can be chosen on every entry form. Work items show the days until the document expires.
 - With the service rules on (they are off), bulk entry and the data pool also check the service charge, as the other forms do.
 - The update itself changes no amount, balance or report.
+
+## 9d. What users will notice after the P04 follow-up
+
+- Profit and loss, Partners and VAT show a note for a period that has ended: a provisional view, worked out from the entries as they are today.
+- An invoice that goes back to its first customer shows the details of the first issue again.
+- No amount, balance or report changes, and the database does not change.
 
 ## 10. Evidence notes from the manual test
 

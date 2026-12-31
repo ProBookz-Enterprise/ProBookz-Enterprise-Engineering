@@ -1,0 +1,49 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  ProBookz.Domain -> <app repo>/api/src/ProBookz.Domain/bin/Release/net10.0/ProBookz.Domain.dll
+  ProBookz.Application -> <app repo>/api/src/ProBookz.Application/bin/Release/net10.0/ProBookz.Application.dll
+  ProBookz.Infrastructure -> <app repo>/api/src/ProBookz.Infrastructure/bin/Release/net10.0/ProBookz.Infrastructure.dll
+  ProBookz.Api -> <app repo>/api/src/ProBookz.Api/bin/Release/net10.0/ProBookz.Api.dll
+  ProBookz.Tests -> <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll
+Test run for <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:06.61]     ProBookz.Tests.ReviewP03Tests.Going_back_to_the_first_customer_brings_back_the_details_of_the_issue [FAIL]
+  Failed ProBookz.Tests.ReviewP03Tests.Going_back_to_the_first_customer_brings_back_the_details_of_the_issue [4 s]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "Old name TRN-OLD Old street"
+Actual:   "New name TRN-NEW New street"
+           ↑ (pos 0)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP03Tests.Going_back_to_the_first_customer_brings_back_the_details_of_the_issue() in <app repo>/api/tests/ProBookz.Tests/ReviewP03Tests.cs:line 125
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.83]     ProBookz.Tests.ReviewP03Tests.An_old_date_is_worked_out_from_today_and_says_so [FAIL]
+  Failed ProBookz.Tests.ReviewP03Tests.An_old_date_is_worked_out_from_today_and_says_so [404 ms]
+  Error Message:
+   System.Collections.Generic.KeyNotFoundException : The given key was not present in the dictionary.
+  Stack Trace:
+     at System.Text.Json.JsonElement.GetProperty(String propertyName)
+   at ProBookz.Tests.ReviewP03Tests.An_old_date_is_worked_out_from_today_and_says_so() in <app repo>/api/tests/ProBookz.Tests/ReviewP03Tests.cs:line 173
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:08.89]     ProBookz.Tests.ReviewP03Tests.A_repeat_needs_the_same_access_as_the_first_request [FAIL]
+[xUnit.net 00:00:09.05]     ProBookz.Tests.ReviewP03Tests.Lists_that_hold_money_are_saved_once_too [FAIL]
+  Failed ProBookz.Tests.ReviewP03Tests.A_repeat_needs_the_same_access_as_the_first_request [353 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 403
+Actual:   204
+  Stack Trace:
+     at ProBookz.Tests.ReviewP03Tests.A_repeat_needs_the_same_access_as_the_first_request() in <app repo>/api/tests/ProBookz.Tests/ReviewP03Tests.cs:line 64
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP03Tests.Lists_that_hold_money_are_saved_once_too [160 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple ("/cheques-in", 1)
+Actual:   Tuple ("/cheques-in", 2)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP03Tests.Lists_that_hold_money_are_saved_once_too() in <app repo>/api/tests/ProBookz.Tests/ReviewP03Tests.cs:line 104
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     4, Passed:     4, Skipped:     0, Total:     8, Duration: 6 s - ProBookz.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
