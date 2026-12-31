@@ -6,9 +6,9 @@ This is our recommendation. The independent reviewer makes the decision. The poi
 REPOSITORIES
 Application: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Business-Management
 Engineering: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Engineering
-App SHA (tested commit): <APP SHA>
+App SHA (tested commit): afa3ca3299eacb3651ea311056aec1f3bbe853ea
 App SHA of P00: f789e2ae9ffb704caa7beb565a20a0506cde120e
-Engineering SHA: <ENGINEERING SHA>
+Engineering SHA: 729c4da54b69fb132aa417ce51f9690d95d33ee8
 Repomix: evidence/repomix-P01.xml, 96 files, SHA-256 b9c92f934242e7b3843383ae0ab5db8e8bcd6aeb23a800ceaa7c72d18c6fbc17
 
 WHAT IS NEW
@@ -20,7 +20,20 @@ Base for more languages. Only English is released.
 No money rule or calculation was changed.
 
 RESULTS ON THE TESTED COMMIT (evidence/P01_local/SUMMARY.txt)
-<PASTE THE RESULT LINES OF SUMMARY.txt HERE>
+Commit: afa3ca3299eacb3651ea311056aec1f3bbe853ea
+Tree: f6cd0e097785e5403311144e208ba7586e5d9ef7
+dotnet: 10.0.401
+node: v24.12.0
+Source of this commit, compared with the P01 package: 96 of 96 files have the same text; different or missing: none; extra: none
+Source of the P00 commit f789e2ae, compared with the baseline ZIP: 75 of 75 files have the same text; different or missing: none; extra: none
+Tracked build files: 0
+1_dotnet_build: PASSED
+2_dotnet_test: PASSED
+3_packages: PASSED
+4_npm_ci: PASSED
+5_npm_build: PASSED
+Tests: Passed! - Failed: 0, Passed: 101, Skipped: 0, Total: 101
+Files changed by the build: 0
 
 EXTRA CHECKS (separate Linux environment, clean clone of f789e2ae plus the P01 files, made-up data)
 Git tree tested: f6cd0e097785e5403311144e208ba7586e5d9ef7 (SUMMARY.txt shows the tree of the submitted commit)

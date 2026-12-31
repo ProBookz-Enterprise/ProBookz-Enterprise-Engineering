@@ -1,0 +1,16 @@
+Source: P01 commit afa3ca3299eacb3651ea311056aec1f3bbe853ea plus the P02 files, Git tree 96a8374fabd93037bff81a7b618ab6823e554742
+
+> probookz-web@1.0.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:   0.27 kB
+dist/assets/index-DF9vgfS1.css    9.16 kB │ gzip:   2.72 kB
+dist/assets/index-C9jkRUTF.js   451.77 kB │ gzip: 130.20 kB
+✓ built in 2.45s
+
+npm audit: found 0 vulnerabilities

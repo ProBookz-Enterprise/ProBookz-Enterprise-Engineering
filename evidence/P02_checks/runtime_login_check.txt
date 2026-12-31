@@ -1,0 +1,15 @@
+login probookz_app: superuser false, skips row security false, owns 0 tables
+REFUSED  ALTER TABLE audit_logs DISABLE TRIGGER ALL   (must be owner of table audit_logs)
+REFUSED  SET session_replication_role = replica   (permission denied to set parameter "session_replication_role")
+REFUSED  ALTER TABLE customers DISABLE ROW LEVEL SECURITY   (must be owner of table customers)
+REFUSED  ALTER TABLE customers NO FORCE ROW LEVEL SECURITY   (must be owner of table customers)
+REFUSED  DROP POLICY tenant_isolation ON customers   (must be owner of relation customers)
+REFUSED  ALTER TABLE customers ADD COLUMN x int   (must be owner of table customers)
+REFUSED  DROP TABLE customers   (must be owner of table customers)
+REFUSED  TRUNCATE audit_logs   (permission denied for table audit_logs)
+REFUSED  UPDATE audit_logs SET action = 'x'   (The audit log can only be added to.)
+REFUSED  DELETE FROM audit_logs   (The audit log can only be added to.)
+REFUSED  CREATE TABLE x (id int)   (permission denied for schema public)
+REFUSED  SET ROLE postgres   (permission denied to set role "postgres")
+customers seen without a chosen business: 0
+customers seen with the platform flag: 0

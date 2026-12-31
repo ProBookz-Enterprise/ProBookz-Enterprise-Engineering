@@ -1,6 +1,6 @@
 # Customer Register
 
-**Updated for P01 after the independent P00 review (2026-12-30).** P01 changes: section 0 is new, PB-Q17, PB-Q46, PB-Q48, PB-Q49 and PB-Q57 have a provisional decision, and assumptions A10 to A19 were added. No customer answer was received in P01.
+**Updated for P02 (2026-12-30).** P02 changes: section 0a is new (PB-Q21, PB-Q22, PB-Q37, PB-Q39 and PB-Q62 have a provisional decision), the role table has the P02 pages, assumptions A20 to A27 were added, and section 9a says what users will notice. No customer answer was received in P02. The P01 review came in on 2026-12-30: PB-Q17, PB-Q46, PB-Q48, PB-Q49 and PB-Q57 stay open, and the question about visible profit is now A27.
 
 This is the Customer Feedback and Clarification Register. Every item is **OPEN**. Nobody has approved an answer. A provisional decision is ours; it lets the work continue and can be changed.
 
@@ -17,6 +17,17 @@ Until an item is answered, its affected work waits and other approved work conti
 | PB-Q49 | Which languages, on which screens and documents? | English work is not affected | English only. Numbers use 0 to 9, dates use day month year | Texts and layout. Amounts, dates and rights never depend on the language | GAP-040, 041 | P10 |
 | PB-Q57 | Which searches, lists and reports do users need, and are old screens available for comparison? | A basic search was required in P01 | Ctrl+K finds customers, invoices, quotations, work items, companies and employees by name, phone or number | Search only | GAP-047 | P04 |
 
+## 0a. Provisional decisions made in P02
+
+| ID | Approval or answer requested | Why we continue | Provisional decision in the app | What is affected if the answer differs | Gaps | Resolve in |
+| --- | --- | --- | --- | --- | --- | --- |
+| PB-Q21 | Do automatic rules use the entry date or the save date? May somebody enter other values? Are old entries calculated again? | The logic can be built and tested with made-up values | Entry date. Other values only by owner, manager or CFO, with a reason of at least 10 letters, which stays on the entry. Saved entries are never calculated again. **Automatic rules are switched off** until the customer confirms | One function (`ServiceRules`) and one check at saving. No old entry changes | GAP-063, 064 | P04 |
+| PB-Q22 | What happens below the first step, exactly on a step, with decimals and with a fine? Is the amount enough to choose the centre? | Same | The highest "from" amount that is not above the government fee counts. Exactly on the step belongs to the new step. Two decimals. Below the first step the entry is refused. A fine is part of the fee: 3,550.77 plus a fine of 100 is 3,650.77 and changes from Tasheel to Tawjeeh in the example | The amount steps. An own field for the fine would be needed if a fine must not change the centre | GAP-063 | P04 |
+| PB-Q37 | What is the opening date? Which lists and totals are signed? Which side does each balance have? What about older entries and a list that is saved twice? | The page can be tested with made-up balances. **No real opening balance is entered** | One date for the whole business, not in the future. Older entries only give a warning. The same list cannot be saved twice. An account that already has an opening is refused | Date check, warnings | GAP-060, 065 | P10, P12 |
+| PB-Q39 | Does a correction change old statements, or is it a new dated entry? Do two people approve it? | Same | It changes the opening from the opening date on. The owner or CFO does it alone, with a reason of at least 10 letters. Old value, new value and person stay in the log | Correction service. A dated entry would need a posting rule (P03) | GAP-060 | P03 |
+| PB-Q62 | Can one PRO work for many companies? Who pays the PRO or referrer, and how is a referrer different from staff? What are the right names? | Separate lists change no balance | PRO and referrers have their own list, separate from staff, agents and logins. One PRO can have many companies and customers. An entry can name the PRO and the employee. No fee for a PRO is calculated | Statement and payment per PRO | GAP-067 | P05, P08 |
+| PB-Q46 (settings) | Who may change tax, bank, approval and default amounts? | The supplied app let a manager change them without a log | The owner or CFO. A manager can ask, and the owner or CFO approves. A change can start on a later day, never in the past | List of protected settings | GAP-023 | P04, P10 |
+
 ### Provisional role table
 
 | Area | Owner | Manager | CFO | Accountant | Staff | PRO |
@@ -30,7 +41,14 @@ Until an item is answered, its affected work waits and other approved work conti
 | Payments, expenses, cash and bank | Yes | Yes | Yes | Yes | Yes, without pay details | No |
 | Reconcile, bank statement, profit and loss, VAT, commission | Yes | Yes | Yes | Yes | No | No |
 | Pay, IBAN and identity details, payroll | Yes | Yes | Yes | Yes | Own only | Own only |
-| Settings, users, staff list changes | Yes | Yes | Yes | No | No | No |
+| Users, staff list changes, general settings | Yes | Yes | Yes | No | No | No |
+| Tax, bank, approval and default amounts in Settings (P02) | Yes | Asks for approval | Yes | No | No | No |
+| Opening balances (P02) | Yes | No | Yes | No | No | No |
+| Service list, customer groups, draft rules (P02) | Yes | Yes | Yes | Yes | No | No |
+| Approve or stop a rule (P02) | Yes | No | Yes | No | No | No |
+| Other values than the rules, with a reason (P02) | Yes | Yes | Yes | No | No | No |
+| Credit limit, hold and group of a customer (P02) | Yes | Yes | Yes | Yes | No | No |
+| PRO and referrer list (P02) | Yes | Yes | Yes | Yes | Yes | No |
 | Audit log, backup, partner shares | Yes | No | Yes | No | No | No |
 
 Documents, hub, banking and VAT also need the Full plan.
@@ -162,6 +180,14 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A17 | PostgreSQL 17 is the supported version; 16 and 18 are tested too. | GAP-009 | Project lead | OPEN |
 | A19 | Profit is for the owner, manager, CFO and accountant. Staff and PRO do not get it. | GAP-042 | Customer owner | OPEN |
 | A18 | No real customer data is in any database yet. | GAP-046 | Sahir | OPEN |
+| A20 | The rule order is: customer, then group, then everybody; one agent, then every agent. The latest first day counts. | GAP-063 | Customer owner and finance | OPEN |
+| A21 | An empty amount in a rule means "not set". Then 0 is used, and the screen says so. | GAP-063 | Finance | OPEN |
+| A22 | A new way to settle with an agent counts for new entries only. | GAP-059 | Finance | OPEN |
+| A23 | An issued invoice keeps the business name, address, TRN and wording of its day. Phone and bank details are the present ones, so that nobody pays to a closed account. | Settings versions | Customer owner and finance | OPEN |
+| A24 | A payment to or from an archived customer or agent stays possible, to settle the old balance. An archived cash book takes no new payment. | GAP-062 | Finance | OPEN |
+| A25 | An archived party can be restored by the people who may edit it. | GAP-062 | Customer owner | OPEN |
+| A26 | The three amounts 1,360.85, 3,550.77 and 3,626.91 in the tests come from the validation workbook. They are examples, not approved rules. | PB-Q22 | Finance | OPEN |
+| A27 | Staff do not get the profit of an entry, but they can work it out from the service charge, commission and fee that they enter. These fields stay visible, because staff need them for the work. | GAP-042, PB-Q46 | Customer owner | OPEN |
 | A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
 
 ## 7. Basic and Full plans in the app now
@@ -183,7 +209,7 @@ These come from the customer call notes in Set 01 and the mapping. The notes are
 | --- | --- | --- | --- | --- |
 | Paste or import rows from a spreadsheet | Typed bulk rows only | Real batch size and process (PB-Q61) | P04 | OPEN |
 | Lock rows after final approval | Two approvals, but no lock | Who may unlock (PB-Q17) | P04 | OPEN |
-| PRO people working for many companies | No such link in the app | Relationships and names (PB-Q62) | P02 | OPEN |
+| PRO people working for many companies | Built in P02: one PRO, many companies and customers. No statement per PRO yet | Relationships, names and payment (PB-Q62) | P05, P08 | OPEN |
 | Packages with steps and due dates | A package is only a list of priced lines | Steps and alerts (PB-Q60) | P04 | OPEN |
 | WhatsApp button on enquiries | Not present | Link only, or sending through a service (PB-Q51) | P07 | OPEN |
 | Arabic and other languages | English back office | Which languages and where (PB-Q49) | P01, P10 | OPEN |
@@ -199,6 +225,17 @@ Useful for training. No customer feedback on it was received yet.
 - Staff no longer see the profit in Quick entry and in Staff performance.
 - A page that is not allowed says why, instead of showing an error.
 - The amounts, invoice numbers and calculations did not change.
+
+## 9a. What users will notice after P02
+
+- New pages under Setup: Opening balances, Service list, Service rules, PRO & referrers and Customer groups.
+- Opening balances are no longer in the normal forms. The owner or CFO enters them on their own page.
+- A customer, agent or cash book that is not used any more is archived, with a reason. It can be restored.
+- Staff cannot change the credit limit, hold and group of a customer.
+- A manager's change of tax, bank, approval or default amounts waits for the owner or CFO.
+- Settings have a History page that also lists what is still missing.
+- Nothing changes in the entry forms until the owner or CFO switches the automatic rules on.
+- The amounts, invoice numbers and reports did not change with the update.
 
 ## 10. Evidence notes from the manual test
 

@@ -1,0 +1,2 @@
+55 businesses x 16 answers: 880 identical, 0 different; old status codes {200: 880}
+fields that are new in P02: /customers.archiveReason, /customers.archivedAt, /customers.groupId, /records.beneficiaryId, /records.representativeId, /records.ruleSnapshot, /records.serviceItemId, /settings.autoRules, /settings.openingDate, /settings.version, /work-items.beneficiaryId, /work-items.representativeId, /work-items.ruleSnapshot, /work-items.serviceItemId

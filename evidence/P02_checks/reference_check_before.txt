@@ -1,0 +1,19 @@
+The four new tests with the reference check as it was before this correction (all other source is the final P02 source).
+One extra assertion about the new column name was left out, because the old check has no such name.
+  Failed ProBookz.Tests.ReferenceChangeTests.An_old_row_with_a_wrong_reference_can_be_edited_but_not_made_worse [5 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(ProBookz.Application.BusinessRuleException)
+  Failed ProBookz.Tests.ReferenceChangeTests.The_kind_of_account_must_fit_the_id [215 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(ProBookz.Application.BusinessRuleException)
+  Failed ProBookz.Tests.ReferenceChangeTests.New_rows_count_only_for_their_own_business [281 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(ProBookz.Application.BusinessRuleException)
+  Failed ProBookz.Tests.ReferenceChangeTests.An_id_cannot_move_to_another_column [227 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(ProBookz.Application.BusinessRuleException)
+Failed!  - Failed:     4, Passed:     0, Skipped:     0, Total:     4, Duration: 5 s - ProBookz.Tests.dll (net10.0)

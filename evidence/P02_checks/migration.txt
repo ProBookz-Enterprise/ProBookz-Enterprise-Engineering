@@ -1,0 +1,24 @@
+FRESH INSTALL: empty databases, final P02 source
+PostgreSQL 16.16 
+      Applying migration '20261219014207_Initial'.
+      Applying migration '20261229095929_TenantRowSecurity'.
+      Applying migration '20261230072944_MasterDataAndOpenings'.
+  tables: 56, with row security: 49
+PostgreSQL 18.4 on x86_64-pc-linux-gnu, compiled by gcc 
+      Applying migration '20261219014207_Initial'.
+      Applying migration '20261229095929_TenantRowSecurity'.
+      Applying migration '20261230072944_MasterDataAndOpenings'.
+  tables: 56, with row security: 49
+
+UPGRADE: copy of a P01 database, made-up data
+55 businesses, 158 entries, 130 invoices, 847 audit rows
+Upgrade
+      Applying migration '20261230072944_MasterDataAndOpenings'.
+  49 of 49 P01 tables: all rows and P01 columns unchanged; changed: []; tables now 55
+Back to P01 (20261229095929_TenantRowSecurity)
+Reverting migration '20261230072944_MasterDataAndOpenings'.
+  49 of 49 P01 tables: all rows and P01 columns unchanged; changed: []; tables now 49
+Upgrade again
+      Applying migration '20261230072944_MasterDataAndOpenings'.
+  49 of 49 P01 tables: all rows and P01 columns unchanged; changed: []; tables now 55
+Fresh install and upgraded database: same columns, indexes, policies and triggers (903 compared)

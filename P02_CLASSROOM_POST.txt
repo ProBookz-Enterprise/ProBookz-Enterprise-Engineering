@@ -1,0 +1,57 @@
+P02 SUBMISSION: ProBookz, master data and opening balances
+
+RECOMMENDATION: PASS WITH ACCEPTED LIMITATIONS
+This is our recommendation. The independent reviewer makes the decision. P02 was done under the standing authorization. The points of the P01 review for P02 are included (P01_REVIEW_RESPONSE.md).
+
+REPOSITORIES
+Application: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Business-Management
+Engineering: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Engineering
+App SHA (tested commit): <APP SHA>
+App SHA of P01: afa3ca3299eacb3651ea311056aec1f3bbe853ea
+Engineering SHA: <ENGINEERING SHA>
+Repomix: evidence/repomix-P02.xml, 107 files, SHA-256 94dddbb0a67aec745ef8e072c9f4aa577b19e9e7bff791328678e1f20d2747bc
+
+WHAT IS NEW
+Opening balances have their own page: one date, a table for each kind of account, paste from Excel or CSV, preview, all or nothing, and a log. Corrections need a reason.
+Service list and service rules: commission by agent, prices by customer or group, and steps by government fee, with approval and first day. They are switched off until the customer confirms the rules.
+PRO and referrers have their own list. One PRO can work for many companies.
+Used customers, agents and cash books can be archived and restored. Old entries keep the name.
+Every settings change is a version. Tax, bank and approval settings need the owner or CFO.
+From the P01 review: every reference is checked against its own column, kind and business, with the four regression tests you asked for. Expired access has its own test. Fresh install and upgrade were repeated on the final source.
+Corrected: a new card limit or a new way to settle with an agent no longer changes old balances.
+No posting rule, VAT rule or report formula was changed.
+
+RESULTS ON THE TESTED COMMIT (evidence/P02_local/SUMMARY.txt)
+<PASTE THE LINES OF SUMMARY.txt HERE>
+
+EXTRA CHECKS (separate Linux environment, P01 commit plus the P02 files, made-up data)
+Git tree tested: 96a8374fabd93037bff81a7b618ab6823e554742 (SUMMARY.txt shows the tree of the submitted commit)
+147 of 147 tests on PostgreSQL 16.16, 17.12 and 18.4
+51 of 51 new browser checks with screenshots, and the 43 browser checks of P01 again
+Regression: 43 of 43 workbook runs match.
+Fresh install on PostgreSQL 16.16 and 18.4.
+Upgrade of a P01 database with 55 businesses: 880 answers before and after are identical.
+
+REGISTERS
+Gap register: 73 gaps, 33 resolved (independent verification pending), 38 open, 2 deferred. 2 Critical and 14 High are still open.
+Customer register: 6 new provisional decisions (PB-Q21, 22, 37, 39, 46, 62) and 8 new assumptions.
+
+OPEN CRITICAL AND HIGH GAPS
+Critical: GAP-012 (P04 workflow part), GAP-013 (P03, P04)
+High, money rules and entry: GAP-002, 018, 019 (P03), GAP-011, 014 (P04), GAP-027, 031 (P03, P04)
+High, backup of files: GAP-020 (P07, P12)
+High, structure and speed: GAP-029, 030 (step by step)
+High, waiting for the customer: GAP-063 (service rules), GAP-065 (real opening balances)
+High, production database login: GAP-071 (P12)
+High, source ownership and publication permission: GAP-051 (not confirmed)
+
+LIMITATIONS
+No real opening balance was entered. It needs signed totals from the customer.
+The rules were tested with made-up values and workbook examples only.
+There is no statement for a PRO or referrer yet, and no direct import of Excel files.
+The screens were not compared with the old ones, because no authorised screens were supplied.
+No test with many users at once, no screen-reader test and no cloud deployment was made.
+Details: P02_SUBMISSION.md
+
+NEXT
+P03 starts under the standing authorization.

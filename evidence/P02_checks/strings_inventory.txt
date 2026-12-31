@@ -1,0 +1,22 @@
+
+> probookz-web@1.0.0 strings
+> node scripts/strings.mjs
+
+    1 src/App.tsx
+    0 src/Palette.tsx
+    5 src/files.tsx
+    0 src/lib.tsx
+    0 src/main.tsx
+    0 src/ui.tsx
+  132 src/pages/Admin.tsx
+    0 src/pages/Auth.tsx
+    0 src/pages/Dashboard.tsx
+   89 src/pages/Hr.tsx
+  264 src/pages/Lists.tsx
+  208 src/pages/Money.tsx
+  184 src/pages/Office.tsx
+    0 src/pages/Opening.tsx
+  166 src/pages/Reports.tsx
+    0 src/pages/Rules.tsx
+  207 src/pages/Sales.tsx
+ 1256 texts still inside screens; 345 texts in src/locales/en.ts
