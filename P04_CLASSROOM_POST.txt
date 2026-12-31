@@ -1,0 +1,63 @@
+P04 SUBMISSION: ProBookz, sales entry, approvals, credit and quotations
+
+RECOMMENDATION: PASS WITH ACCEPTED LIMITATIONS
+This is our recommendation. The independent reviewer makes the decision. P04 was done under the standing authorization. It is built on the corrected P03, which includes the points of the independent P02 review. P03 is not reviewed yet. The customer has not approved the workflow.
+
+REPOSITORIES
+Application: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Business-Management
+Engineering: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Engineering
+App SHA (tested commit): ca0562de0381ed564f06bdf61d62a550a5a87ac8
+App SHA of P03: <PASTE THE P03 COMMIT FROM SUMMARY.txt>
+Engineering SHA: <PASTE ENGINEERING SHA>
+Repomix: evidence/repomix-P04.xml, 130 files, SHA-256 46cc10ed6b6b3a00a766d94c394e69617e574064e2b7956830f9f5f937ccf413
+
+WHAT IS NEW
+Bulk entry: type, paste from Excel or import a CSV file, check first, save the good rows and correct the others. No row is lost, and jobs that are already saved are found.
+Approvals: the final approval locks an entry. The owner or CFO reopens it with a reason. A change after the first approval cancels that approval.
+Many entries are approved only as the exact rows on the screen. If one changed, nothing is approved. Every step is in the audit log.
+Credit limit: warning, block and hold on every way of entry. Passing it needs a role and a reason.
+Quotations never post. They convert once, or are closed as not accepted with a reason.
+Every earlier version of an invoice is kept.
+Data pool: 3 months, 12 months, all, 100 rows a page, totals and history.
+With the service rules on (they are off), the price of the rule is checked in bulk entry and in the data pool too.
+These are bounded financial integrity corrections. The posting, VAT and report formulas are the same as in P03, and no finance rule was decided.
+
+RESULTS ON THE TESTED COMMIT (evidence/P04_local/SUMMARY.txt)
+<PASTE THE LINES OF SUMMARY.txt HERE>
+
+EXTRA CHECKS (separate Linux environment, P03 source plus the P04 files, made-up data)
+Git tree tested: 8c4d2950b9c99269ccd302573a81e8f5ffb194cf (SUMMARY.txt shows the tree of the submitted commit)
+249 of 249 tests on PostgreSQL 16.16, 17.10 and 18.4
+93 of 93 new browser checks, and the 43, 51 and 30 of P01 to P03 again
+200 rows with good, wrong and repeated ones: nothing lost, nothing posted twice
+Regression: 43 of 43 workbook runs, and the 35 finance cases as in P03
+Upgrade of a P03 database with 95 businesses: 1,520 of 1,520 answers are the same before and after
+
+REGISTERS
+Gap register: 99 gaps, 58 resolved (independent verification pending), 39 open, 2 deferred. No Critical and 10 High are open.
+Customer register: provisional decisions on approvals, credit and entry (section 0c) and assumptions A36 to A44.
+
+OPEN HIGH GAPS
+Waiting for finance: GAP-002 (negative tax rule), GAP-082 (closed periods), GAP-085 (signature on the finance cases)
+Waiting for the customer: GAP-063 (service rules), GAP-065 (real opening balances)
+Backup of files: GAP-020 (P07, P12)
+Structure and speed: GAP-029, 030 (step by step)
+Production database login: GAP-071 (P12)
+Source ownership and publication permission: GAP-051 (not confirmed, needed now)
+
+BLOCKED UNTIL THE CUSTOMER ANSWERS
+Approval of the roles and of two people (PB-Q17), credit thresholds (PB-Q19), and the speed target for bulk entry (PB-Q61, ST-03).
+
+QUESTIONS TO THE REVIEWER
+Please check the correction of GAP-012 (Critical before) again.
+Who are the operations manager and the finance reviewer for the demonstration?
+
+LIMITATIONS
+Only made-up data was used. Times were measured with a script, not with a person.
+The screens were not compared with the old ones, because no authorised screens were supplied.
+There is no credit note, no .xlsx import and no package with steps yet.
+No load test with many users, no screen-reader test and no cloud deployment was made.
+Details: P04_SUBMISSION.md
+
+NEXT
+P05 starts when its phase post is shared.

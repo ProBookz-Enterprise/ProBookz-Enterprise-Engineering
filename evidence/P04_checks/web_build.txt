@@ -1,0 +1,17 @@
+npm ci
+
+found 0 vulnerabilities
+
+
+> probookz-web@1.0.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 51 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:   0.27 kB
+dist/assets/index-BhMxViUS.css   10.07 kB │ gzip:   2.98 kB
+dist/assets/index-CfAwN-6D.js   498.75 kB │ gzip: 144.96 kB
+✓ built in 1.51s

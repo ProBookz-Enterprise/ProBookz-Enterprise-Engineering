@@ -1,0 +1,5 @@
+Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf, .NET SDK 10.0.116
+PostgreSQL 16.16: Passed!  - Failed:     0, Passed:   249, Skipped:     0, Total:   249, Duration: 1 m 10 s - ProBookz.Tests.dll (net10.0)
+PostgreSQL 17.10: Passed!  - Failed:     0, Passed:   249, Skipped:     0, Total:   249, Duration: 1 m 16 s - ProBookz.Tests.dll (net10.0)
+PostgreSQL 18.4: Passed!  - Failed:     0, Passed:   249, Skipped:     0, Total:   249, Duration: 1 m 14 s - ProBookz.Tests.dll (net10.0)
+Without a database (PROBOOKZ_TEST_DB not set), not an acceptance run: Passed!  - Failed:     0, Passed:   162, Skipped:    87, Total:   249, Duration: 295 ms - ProBookz.Tests.dll (net10.0)

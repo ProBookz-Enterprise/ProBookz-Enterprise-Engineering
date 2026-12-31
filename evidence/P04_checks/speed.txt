@@ -1,0 +1,22 @@
+entries,page,median ms,slowest ms
+5000,/dashboard,75,89
+5000,/records,66,73
+5000,/reports/receivables,87,115
+5000,/reports/profit-loss,57,67
+5000,/reports/finance-check,117,131
+5000,/records/page,53,65
+5000,/records/page?page=100,55,60
+5000,/search?q=Customer%201,12,13
+60000,/dashboard,559,772
+60000,/records,247,345
+60000,/reports/receivables,739,818
+60000,/reports/profit-loss,297,347
+60000,/reports/finance-check,757,1158
+60000,/records/page,246,296
+60000,/records/page?page=100,252,291
+60000,/search?q=Customer%201,13,14
+
+Bulk entry while the service rules are on, final source:
+rows,rules,check median ms,save ms
+200,100,138,511
+1000,100,531,2307

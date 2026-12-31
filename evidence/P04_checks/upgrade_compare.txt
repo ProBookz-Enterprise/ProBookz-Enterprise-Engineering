@@ -1,0 +1,3 @@
+95 businesses x 16 answers: 1520 identical, 0 different; old status codes {200: 1520}
+fields that are new in P04: /invoices.statusReason, /records.batchId, /settings.creditWarnPercent, /settings.twoPeople, /work-items.batchId
+On the first P04 package this was run twice: once 1519 identical and 1 with the same amounts in another order (services with the same profit, GAP-093), once 1520 identical.

@@ -1,0 +1,9 @@
+workflow,version,trial 1 ms,trial 2 ms,trial 3 ms,median ms,actions per trial
+one job in Quick entry,before (P03),999,290,246,290,5
+20 jobs typed in Bulk entry,before (P03),3136,3478,3590,3478,104
+first approval of 200 entries,before (P03),467,563,866,563,2
+one job in Quick entry,after (P04),284,259,236,259,5
+20 jobs typed in Bulk entry,after (P04),3179,3234,3152,3179,104
+200 jobs in Bulk entry,after (P04),1824,1393,1628,1628,2
+first approval of 200 entries,after (P04),956,565,594,594,2
+200 jobs in Bulk entry,before (P03),259855,265592,266138,265592,1040

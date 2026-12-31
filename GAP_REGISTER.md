@@ -1,15 +1,16 @@
 # Cumulative Gap Register
 
-**Updated for P03 (2026-12-31). 90 gaps: 49 Resolved, 39 Open, 2 Deferred, 0 Accepted.**
-Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
+**Updated for P04, second package (2026-12-31). 99 gaps: 58 Resolved, 39 Open, 2 Deferred, 0 Accepted.**
+Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low.
 
-- GAP-001 to GAP-032 come from P00. GAP-033 to GAP-055 were added in P01, GAP-056 and GAP-057 after the P00 review, GAP-058 to GAP-068 in P02, GAP-069 to GAP-073 after the P01 review, GAP-074 to GAP-085 in P03, and GAP-094 to GAP-098 after the P02 review. GAP-086 to GAP-093 are used in the register of P04 and come with it. No number was reused or removed.
+- GAP-001 to GAP-032 come from P00. GAP-033 to GAP-055 were added in P01, GAP-056 and GAP-057 after the P00 review, GAP-058 to GAP-068 in P02, GAP-069 to GAP-073 after the P01 review, GAP-074 to GAP-085 in P03, GAP-094 to GAP-098 after the P02 review, and GAP-086 to GAP-093 and GAP-099 in P04. No number was reused or removed.
 - P02 changed GAP-023 (resolved), GAP-029, GAP-030, GAP-040, GAP-047 and one typing mistake in GAP-057. After the P01 review: GAP-012, GAP-015, GAP-017, GAP-029, GAP-030, GAP-045, GAP-051 and GAP-057.
 - P03 resolved GAP-011, 013, 018, 019, 027, 031, 064, 068, 074, 075, 083 and 094 to 098, and changed GAP-001, 002, 014, 029, 030, 051, 057, 063 and 065. The P02 review arrived on 2026-12-31: `P02_REVIEW_RESPONSE.md`.
+- P04 resolved GAP-003, 010, 012, 014, 079, 080, 086, 087 and 099, and changed GAP-021, 029, 030, 040, 047, 063, 064, 066, 076 and 081. P03 and P04 are not reviewed yet.
 - **Independent reviewer status**: Text in quotes is from the P01 or P02 review. "Correction evidenced" means that the reviewer inspected source and submitted evidence. The reviewer ran no tests, so no gap is independently reproduced, and no gap is formally accepted as a limitation of its own.
 - **Resolved** means corrected and tested by us. It is not an independent acceptance: every resolved gap says "Independent verification: PENDING" until the reviewer confirms it.
 - Severity and target of 14 gaps come from the independent P00 review, section 9. For the others, severity, owner and target are our proposals.
-- **Commit** names the exact source: the P00 commit by its SHA, the later commits by their Git tree, because the tree is known before the commit exists. `git rev-parse "HEAD^{tree}"` shows it. P01 is commit `afa3ca3299eacb3651ea311056aec1f3bbe853ea`; P02 is `2240e1a65a0db4705a2d8f2c7addc8fc09997055`; `P03_SUBMISSION.md` has the SHA of P03. "Sahir" is the person who runs the step on the real repository.
+- **Commit** names the exact source: the P00 commit by its SHA, the later commits by their Git tree, because the tree is known before the commit exists. `git rev-parse "HEAD^{tree}"` shows it. P01 is commit `afa3ca3299eacb3651ea311056aec1f3bbe853ea`; P02 is `2240e1a65a0db4705a2d8f2c7addc8fc09997055`; `P03_SUBMISSION.md` has the SHA of P03 and `P04_SUBMISSION.md` the SHA of P04. "Sahir" is the person who runs the step on the real repository.
 - Paths starting with `evidence/` are in this repository. Other paths are in the application repository.
 
 ## Overview
@@ -18,18 +19,18 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 | --- | --- | --- | --- | --- | --- | --- |
 | GAP-001 | Fixed commission counts before the work is finished | Financial correctness | Medium | P00 | P08 | Open |
 | GAP-002 | VAT goes negative when the discount is above the service charge | Financial correctness | High | P00 | P08 | Open |
-| GAP-003 | Bulk entry fails with a blank customer | Functional parity | Medium | P00 | P04 | Open |
+| GAP-003 | Bulk entry fails with a blank customer | Functional parity | Medium | P00 | P04 | Resolved |
 | GAP-004 | A package has a known high severity vulnerability | Security and tenant isolation | High | P00 | P01 | Resolved |
 | GAP-005 | Mixed EF Core versions | Engineering quality | Low | P00 | P01 | Resolved |
 | GAP-006 | EF tools are older than the runtime | Engineering quality | Low | P00 | P01 | Resolved |
 | GAP-007 | Development certificate is not trusted | Engineering quality | Low | P00 | P01 | Open |
 | GAP-008 | Build files are saved in Git | Engineering quality | Medium | P00 | P01 | Resolved |
 | GAP-009 | PostgreSQL version differs from the README | Engineering quality | Low | P00 | P01 | Resolved |
-| GAP-010 | Quick entry offers to save a negative total, then refuses | UI/UX | Low | P00 | P04 | Open |
+| GAP-010 | Quick entry offers to save a negative total, then refuses | UI/UX | Low | P00 | P04 | Resolved |
 | GAP-011 | Cannot add a line to a saved invoice or quotation | Functional parity | High | P00 | P04 | Resolved |
-| GAP-012 | Approved rows can be edited by staff | Security and tenant isolation | Critical | P00 | P01 (who may change), P04 (workflow) | Open |
+| GAP-012 | Approved rows can be edited by staff | Security and tenant isolation | Critical | P00 | P01 (who may change), P04 (workflow) | Resolved |
 | GAP-013 | One quotation can become several invoices | Financial correctness | Critical | P00 | P03, P04 | Resolved |
-| GAP-014 | Approve all leaves no audit record | Security and tenant isolation | High | P00 | P04 | Open |
+| GAP-014 | Approve all leaves no audit record | Security and tenant isolation | High | P00 | P04 | Resolved |
 | GAP-015 | Bulk entry accepts another business's cash book | Security and tenant isolation | Critical | P00 | P01 | Resolved |
 | GAP-016 | Pay data is visible to every staff login | Security and tenant isolation | High | P00 | P01 | Resolved |
 | GAP-017 | No row-level security in the database | Security and tenant isolation | High | P00 | P01 | Resolved |
@@ -78,10 +79,10 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 | GAP-060 | Opening balances could be changed in the normal forms | Financial correctness | High | P02 | P02 | Resolved |
 | GAP-061 | Staff could change the credit limit and hold of a customer | Security and tenant isolation | Medium | P02 | P02 | Resolved |
 | GAP-062 | Used parties could only stay in the lists for ever | Functional parity | Medium | P02 | P02 | Resolved |
-| GAP-063 | Service rules are ready but switched off | Pending approvals | High | P02 | P04 | Open |
+| GAP-063 | Service rules are ready but switched off | Pending approvals | High | P02 | After the answer to PB-Q21 and PB-Q22 | Open |
 | GAP-064 | Discount and charge in the invoice form are not checked by the rules | Functional parity | High | P02 | P03, P04 | Resolved |
 | GAP-065 | Real opening balances are not reconciled or approved | Pending approvals | High | P02 | P10, P12 | Open |
-| GAP-066 | Excel files cannot be imported directly | Functional parity | Low | P02 | P04, P10 | Open |
+| GAP-066 | Excel files cannot be imported directly | Functional parity | Low | P02 | P10 | Open |
 | GAP-067 | No statement for a PRO or referrer | Functional parity | Medium | P02 | P05, P08 | Open |
 | GAP-068 | An issued invoice shows the present name and TRN of the customer | Financial correctness | Medium | P02 | P03, P07 | Resolved |
 | GAP-069 | Reference check compared an id with all old ids of the row | Security and tenant isolation | High | P01 | P02 | Resolved |
@@ -94,34 +95,43 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 | GAP-076 | Commission or agent fee without an agent | Financial correctness | Medium | P03 | P04 | Open |
 | GAP-077 | Rounding when VAT is inside the typed amounts | Financial correctness | Low | P03 | P08 | Open |
 | GAP-078 | Work finished later changes the profit of an old month | Financial correctness | Medium | P03 | P08 | Open |
-| GAP-079 | A rejected line stays in the printed invoice total | Financial correctness | Medium | P03 | P04 | Open |
-| GAP-080 | Editing an entry does not calculate the VAT again | Financial correctness | Medium | P03 | P04 | Open |
-| GAP-081 | No credit note or reversal document | Functional parity | Medium | P03 | P04, P08 | Open |
+| GAP-079 | A rejected line stays in the printed invoice total | Financial correctness | Medium | P03 | P04 | Resolved |
+| GAP-080 | Editing an entry does not calculate the VAT again | Financial correctness | Medium | P03 | P04 | Resolved |
+| GAP-081 | No credit note or reversal document | Functional parity | Medium | P03 | P08 | Open |
 | GAP-082 | Entries in a filed VAT period or an old month can still change | Financial correctness | High | P03 | P08 | Open |
 | GAP-083 | The bills that a payment covers could not be changed | Functional parity | Medium | P03 | P03 | Resolved |
 | GAP-084 | Old approvals have no date | Testing and regression | Low | P03 | P08 | Open |
 | GAP-085 | The finance cases are not signed | Pending approvals | High | P03 | P08 | Open |
+| GAP-086 | Converting an old quotation could change its total without a word | Financial correctness | Medium | P04 | P04 | Resolved |
+| GAP-087 | The employee of a job was missing on two of the entry ways | Functional parity | Medium | P04 | P04 | Resolved |
+| GAP-088 | No approved target for the speed of entry | Pending approvals | Medium | P04 | P11 | Open |
+| GAP-089 | Work items show the first 500 only | Database and performance | Low | P04 | P11 | Open |
+| GAP-090 | A quotation has no end date that the app checks | Functional parity | Low | P04 | P10 | Open |
+| GAP-091 | Packages have no steps with dates or responsible people | Functional parity | Medium | P04 | P10 | Open |
+| GAP-092 | The customer type "advance" is only a label | Financial correctness | Medium | P04 | P05 | Open |
+| GAP-093 | Services with the same profit have no fixed order in Profit and loss | Engineering quality | Low | P04 | P08 | Open |
 | GAP-094 | Rule answers showed more than a role needs | Security | High | P03 | P03 | Resolved |
 | GAP-095 | Automatic rules could be switched on without a recorded confirmation | Pending approvals | High | P03 | P03 | Resolved |
 | GAP-096 | Opening balances and other changes at the same moment | Financial correctness | Medium | P03 | P03 | Resolved |
 | GAP-097 | Settings could be saved without the present version | Financial correctness | Medium | P03 | P03 | Resolved |
 | GAP-098 | A planned settings change could start over another value | Financial correctness | Medium | P03 | P03 | Resolved |
+| GAP-099 | The reason for another price was lost on a quotation | Financial correctness | Low | P04 | P04 | Resolved |
 
 ## By category
 
 | Category | All | Not resolved |
 | --- | --- | --- |
 | Clean Architecture | 1 | 1 |
-| Database and performance | 2 | 2 |
+| Database and performance | 3 | 3 |
 | Deployment readiness | 2 | 2 |
-| Engineering quality | 9 | 2 |
-| Financial correctness | 22 | 9 |
-| Functional parity | 11 | 6 |
-| Pending approvals | 6 | 5 |
+| Engineering quality | 10 | 3 |
+| Financial correctness | 25 | 8 |
+| Functional parity | 14 | 7 |
+| Pending approvals | 7 | 6 |
 | Security | 1 | 0 |
-| Security and tenant isolation | 22 | 6 |
+| Security and tenant isolation | 22 | 4 |
 | Testing and regression | 7 | 3 |
-| UI/UX | 7 | 5 |
+| UI/UX | 7 | 4 |
 
 ## Details
 
@@ -168,16 +178,16 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Category:** Functional parity
 - **Description:** Bulk Entry fails when Customer is left blank/walk-in: API throws BadHttpRequestException because empty customerId cannot be parsed as Guid. Frontend shows "Something went wrong. Please try again."
 - **Evidence:** Manual P00 test (reported), `evidence/01_bulk_entry_error.png`; `evidence/P00_component_probes/component_probe_results.json`
-- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
 - **Severity:** Medium
 - **Business and technical impact:** Staff cannot save a walk-in row and are not told why. The extra checks also got error 500, not 400, for any badly formed request.
-- **Provisional decision:** A blank customer is refused with a clear message. Walk-in rows wait for the customer (register item Walk-in).
+- **Provisional decision:** A blank customer is refused. Walk-in customers use Quick entry until the customer answers (register item Walk-in).
 - **Proposed correction:** Check for a blank customer before sending. Return error 400 with a clear message for bad input. Add walk-in only after the customer answers.
 - **Owner:** Development
 - **Target phase:** P04
-- **Status:** Open
-- **Closure evidence:** Part done: a badly formed request now gets error 400 with a clear message (GAP-039).
-- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced.
+- **Status:** Resolved
+- **Closure evidence:** A row without a customer is refused with "Choose the customer." and stays on the screen; the other rows can be saved. Tests: `No_row_disappears_silently`, `Two_hundred_rows_lose_nothing_and_post_nothing_twice`; browser check "bulk 200 rows". Independent verification: PENDING. If walk-in rows are wanted, that is a new rule (register item Walk-in).
+- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:18`, `api/src/ProBookz.Api/Common/Common.cs:28`. **Requirement:** PB-R04-05
 
 ### GAP-004: A package has a known high severity vulnerability
@@ -295,16 +305,16 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Category:** UI/UX
 - **Description:** Quick Entry allows saving negative customer total and negative profit with only a red text warning (Discount > Service charge)
 - **Evidence:** Manual P00 test (reported); `evidence/P00_workbook/decision_and_defect_results.json`
-- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
 - **Severity:** Low
 - **Business and technical impact:** Correction: the negative total is not saved in the supplied source. The screen shows the red text and asks "Save anyway?", but the server then refuses with "A discount can't be more than the service charge." This misleads staff. From the code, a loss caused by an agent fee can still be saved after the same question.
 - **Provisional decision:** Keep the server refusal. Only the screen text is wrong.
 - **Proposed correction:** Show the refusal on the screen before saving. Ask finance whether a loss from an agent fee needs approval.
 - **Owner:** Development
 - **Target phase:** P04
-- **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced.
+- **Status:** Resolved
+- **Closure evidence:** Quick entry says that the row cannot be saved and why, and switches Save off, before anything is sent. A loss without VAT is still possible after a question. Browser check "quick entry and work". Independent verification: PENDING.
+- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:194`, `web/src/pages/Sales.tsx:343`. **Requirement:** PB-R04-05
 
 ### GAP-011: Cannot add a line to a saved invoice or quotation
@@ -331,16 +341,16 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Category:** Security and tenant isolation
 - **Description:** STAFF and PRO logins can edit a finally approved row. It stays approved.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
 - **Severity:** Critical
 - **Business and technical impact:** Approved amounts can change without a new approval.
-- **Provisional decision:** While a business uses approvals, only the owner or CFO changes, rejects or deletes an entry with the final approval, and only a manager, the owner or the CFO one with the first approval. Invoices follow their entries. Finishing the work stays possible. Only the owner or CFO can switch approvals on or off.
+- **Provisional decision:** The final approval locks an entry for everybody. The owner or CFO reopens it with a reason, and then both approvals are needed again, or rejects it with a reason. A change of money, date, customer, service, agent, staff or cash book after the first approval cancels that approval. Finishing the work stays possible. An invoice follows its entries. All this waits for PB-Q17.
 - **Proposed correction:** P01 part is done. P04, with the list of the P01 review: lock after the final approval, reopening by an authorized person with a reason, a change cancels the approval, a new approval, two different people (GAP-021), full history, and the same rule for simultaneous saves (GAP-031). PB-Q17 decides the details.
 - **Owner:** Development
 - **Target phase:** P01 (who may change), P04 (workflow)
-- **Status:** Open
-- **Closure evidence:** Part done in P01. Test: `Approved_entries_can_only_be_changed_by_who_may_approve`. The P00 probe "STAFF edits a finally approved row" now gets 400 instead of 200 (`evidence/P01_checks/component_probe_p01.txt`). The gap stays open for the P04 workflow.
-- **Independent reviewer status:** P01 review, section 10: "PARTIALLY ADDRESSED, P04 remains open". P02 review, section 14: principal outstanding, P04. Not independently reproduced.
+- **Status:** Resolved
+- **Closure evidence:** The list of the P01 review is built: lock after the final approval, reopening by an authorized person with a reason, a change cancels the approval, a new approval, two different people as a setting (GAP-021), full history on screen, and the same rule for simultaneous saves. The rule is checked inside SaveChanges, so no route can skip it. Tests: `Approved_entries_are_protected_and_reopened_with_a_reason`, `An_approval_covers_the_money_and_not_the_work`, `A_decision_counts_for_exactly_the_rows_that_were_seen`, `Two_people_and_the_report_gate`, `An_approved_invoice_is_locked_and_keeps_its_earlier_versions`; browser check "approvals" with staff, manager and CFO. Independent verification: PENDING. The policy itself is not approved by the customer (PB-Q17).
+- **Independent reviewer status:** P01 review, section 10: "PARTIALLY ADDRESSED, P04 remains open". P02 review, section 14: principal outstanding, P04. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 - **Independent P00 review:** Critical, target P01 (who may change), P04 (workflow) (we proposed High)
 - **Linked gaps:** GAP-031, GAP-021
 - **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:144`. **Requirement:** PB-R04-06
@@ -371,16 +381,16 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Category:** Security and tenant isolation
 - **Description:** Approve all changes rows without writing to the audit log. It also ignores the dates and filters on screen.
 - **Evidence:** `evidence/P00_component_probes/history_probe_results.json`
-- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
 - **Severity:** High
 - **Business and technical impact:** No record of who approved. The filter part was read in source, not run.
-- **Provisional decision:** No change in P01. Each single approval is still audited.
+- **Provisional decision:** Many rows are decided together only as an exact list of rows with their versions, up to 1,000. The screen says how many entries and how much money first. PB-Q19 stays open.
 - **Proposed correction:** Send the exact row IDs or the filters shown on screen, and write one audit entry per row. Scope needs PB-Q19.
 - **Owner:** Development
 - **Target phase:** P04
-- **Status:** Open
-- **Closure evidence:** Part done in P03: approve all now writes who approved and when on every entry (test `Approve_all_writes_who_and_when`). The audit log still has no line for it, and it still ignores the filter on screen (P04).
-- **Independent reviewer status:** P01 review, section 10: "OPEN, P04". P02 review, section 14: principal outstanding, P04. Not independently reproduced. The work of P03 is not reviewed yet.
+- **Status:** Resolved
+- **Closure evidence:** `/records/approve-all` is removed. `POST /records/review` takes the rows that were on the screen, refuses all of them if one changed, and writes one audit line with person and reason for each entry. Tests: `A_decision_counts_for_exactly_the_rows_that_were_seen`, `Approving_together_writes_who_and_when`; the history probe now shows 2 audit lines for 1 entry (before 0). Independent verification: PENDING.
+- **Independent reviewer status:** P01 review, section 10: "OPEN, P04". P02 review, section 14: principal outstanding, P04. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 - **Independent P00 review:** High, target P04
 - **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:194`. **Requirement:** PB-R04-06
 
@@ -509,13 +519,13 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
 - **Severity:** Medium
 - **Business and technical impact:** Needs answer PB-Q17.
-- **Provisional decision:** Allow it, as supplied, until PB-Q17 is answered.
-- **Proposed correction:** If the customer wants two people, refuse the second approval from the same login. Needs PB-Q17.
-- **Owner:** Development
+- **Provisional decision:** One person may give both approvals, as supplied. A new setting asks for two different people; it is off by default.
+- **Proposed correction:** The customer decides (PB-Q17). Then switch the setting on, or leave it off. No more development is needed.
+- **Owner:** Customer owner and finance
 - **Target phase:** P04
 - **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced.
+- **Closure evidence:** The setting "two different people" is built and tested (test `Two_people_and_the_report_gate`). It is off until PB-Q17 is answered.
+- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 - **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:172`. **Requirement:** PB-R04-06
 
 ### GAP-022: PRO login has wide rights
@@ -660,8 +670,8 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Owner:** Development
 - **Target phase:** P01 onward, step by step
 - **Status:** Open
-- **Closure evidence:** Assessment done in P01 (`ARCHITECTURE_ASSESSMENT.md`). Part done: ids, roles, approval and row security are checked in shared places. The financial code is not moved yet. P02: rule selection is plain logic in `ProBookz.Application/ServiceRules.cs`; settings, rules and openings each have one service. The routes of the older features still hold rules. The review asks to keep tracking: rules in the API layer, direct use of the database class, the place of money calculations, transaction limits, shared checks and use cases that can be tested alone. P03: the effects of an entry, the amount rules and the state changes are plain logic outside the API (`Ledger.Effects.cs`, `EntryRules.cs`, `Record`). The invoice service is still in the API.
-- **Independent reviewer status:** P01 review, section 10: "OPEN, progressive correction". P02 review, section 11: "must remain open". Not independently reproduced. The work of P03 is not reviewed yet.
+- **Closure evidence:** Assessment done in P01 (ARCHITECTURE_ASSESSMENT.md). Part done: ids, roles, approval and row security are checked in shared places. The financial code is not moved yet. P02: rule selection is plain logic in ProBookz.Application/ServiceRules.cs; settings, rules and openings each have one service. The routes of the older features still hold rules. The review asks to keep tracking: rules in the API layer, direct use of the database class, the place of money calculations, transaction limits, shared checks and use cases that can be tested alone. P03: the effects of an entry, the amount rules and the state changes are plain logic outside the API (Ledger.Effects.cs, EntryRules.cs, Record). The invoice service is still in the API. P04: approval rules (`ApprovalRules`) and credit states are plain logic without a database; bulk entry, review and credit each have one service used by every route. Invoices are still in the API project.
+- **Independent reviewer status:** P01 review, section 10: "OPEN, progressive correction". P02 review, section 11: "must remain open". Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 - **Independent P00 review:** High, target P01 onward, step by step (we proposed Medium)
 - **Linked gaps:** GAP-030
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:22`. **Requirement:** PB-R01-03
@@ -680,8 +690,8 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Owner:** Development
 - **Target phase:** P03 onward, P11
 - **Status:** Open
-- **Closure evidence:** First measurement in P01 (`evidence/P01_checks/speed.txt`): with 60,000 entries, about one year at 200 a day, the dashboard needs 0.6 seconds and receivables 0.8 seconds. With 120,000 entries they need 1.4 and 2.5 seconds. Not corrected yet. Measured again in P02 (`evidence/P02_checks/speed.txt`): with 60,000 entries receivables 1.1 s and dashboard 0.7 s, with 120,000 entries 2.3 s and 1.4 s. One user, one run, on the first P02 build; the later correction did not touch these reports. Measured again in P03 (`evidence/P03_checks/speed.txt`): with 60,000 entries receivables 0.9 s and dashboard 0.6 s, on the final source: about the same as P02. The new finance check needs 0.9 s. The largest opening list (2,000 rows) needs 0.3 s for the preview and about 1 s to save, also as the third list (`speed_openings.py`). To measure in P11, as the P02 review asks: large customer and agent lists, growth of the opening history, several users, number of queries, memory, bulk entry. Not corrected.
-- **Independent reviewer status:** P01 review, section 10: "OPEN, performance evidence improved". P02 review, section 13: retain and extend, P11. Not independently reproduced. The work of P03 is not reviewed yet.
+- **Closure evidence:** First measurement in P01 (evidence/P01_checks/speed.txt): with 60,000 entries, about one year at 200 a day, the dashboard needs 0.6 seconds and receivables 0.8 seconds. With 120,000 entries they need 1.4 and 2.5 seconds. Not corrected yet. Measured again in P02 (evidence/P02_checks/speed.txt): with 60,000 entries receivables 1.1 s and dashboard 0.7 s, with 120,000 entries 2.3 s and 1.4 s. One user, one run, on the first P02 build; the later correction did not touch these reports. Measured again in P03 (evidence/P03_checks/speed.txt): with 60,000 entries receivables 0.9 s and dashboard 0.6 s, on the final source: about the same as P02. The new finance check needs 0.9 s. The largest opening list (2,000 rows) needs 0.3 s for the preview and about 1 s to save, also as the third list (speed_openings.py). To measure in P11, as the P02 review asks: large customer and agent lists, growth of the opening history, several users, number of queries, memory, bulk entry. Not corrected. P04: the data pool reads pages of 100 with totals of all rows found: 246 ms with 60,000 entries, measured on the final source. The balances still load the whole business.
+- **Independent reviewer status:** P01 review, section 10: "OPEN, performance evidence improved". P02 review, section 13: retain and extend, P11. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 - **Independent P00 review:** High, target P03 onward, P11 (we proposed Medium)
 - **Linked gaps:** GAP-029
 - **Source at P00:** `api/src/ProBookz.Infrastructure/LedgerLoader.cs:10`. **Requirement:** PB-R11-03
@@ -857,8 +867,8 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Owner:** Development
 - **Target phase:** P02 to P10
 - **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** P01 review, section 8: retain. Not independently reproduced.
+- **Closure evidence:** None yet. P04: the new screens have their texts in the language file: 607 texts there, 1,202 still inside older screens (P03: 363 and 1,255).
+- **Independent reviewer status:** P01 review, section 8: retain. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-041: Arabic and right-to-left are not released
 
@@ -968,7 +978,7 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 
 - **Originating phase:** P01
 - **Category:** UI/UX
-- **Description:** No authorised captures of the old system were supplied for the comparison (ST-02), neither for the shell nor for the P02 screens (parties, rules, opening balances, settings).
+- **Description:** No authorised captures of the old system were supplied for the comparison (ST-02), neither for the shell nor for the P02 screens (parties, rules, opening balances, settings). The same is true for the P04 screens (bulk entry, data pool, quotations).
 - **Evidence:** Requirement UI-06; `P02_RULES_AND_OPENINGS.md`, section 5
 - **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e
 - **Severity:** Low
@@ -979,7 +989,7 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Target phase:** P04
 - **Status:** Deferred
 - **Closure evidence:** None yet.
-- **Independent reviewer status:** P01 review, section 7: ST-02 stays NOT_RUN. P02 review, section 12: retain; ST-02 is NOT_RUN. Not independently reproduced.
+- **Independent reviewer status:** P01 review, section 7: ST-02 stays NOT_RUN. P02 review, section 12: retain; ST-02 is NOT_RUN. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-048: Basic plan in the code differs from the README
 
@@ -1248,13 +1258,13 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Commit:** Found on Git tree 96a8374fabd93037bff81a7b618ab6823e554742
 - **Severity:** High
 - **Business and technical impact:** While they are off, commission and fee are typed by hand, as in the supplied app, and are not checked.
-- **Provisional decision:** Rules are off for every business. Only the owner or CFO can approve rules and switch them on, and since P03 only with a recorded confirmation (GAP-095). The app can't know if the confirmation is real; the person who enters it answers for it.
+- **Provisional decision:** Rules are off for every business. Only the owner or CFO can approve rules and switch them on, and since P03 only with a recorded confirmation (GAP-095). The app can't know if the confirmation is real; the person who enters it answers for it. The answer did not arrive in P04 either.
 - **Proposed correction:** Confirm the rule order, the amount steps and the fine case with finance. Then enter and approve the rules and switch them on.
 - **Owner:** Customer owner and finance
-- **Target phase:** P04
+- **Target phase:** After the answer to PB-Q21 and PB-Q22
 - **Status:** Open
 - **Closure evidence:** The amount steps and the fine case are our reading of the examples, not a policy of the customer. The rules themselves wait for PB-Q21 and PB-Q22.
-- **Independent reviewer status:** P02 review, section 4: retain; activation needs a confirmed authority. Not independently reproduced.
+- **Independent reviewer status:** P02 review, section 4: retain; activation needs a confirmed authority. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-064: Discount and charge in the invoice form are not checked by the rules
 
@@ -1270,8 +1280,8 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Owner:** Development
 - **Target phase:** P03, P04
 - **Status:** Resolved
-- **Closure evidence:** The service charge and the discount of the rule are now checked on every route: quick entry, bulk entry, work items, entry form and invoice form. Another amount needs the owner, a manager or the CFO and a reason; the rule and the reason stay on the entry. Tests: `The_price_of_the_rule_holds_on_every_route`, `A_changed_price_is_checked_and_an_old_one_stays`; both failed on the build before the correction (`evidence/P03_checks/review_findings_before.txt`). Exceptions, provisional: a package keeps its package prices, and a quotation keeps the price it promised (assumptions A45, A46). Independent verification: PENDING.
-- **Independent reviewer status:** P02 review, sections 4 and 14: extended with the service charge, High. Not independently reproduced. The work of P03 is not reviewed yet.
+- **Closure evidence:** The service charge and the discount of the rule are now checked on every route: quick entry, bulk entry, work items, entry form and invoice form. Another amount needs the owner, a manager or the CFO and a reason; the rule and the reason stay on the entry. Tests: The_price_of_the_rule_holds_on_every_route, A_changed_price_is_checked_and_an_old_one_stays; both failed on the build before the correction (evidence/P03_checks/review_findings_before.txt). Exceptions, provisional: a package keeps its package prices, and a quotation keeps the price it promised (assumptions A45, A46). Independent verification: PENDING. P04: bulk entry (check and save) and the new edit form of the data pool use the same check. Tests: `With_rules_on_bulk_entry_checks_the_service_charge_too`, `With_rules_on_an_invoice_discount_needs_the_rule_or_a_reason`; browser check "rules".
+- **Independent reviewer status:** P02 review, sections 4 and 14: extended with the service charge, High. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-065: Real opening balances are not reconciled or approved
 
@@ -1294,7 +1304,7 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 
 - **Originating phase:** P02
 - **Category:** Functional parity
-- **Description:** Opening balances can be pasted from Excel or imported as CSV. A file in .xlsx format is not read.
+- **Description:** Opening balances and bulk entry can be pasted from Excel or imported as CSV. A file in .xlsx format is not read.
 - **Evidence:** `web/src/pages/Opening.tsx`
 - **Commit:** Found on Git tree 96a8374fabd93037bff81a7b618ab6823e554742
 - **Severity:** Low
@@ -1302,10 +1312,10 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Provisional decision:** Paste and CSV are enough for P02. No new package was added.
 - **Proposed correction:** Decide with the customer if direct Excel import is needed (PB-Q61).
 - **Owner:** Customer owner
-- **Target phase:** P04, P10
+- **Target phase:** P10
 - **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** Not named in the P02 review. Not independently reproduced.
+- **Closure evidence:** Not changed in P04. Bulk entry accepts pasted cells and CSV files with a template. An .xlsx file is refused with the way to go on.
+- **Independent reviewer status:** Not named in the P02 review. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-067: No statement for a PRO or referrer
 
@@ -1469,13 +1479,13 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Commit:** Found on 2240e1a65a0db4705a2d8f2c7addc8fc09997055.
 - **Severity:** Medium
 - **Business and technical impact:** Profit is higher than the money that can be collected.
-- **Provisional decision:** Keep the supplied behaviour. The finance check lists these entries.
+- **Provisional decision:** Keep the supplied behaviour. The finance check lists these entries, and since P04 bulk entry warns about them before saving.
 - **Proposed correction:** Refuse it, or name the account, after PB-Q07 is answered.
 - **Owner:** Development, with finance for the rule
 - **Target phase:** P04
 - **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us in P03. Not reviewed yet.
+- **Closure evidence:** Part done in P04: a warning. Whether it must be refused waits for PB-Q07.
+- **Independent reviewer status:** Found by us in P03. Not reviewed yet. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-077: Rounding when VAT is inside the typed amounts
 
@@ -1517,16 +1527,16 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Category:** Financial correctness
 - **Description:** When one line of an invoice is rejected, the balance leaves it out, but the invoice document still shows the line and the full total.
 - **Evidence:** Source read in P03, not run in the browser
-- **Commit:** Found on 2240e1a65a0db4705a2d8f2c7addc8fc09997055.
+- **Commit:** Found on 2240e1a65a0db4705a2d8f2c7addc8fc09997055. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
 - **Severity:** Medium
 - **Business and technical impact:** The customer sees another amount than the account.
-- **Provisional decision:** Keep the supplied behaviour. The balance is right.
+- **Provisional decision:** A rejected line stays on the document, struck through, marked "Rejected, not charged", and its amount is taken off in the totals.
 - **Proposed correction:** Decide with PB-Q14 and PB-Q17: change the document, or stop the rejection of single invoice lines.
 - **Owner:** Development, with the customer for the rule
 - **Target phase:** P04
-- **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us in P03. Not reviewed yet.
+- **Status:** Resolved
+- **Closure evidence:** Test `An_approved_invoice_is_locked_and_keeps_its_earlier_versions`; browser check "invoice", screenshot `invoice-2-rejected-line.png`. Independent verification: PENDING. The customer still has to confirm the wording (PB-Q14).
+- **Independent reviewer status:** Found by us in P03. Not reviewed yet. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-080: Editing an entry does not calculate the VAT again
 
@@ -1534,16 +1544,16 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Category:** Financial correctness
 - **Description:** In the edit form of a bulk entry the VAT is a typed field. Changing the service charge leaves the old VAT.
 - **Evidence:** Finance case F20 uses no VAT for this reason; source read in P03
-- **Commit:** Found on 2240e1a65a0db4705a2d8f2c7addc8fc09997055.
+- **Commit:** Found on 2240e1a65a0db4705a2d8f2c7addc8fc09997055. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
 - **Severity:** Medium
 - **Business and technical impact:** A wrong VAT amount can stay after a correction.
-- **Provisional decision:** Keep the supplied behaviour. Negative VAT is refused.
+- **Provisional decision:** The VAT follows the new price with the rate the entry had. A typed VAT amount is still accepted.
 - **Proposed correction:** Calculate the VAT in the form and check it on the server, with the entry workflow.
 - **Owner:** Development
 - **Target phase:** P04
-- **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us in P03. Not reviewed yet.
+- **Status:** Resolved
+- **Closure evidence:** The server works the VAT out when the form does not send a typed one. Test `Vat_follows_a_corrected_amount`; browser check "data pool", screenshot `pool-edit-vat.png`. Independent verification: PENDING.
+- **Independent reviewer status:** Found by us in P03. Not reviewed yet. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-081: No credit note or reversal document
 
@@ -1557,10 +1567,10 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Provisional decision:** Editing keeps the VAT rate and counts the changes (`Revision`). Cancelled invoices can still be opened.
 - **Proposed correction:** Add it when PB-Q09 and PB-Q20 are answered.
 - **Owner:** Development, with finance for the rule
-- **Target phase:** P04, P08
+- **Target phase:** P08
 - **Status:** Open
-- **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us in P03. Not reviewed yet.
+- **Closure evidence:** Part done in P04: every earlier version of an invoice is kept and can be opened and printed, with person and reason, and cannot be changed. A credit note with its own number waits for PB-Q09 and PB-Q20.
+- **Independent reviewer status:** Found by us in P03. Not reviewed yet. The work of P03 and P04 is not reviewed yet.
 
 ### GAP-082: Entries in a filed VAT period or an old month can still change
 
@@ -1714,3 +1724,156 @@ Still open or deferred: 1 Critical, 11 High, 22 Medium, 7 Low.
 - **Status:** Resolved
 - **Closure evidence:** Tests: `A_planned_change_never_starts_over_another_value`, `Planned_changes_follow_each_other_and_a_cancelled_one_stops_the_next`; browser checks in area "review". Independent verification: PENDING.
 - **Independent reviewer status:** Reported by the P02 review. The correction is not reviewed yet.
+
+### GAP-086: Converting an old quotation could change its total without a word
+
+- **Originating phase:** P04
+- **Category:** Financial correctness
+- **Description:** A quotation keeps the VAT rate of its day, but the invoice uses the rate of today. When the rate changed, the invoice had another total than the quotation, and nobody was told.
+- **Evidence:** Source read in P04; test `A_quotation_never_posts_and_can_be_closed_with_its_history`
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03). Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf.
+- **Severity:** Medium
+- **Business and technical impact:** The customer would get another amount than the one they accepted.
+- **Provisional decision:** Today's rate is used, but only after a person confirms the new total. Which rate is right is a finance decision (PB-Q09).
+- **Proposed correction:** Ask before saving.
+- **Owner:** Development, with finance for the rule
+- **Target phase:** P04
+- **Status:** Resolved
+- **Closure evidence:** The server refuses with both totals until the new one is confirmed. Browser check "quotation". Independent verification: PENDING.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-087: The employee of a job was missing on two of the entry ways
+
+- **Originating phase:** P04
+- **Category:** Functional parity
+- **Description:** Quick entry, bulk entry, invoices and quotations had no field for the employee. It could be set only later in the data pool.
+- **Evidence:** Source read in P04 (PB-R008)
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03). Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf.
+- **Severity:** Medium
+- **Business and technical impact:** Work for an employee was not linked, so the expiry list of a company was not complete.
+- **Provisional decision:** The employee can be chosen on every route and must belong to a company of the customer.
+- **Proposed correction:** Add the field to every route and keep it when a quotation is converted.
+- **Owner:** Development
+- **Target phase:** P04
+- **Status:** Resolved
+- **Closure evidence:** Test `The_employee_is_kept_on_every_route`; browser check "quotation". Independent verification: PENDING.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-088: No approved target for the speed of entry
+
+- **Originating phase:** P04
+- **Category:** Pending approvals
+- **Description:** ST-03 asks for an approved target and a comparison of people at work. There is no target and no trial with a person (PB-Q61). We measured only a scripted browser.
+- **Evidence:** `evidence/P04_checks/timing.csv`
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03).
+- **Severity:** Medium
+- **Business and technical impact:** Nobody can say yet that the new entry is fast enough for about 200 rows a day.
+- **Provisional decision:** The numbers are shown without a verdict. Acceptance of the productivity is BLOCKED.
+- **Proposed correction:** The customer names the target and one person does each job three times in the old and the new way.
+- **Owner:** Customer owner and operations
+- **Target phase:** P11
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-089: Work items show the first 500 only
+
+- **Originating phase:** P04
+- **Category:** Database and performance
+- **Description:** The page Work items loads up to 500 rows. The page says so since P04, and the filters find the others.
+- **Evidence:** Source read in P04
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03).
+- **Severity:** Low
+- **Business and technical impact:** With many open jobs a person must use the filters.
+- **Provisional decision:** A clear note on the page.
+- **Proposed correction:** Pages like in the data pool, together with GAP-030.
+- **Owner:** Development
+- **Target phase:** P11
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-090: A quotation has no end date that the app checks
+
+- **Originating phase:** P04
+- **Category:** Functional parity
+- **Description:** "Valid for 15 days" is only a text on the document. An old quotation can still be converted.
+- **Evidence:** Source read in P04
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03).
+- **Severity:** Low
+- **Business and technical impact:** An old price can be used by mistake.
+- **Provisional decision:** Keep the supplied behaviour. The person who converts sees the date.
+- **Proposed correction:** Add an end date and what happens after it, when PB-Q15 is answered.
+- **Owner:** Customer owner
+- **Target phase:** P10
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-091: Packages have no steps with dates or responsible people
+
+- **Originating phase:** P04
+- **Category:** Functional parity
+- **Description:** A package is a list of priced lines. After saving, each line has its own cash book, agent, due date and completion, but the package itself cannot hold default days, order or person.
+- **Evidence:** Source read in P04 (PB-Q15, PB-Q60)
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03).
+- **Severity:** Medium
+- **Business and technical impact:** The dates of each step are typed by hand.
+- **Provisional decision:** Each line can be finished and paid alone. Nothing more is guessed.
+- **Proposed correction:** Define the steps with the customer, then add them to the package.
+- **Owner:** Customer owner
+- **Target phase:** P10
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-092: The customer type "advance" is only a label
+
+- **Originating phase:** P04
+- **Category:** Financial correctness
+- **Description:** A customer can have the type "advance", but the app does not ask for the advance before the work. Limit and hold work for every type.
+- **Evidence:** Source read in P04 (PB-Q12)
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03).
+- **Severity:** Medium
+- **Business and technical impact:** Work can start without the money that the business wants first.
+- **Provisional decision:** Keep the label. A credit limit of 0 with blocking has the effect of "pay first".
+- **Proposed correction:** Decide with finance in P05, with the advance and allocation rules.
+- **Owner:** Customer owner and finance
+- **Target phase:** P05
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-093: Services with the same profit have no fixed order in Profit and loss
+
+- **Originating phase:** P04
+- **Category:** Engineering quality
+- **Description:** The list "by service" is sorted by profit only. Services with the same profit can change places between two calls. The amounts are right.
+- **Evidence:** `evidence/P04_checks/upgrade_compare.txt`: 1 of 1,520 answers in one of three runs, none in the two others
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03).
+- **Severity:** Low
+- **Business and technical impact:** Two printouts of the same report can look different.
+- **Provisional decision:** No change in P04, because reports belong to P08.
+- **Proposed correction:** Sort by profit and then by name.
+- **Owner:** Development
+- **Target phase:** P08
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+
+### GAP-099: The reason for another price was lost on a quotation
+
+- **Originating phase:** P04
+- **Category:** Financial correctness
+- **Description:** With the service rules on, another price than the rule needs a reason. On an invoice the reason stays on its entry, but a quotation has no entry, so the reason was asked for and not kept.
+- **Evidence:** Source read in P04, `InvoiceService.CheckPricesAsync`; test `With_rules_on_an_invoice_discount_needs_the_rule_or_a_reason`
+- **Commit:** Found on Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (P03). Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf.
+- **Severity:** Low
+- **Business and technical impact:** Nobody could see later who allowed the price of a quotation, and why. The rules are off, so no real case exists.
+- **Provisional decision:** The audit log keeps the line, the rule, the person and the reason, for quotations and invoices.
+- **Proposed correction:** As the provisional decision.
+- **Owner:** Development
+- **Target phase:** P04
+- **Status:** Resolved
+- **Closure evidence:** The test counts the audit lines for an invoice and for a quotation. Independent verification: PENDING.
+- **Independent reviewer status:** Found by us in P04. Not reviewed yet.

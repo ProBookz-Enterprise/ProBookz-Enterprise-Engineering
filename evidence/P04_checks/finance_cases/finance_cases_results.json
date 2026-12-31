@@ -1,0 +1,1735 @@
+{
+ "cases": [
+  {
+   "id": "F01",
+   "title": "Our bank pays the fee, sale on credit",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1100.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "100.00"
+   },
+   "app": {
+    "customer": "1100.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "100.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F02",
+   "title": "Our bank pays, customer pays all",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "customer pays",
+     "1105"
+    ]
+   ],
+   "expected": {
+    "customer": "0.00",
+    "bank": "105.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "5.00",
+    "profit": "100.00"
+   },
+   "app": {
+    "customer": "0.00",
+    "bank": "105.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "5.00",
+    "profit": "100.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F03",
+   "title": "Customer pays in advance, then part of it is used",
+   "status": "",
+   "steps": [
+    [
+     "customer pays",
+     "500"
+    ],
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "200",
+      "service": "50",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "-250.00",
+    "bank": "300.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "50.00"
+   },
+   "app": {
+    "customer": "-250.00",
+    "bank": "300.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "50.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F04",
+   "title": "Part payment",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "10",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "customer pays",
+     "600"
+    ]
+   ],
+   "expected": {
+    "customer": "494.50",
+    "bank": "-400.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "4.50",
+    "profit": "90.00"
+   },
+   "app": {
+    "customer": "494.50",
+    "bank": "-400.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "4.50",
+    "profit": "90.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F05",
+   "title": "Customer's own card pays the fee, with VAT",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "10",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "customer",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "94.50",
+    "bank": "0",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "4.50",
+    "profit": "90.00"
+   },
+   "app": {
+    "customer": "94.50",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "4.50",
+    "profit": "90.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F06",
+   "title": "Customer's card, agent gives commission and takes a fee",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "customer",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "100.00",
+    "bank": "0",
+    "agent_payable": "0",
+    "agent_receivable": "25.00",
+    "vat": "0",
+    "profit": "125.00"
+   },
+   "app": {
+    "customer": "100.00",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "25.00",
+    "vat": "0.00",
+    "profit": "125.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F07",
+   "title": "Our bank, commission given back by the agent",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ],
+    [
+     "agent pays us",
+     "25"
+    ]
+   ],
+   "expected": {
+    "customer": "1100.00",
+    "bank": "-975.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "125.00"
+   },
+   "app": {
+    "customer": "1100.00",
+    "bank": "-975.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "125.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F08",
+   "title": "Agent's card, commission deducted, then settled",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ],
+    [
+     "customer pays",
+     "1100"
+    ],
+    [
+     "we pay agent",
+     "975"
+    ]
+   ],
+   "expected": {
+    "customer": "0.00",
+    "bank": "125",
+    "agent_payable": "0.00",
+    "agent_receivable": "0",
+    "vat": "0",
+    "profit": "125.00"
+   },
+   "app": {
+    "customer": "0.00",
+    "bank": "125.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "125.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F09",
+   "title": "Agent's card, commission returned later, then settled both ways",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deferred",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ],
+    [
+     "customer pays",
+     "1100"
+    ],
+    [
+     "we pay agent",
+     "1005"
+    ],
+    [
+     "agent pays us",
+     "30"
+    ]
+   ],
+   "expected": {
+    "customer": "0.00",
+    "bank": "125",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "125.00"
+   },
+   "app": {
+    "customer": "0.00",
+    "bank": "125.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "125.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F10",
+   "title": "Agent's card, no agent fee",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1100.00",
+    "bank": "0",
+    "agent_payable": "970.00",
+    "agent_receivable": "0",
+    "vat": "0",
+    "profit": "130.00"
+   },
+   "app": {
+    "customer": "1100.00",
+    "bank": "0.00",
+    "agent_payable": "970.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "130.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F11",
+   "title": "Agent's card, only an agent fee",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "5",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1100.00",
+    "bank": "0",
+    "agent_payable": "1005.00",
+    "agent_receivable": "0",
+    "vat": "0",
+    "profit": "95.00"
+   },
+   "app": {
+    "customer": "1100.00",
+    "bank": "0.00",
+    "agent_payable": "1005.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "95.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F12",
+   "title": "Fee only: no charge and no commission",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "0",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1000.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "0.00"
+   },
+   "app": {
+    "customer": "1000.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "0.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F13",
+   "title": "Fee only on the agent's card, commission is all we earn",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "76.14",
+      "service": "0",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "60",
+      "agent_fee": "5",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "76.14",
+    "bank": "0",
+    "agent_payable": "21.14",
+    "agent_receivable": "0",
+    "vat": "0",
+    "profit": "55.00"
+   },
+   "app": {
+    "customer": "76.14",
+    "bank": "0.00",
+    "agent_payable": "21.14",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "55.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F14",
+   "title": "Service only: no government fee",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "0",
+      "service": "50",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "52.50",
+    "bank": "0.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "2.50",
+    "profit": "50.00"
+   },
+   "app": {
+    "customer": "52.50",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "2.50",
+    "profit": "50.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F15",
+   "title": "Quick entry, charge typed with VAT inside",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "quick",
+      "fee": "1000",
+      "service": "105",
+      "discount": "10.5",
+      "vat": true,
+      "inclusive": true,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1094.50",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "25.00",
+    "vat": "4.50",
+    "profit": "115.00"
+   },
+   "app": {
+    "customer": "1094.50",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "25.00",
+    "vat": "4.50",
+    "profit": "115.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F16",
+   "title": "Quick entry, charge 10.00 with VAT inside (rounding)",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "quick",
+      "fee": "0",
+      "service": "10",
+      "discount": "0",
+      "vat": true,
+      "inclusive": true,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "10.00",
+    "bank": "0.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0.48",
+    "profit": "9.52"
+   },
+   "app": {
+    "customer": "10.00",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.48",
+    "profit": "9.52"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F17",
+   "title": "Fils: 33.33 with VAT",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "0.01",
+      "service": "33.33",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "35.01",
+    "bank": "-0.01",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "1.67",
+    "profit": "33.33"
+   },
+   "app": {
+    "customer": "35.01",
+    "bank": "-0.01",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "1.67",
+    "profit": "33.33"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F18",
+   "title": "Exact half fils: VAT on 0.10 is 0.005",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "0",
+      "service": "0.10",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "0.11",
+    "bank": "0.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0.01",
+    "profit": "0.10"
+   },
+   "app": {
+    "customer": "0.11",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.01",
+    "profit": "0.10"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F19",
+   "title": "Largest usual amounts",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "999999.99",
+      "service": "123456.78",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deferred",
+      "commission": "54321.09",
+      "agent_fee": "1234.56",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1129629.61",
+    "bank": "0",
+    "agent_payable": "1001234.55",
+    "agent_receivable": "54321.09",
+    "vat": "6172.84",
+    "profit": "176543.31"
+   },
+   "app": {
+    "customer": "1129629.61",
+    "bank": "0.00",
+    "agent_payable": "1001234.55",
+    "agent_receivable": "54321.09",
+    "vat": "6172.84",
+    "profit": "176543.31"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F20",
+   "title": "Correction: charge and fee were typed wrong",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "edit",
+     {
+      "id": "s1",
+      "fee": "900",
+      "service": "150"
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1050.00",
+    "bank": "-900.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "150.00"
+   },
+   "app": {
+    "customer": "1050.00",
+    "bank": "-900.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "150.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F21",
+   "title": "Correction: agent and commission added later",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "edit",
+     {
+      "id": "s1",
+      "commission": "30",
+      "agent_fee": "5"
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1100.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "25.00",
+    "vat": "0",
+    "profit": "125.00"
+   },
+   "app": {
+    "customer": "1100.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "25.00",
+    "vat": "0.00",
+    "profit": "125.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F22",
+   "title": "Rejected",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ],
+    [
+     "reject",
+     "s1"
+    ]
+   ],
+   "expected": {
+    "customer": "0.00",
+    "bank": "0",
+    "agent_payable": "0.00",
+    "agent_receivable": "0",
+    "vat": "0.00",
+    "profit": "0.00"
+   },
+   "app": {
+    "customer": "0.00",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "0"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F23",
+   "title": "Rejected and restored",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ],
+    [
+     "reject",
+     "s1"
+    ],
+    [
+     "restore",
+     "s1"
+    ]
+   ],
+   "expected": {
+    "customer": "1105.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "25.00",
+    "vat": "5.00",
+    "profit": "125.00"
+   },
+   "app": {
+    "customer": "1105.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "25.00",
+    "vat": "5.00",
+    "profit": "125.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F24",
+   "title": "Entry deleted, another one stays",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "sale",
+     {
+      "id": "s2",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "70",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "delete",
+     "s1"
+    ]
+   ],
+   "expected": {
+    "customer": "1070.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "70.00"
+   },
+   "app": {
+    "customer": "1070.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "70.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F25",
+   "title": "Invoice cancelled, another one stays",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "invoice",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "sale",
+     {
+      "id": "s2",
+      "route": "invoice",
+      "fee": "1000",
+      "service": "70",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "void",
+     "s1"
+    ]
+   ],
+   "expected": {
+    "customer": "1073.50",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "3.50",
+    "profit": "70.00"
+   },
+   "app": {
+    "customer": "1073.50",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "3.50",
+    "profit": "70.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F26",
+   "title": "Rejected after the customer paid: the money stays as an advance",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "invoice",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "customer pays",
+     "1105"
+    ],
+    [
+     "reject",
+     "s1"
+    ]
+   ],
+   "expected": {
+    "customer": "-1105.00",
+    "bank": "1105.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "0.00"
+   },
+   "app": {
+    "customer": "-1105.00",
+    "bank": "1105.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "0"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F27",
+   "title": "Invoice work not finished: no income yet",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "invoice",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": false
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1105.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "25.00",
+    "vat": "5.00",
+    "profit": "0"
+   },
+   "app": {
+    "customer": "1105.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "25.00",
+    "vat": "5.00",
+    "profit": "0"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F28",
+   "title": "Invoice work finished later",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "invoice",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": false
+     }
+    ],
+    [
+     "finish",
+     "s1"
+    ]
+   ],
+   "expected": {
+    "customer": "1105.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "25.00",
+    "vat": "5.00",
+    "profit": "125.00"
+   },
+   "app": {
+    "customer": "1105.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "25.00",
+    "vat": "5.00",
+    "profit": "125.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F29",
+   "title": "Discount as large as the charge",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "100",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "1000.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "0.00"
+   },
+   "app": {
+    "customer": "1000.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "0.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F30",
+   "title": "Discount above the charge, without VAT",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "50",
+      "discount": "100",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "950.00",
+    "bank": "-1000.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "-50.00"
+   },
+   "app": {
+    "customer": "950.00",
+    "bank": "-1000.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0.00",
+    "profit": "-50.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F31",
+   "title": "All four ways to pay on one customer",
+   "status": "",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "a",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "sale",
+     {
+      "id": "b",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "customer",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ],
+    [
+     "sale",
+     {
+      "id": "c",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ],
+    [
+     "sale",
+     {
+      "id": "d",
+      "route": "quick",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "30",
+      "agent_fee": "5",
+      "done": true
+     }
+    ],
+    [
+     "customer pays",
+     "2000"
+    ],
+    [
+     "we pay agent",
+     "1000"
+    ]
+   ],
+   "expected": {
+    "customer": "1415.00",
+    "bank": "0.00",
+    "agent_payable": "950.00",
+    "agent_receivable": "0.00",
+    "vat": "15.00",
+    "profit": "450.00"
+   },
+   "app": {
+    "customer": "1415.00",
+    "bank": "0.00",
+    "agent_payable": "950.00",
+    "agent_receivable": "0.00",
+    "vat": "15.00",
+    "profit": "450.00"
+   },
+   "said": "",
+   "result": "MATCH"
+  },
+  {
+   "id": "F32",
+   "title": "Discount above the charge, with VAT (negative tax)",
+   "status": "OPEN PB-D05, PB-D08: refused until finance decides",
+   "steps": [
+    [
+     "refused",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "50",
+      "discount": "100",
+      "vat": true,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "0",
+    "bank": "0",
+    "agent_payable": "0",
+    "agent_receivable": "0",
+    "vat": "0",
+    "profit": "0"
+   },
+   "app": {
+    "customer": "0.00",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "0"
+   },
+   "said": "Row 1: VAT would be negative, because the discount is more than the service charge. The rule for this case is not decided yet, so it can't be saved with VAT.",
+   "result": "REFUSED as expected: Row 1: VAT would be negative, because the discount is more than the service charge. The rule for this case is not decided yet, so it can't be saved with VAT."
+  },
+  {
+   "id": "F33",
+   "title": "Agent's card without an agent",
+   "status": "refused: nobody would owe the money",
+   "steps": [
+    [
+     "refused",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "1000",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "agent",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true,
+      "no_agent": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "0",
+    "bank": "0",
+    "agent_payable": "0",
+    "agent_receivable": "0",
+    "vat": "0",
+    "profit": "0"
+   },
+   "app": {
+    "customer": "0.00",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "0"
+   },
+   "said": "Row 1: Agent card is an agent's card. Choose the agent, so that the amount we owe is saved.",
+   "result": "REFUSED as expected: Row 1: Agent card is an agent's card. Choose the agent, so that the amount we owe is saved."
+  },
+  {
+   "id": "F34",
+   "title": "Negative fee",
+   "status": "refused: use reject or delete",
+   "steps": [
+    [
+     "refused",
+     {
+      "id": "s1",
+      "route": "bulk",
+      "fee": "-10",
+      "service": "100",
+      "discount": "0",
+      "vat": false,
+      "inclusive": false,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "0",
+    "bank": "0",
+    "agent_payable": "0",
+    "agent_receivable": "0",
+    "vat": "0",
+    "profit": "0"
+   },
+   "app": {
+    "customer": "0.00",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "0",
+    "profit": "0"
+   },
+   "said": "Row 1: The government fee can't be negative. To take an entry back, reject or delete it.",
+   "result": "REFUSED as expected: Row 1: The government fee can't be negative. To take an entry back, reject or delete it."
+  },
+  {
+   "id": "F35",
+   "title": "100 charge and 10 discount, both typed with VAT inside",
+   "status": "OPEN PB-Q08: how to round",
+   "steps": [
+    [
+     "sale",
+     {
+      "id": "s1",
+      "route": "quick",
+      "fee": "0",
+      "service": "100",
+      "discount": "10",
+      "vat": true,
+      "inclusive": true,
+      "paid_by": "own",
+      "settlement": "deducted",
+      "commission": "0",
+      "agent_fee": "0",
+      "done": true
+     }
+    ]
+   ],
+   "expected": {
+    "customer": "90.01",
+    "bank": "0.00",
+    "agent_payable": "0",
+    "agent_receivable": "0.00",
+    "vat": "4.29",
+    "profit": "85.72"
+   },
+   "app": {
+    "customer": "90.01",
+    "bank": "0.00",
+    "agent_payable": "0.00",
+    "agent_receivable": "0.00",
+    "vat": "4.29",
+    "profit": "85.72"
+   },
+   "said": "",
+   "result": "MATCH"
+  }
+ ],
+ "cutoffs": [
+  {
+   "cutoff": "day 1 after the invoice",
+   "expected": {
+    "customer": "741.50",
+    "bank": "-500",
+    "income_finished": "0",
+    "income_open": "230",
+    "billed_not_finished": "741.50",
+    "of_it_paid": "0"
+   },
+   "app": {
+    "customer": "741.50",
+    "bank": "-500.00",
+    "income_finished": "0",
+    "income_open": "230.00",
+    "billed_not_finished": "741.50",
+    "of_it_paid": "0.00"
+   }
+  },
+  {
+   "cutoff": "day 5 after the invoice",
+   "expected": {
+    "customer": "741.50",
+    "bank": "-500",
+    "income_finished": "100",
+    "income_open": "130",
+    "billed_not_finished": "436.50",
+    "of_it_paid": "0"
+   },
+   "app": {
+    "customer": "741.50",
+    "bank": "-500.00",
+    "income_finished": "100.00",
+    "income_open": "130.00",
+    "billed_not_finished": "436.50",
+    "of_it_paid": "0"
+   }
+  },
+  {
+   "cutoff": "day 20 after the invoice",
+   "expected": {
+    "customer": "341.50",
+    "bank": "-100",
+    "income_finished": "100",
+    "income_open": "130",
+    "billed_not_finished": "436.50",
+    "of_it_paid": "95.00"
+   },
+   "app": {
+    "customer": "341.50",
+    "bank": "-100.00",
+    "income_finished": "100.00",
+    "income_open": "130.00",
+    "billed_not_finished": "436.50",
+    "of_it_paid": "95.00"
+   }
+  },
+  {
+   "cutoff": "day 40 after the invoice",
+   "expected": {
+    "customer": "341.50",
+    "bank": "-100",
+    "income_finished": "150",
+    "income_open": "80",
+    "billed_not_finished": "84.00",
+    "of_it_paid": "0"
+   },
+   "app": {
+    "customer": "341.50",
+    "bank": "-100.00",
+    "income_finished": "150.00",
+    "income_open": "80.00",
+    "billed_not_finished": "84.00",
+    "of_it_paid": "0"
+   }
+  }
+ ],
+ "periods": {
+  "first_period": "100.00",
+  "next_period": "50.00",
+  "together": "150.00"
+ }
+}

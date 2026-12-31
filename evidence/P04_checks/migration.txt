@@ -1,0 +1,16 @@
+FRESH INSTALL: empty databases, final P04 source
+  PostgreSQL 16.16: five migrations applied; tables: 59, with row security: 52
+  PostgreSQL 18.4: five migrations applied; tables: 59, with row security: 52
+
+UPGRADE: copy of a database of the corrected P03 (tree 0ed7dc83), made-up data
+95 businesses, 189 entries, 137 invoices, 1201 audit rows
+Upgrade
+Applying migration '20261231073846_SalesControls'.
+  56 of 56 P03 tables: all rows and P03 columns unchanged; changed: []; tables now 59
+Back to P03
+Reverting migration '20261231073846_SalesControls'.
+  56 of 56 P03 tables: all rows and P03 columns unchanged; changed: []; tables now 57
+Upgrade again
+Applying migration '20261231073846_SalesControls'.
+  56 of 56 P03 tables: all rows and P03 columns unchanged; changed: []; tables now 59
+Fresh install and upgraded database: 0 structure lines different of 1720 (structure.sql)

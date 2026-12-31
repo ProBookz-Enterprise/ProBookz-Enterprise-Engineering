@@ -1,0 +1,8 @@
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:23.18
+The given project `ProBookz.Api` has no vulnerable packages given the current sources.
+The given project `ProBookz.Application` has no vulnerable packages given the current sources.
+The given project `ProBookz.Domain` has no vulnerable packages given the current sources.
+The given project `ProBookz.Infrastructure` has no vulnerable packages given the current sources.
+The given project `ProBookz.Tests` has no vulnerable packages given the current sources.

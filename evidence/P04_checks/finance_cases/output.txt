@@ -1,0 +1,41 @@
+F01 Our bank pays the fee, sale on credit -> MATCH 
+F02 Our bank pays, customer pays all -> MATCH 
+F03 Customer pays in advance, then part of it is used -> MATCH 
+F04 Part payment -> MATCH 
+F05 Customer's own card pays the fee, with VAT -> MATCH 
+F06 Customer's card, agent gives commission and takes a fee -> MATCH 
+F07 Our bank, commission given back by the agent -> MATCH 
+F08 Agent's card, commission deducted, then settled -> MATCH 
+F09 Agent's card, commission returned later, then settled both ways -> MATCH 
+F10 Agent's card, no agent fee -> MATCH 
+F11 Agent's card, only an agent fee -> MATCH 
+F12 Fee only: no charge and no commission -> MATCH 
+F13 Fee only on the agent's card, commission is all we earn -> MATCH 
+F14 Service only: no government fee -> MATCH 
+F15 Quick entry, charge typed with VAT inside -> MATCH 
+F16 Quick entry, charge 10.00 with VAT inside (rounding) -> MATCH 
+F17 Fils: 33.33 with VAT -> MATCH 
+F18 Exact half fils: VAT on 0.10 is 0.005 -> MATCH 
+F19 Largest usual amounts -> MATCH 
+F20 Correction: charge and fee were typed wrong -> MATCH 
+F21 Correction: agent and commission added later -> MATCH 
+F22 Rejected -> MATCH 
+F23 Rejected and restored -> MATCH 
+F24 Entry deleted, another one stays -> MATCH 
+F25 Invoice cancelled, another one stays -> MATCH 
+F26 Rejected after the customer paid: the money stays as an advance -> MATCH 
+F27 Invoice work not finished: no income yet -> MATCH 
+F28 Invoice work finished later -> MATCH 
+F29 Discount as large as the charge -> MATCH 
+F30 Discount above the charge, without VAT -> MATCH 
+F31 All four ways to pay on one customer -> MATCH 
+F32 Discount above the charge, with VAT (negative tax) -> REFUSED as expected: Row 1: VAT would be negative, because the discount is more than the service charge. The rule for this case is not decided yet, so it can't be saved with VAT. [OPEN PB-D05, PB-D08: refused until finance decides]
+F33 Agent's card without an agent -> REFUSED as expected: Row 1: Agent card is an agent's card. Choose the agent, so that the amount we owe is saved. [refused: nobody would owe the money]
+F34 Negative fee -> REFUSED as expected: Row 1: The government fee can't be negative. To take an entry back, reject or delete it. [refused: use reject or delete]
+F35 100 charge and 10 discount, both typed with VAT inside -> MATCH [OPEN PB-Q08: how to round]
+cutoff day 1 after the invoice MATCH
+cutoff day 5 after the invoice MATCH
+cutoff day 20 after the invoice MATCH
+cutoff day 40 after the invoice MATCH
+income of two neighbouring periods = income of both together: {'first_period': Decimal('100.00'), 'next_period': Decimal('50.00'), 'together': Decimal('150.00')} MATCH
+35 cases: 32 match, 3 refused as expected, 0 different because of an open rule; 4 cutoffs; unexpected differences: 0

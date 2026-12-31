@@ -1,0 +1,6 @@
+2,3c2,3
+< audit rows added by approving one row -> 1
+< approve-all: rows approved, audit rows added -> [1, 0]
+---
+> audit rows added by approving one row -> 2
+> final approval of all found: rows approved, audit rows added -> [1, 2]

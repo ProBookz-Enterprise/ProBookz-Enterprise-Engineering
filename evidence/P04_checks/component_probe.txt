@@ -1,0 +1,40 @@
+[tenancy] B: GET A's customers -> 404
+[tenancy] B: GET A's invoices -> 404
+[tenancy] B: POST A's invoices -> 400
+[tenancy] B: POST A's records -> 400
+[tenancy] B: DELETE A's customers -> 404
+[tenancy] B: GET A's reports -> 404
+[tenancy] B list of records / customers contains A's rows -> [0, False]
+[tenancy] B bulk entry using A's customer id -> (400, {'error': 'Row 1: The selected customer was not found.'})
+[tenancy] B bulk entry paid from A's cash book id -> [400, {'error': 'Row 1: The selected cash book was not found.'}]
+[tenancy] A's cash book balance after that -> 0.0
+[tenancy] B's saved row still holds A's cash book id -> False
+[tenancy] B payment from A's customer id -> [400, {'error': 'The selected customer was not found.'}]
+[tenancy] no token -> 401
+[roles] staff approves -> 403
+[roles] status after two approvals by the same owner login -> cfo_approved
+[roles] STAFF edits a finally approved row (100 to 999) -> [400, None, None]
+[roles] PRO edits a finally approved row -> [403, None, None]
+[roles] PRO posts bulk entry -> 403
+[roles] PRO creates a customer with a 5000 opening balance -> 403
+[roles] staff opens P&L / VAT / audit -> [403, 403, 403]
+[roles] staff record list returns profit figures -> True
+[roles] staff list seen by a staff login shows salary -> [200, None, None]
+[roles] accountant approves -> 403
+[files] upload a PDF to a customer -> [200, 'application/pdf', 35]
+[files] download returns the same bytes -> [200, True]
+[files] tenant B downloads / deletes it -> [404, 404]
+[files] HTML renamed to .pdf -> [400, {'error': 'Only PDF, JPG, PNG or WEBP files can be uploaded.'}]
+[files] file just over 10 MB -> [400, {'error': 'The file is larger than 10 MB.'}]
+[files] staff login reads another person's HR file -> 400
+[files] PRO login reads a customer's file -> 400
+[files] backup export mentions the uploaded file -> False
+[files] delete by uploader, then download -> [204, 404]
+[numbering] 40 invoices posted by 12 parallel clients: saved, unique numbers -> [40, 40]
+[retry] same quotation converted by 6 parallel requests: answers, invoices made -> [[200, 400, 400, 400, 400, 400], 1]
+[retry] identical bulk row sent twice: rows added -> 2
+[input] bulk entry with a negative government fee and service charge -> [400, {'error': "Row 1: The government fee can't be negative. To take an entry back, reject or delete it."}]
+[input] customer over a BLOCK credit limit: invoice / bulk entry -> [400, 400]
+[input] badly formed JSON body -> 400
+[backup] export B, import into empty C -> [200, {'customers': 1, 'cashBooks': 1, 'invoices': 42, 'records': 43, 'entryBatches': 2}]
+[backup] customer balance total / records / invoices, B then C -> [[241.0, 43, 41], [241.0, 43, 41]]

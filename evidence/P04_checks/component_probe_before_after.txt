@@ -1,0 +1,10 @@
+8,9c8,9
+< [tenancy] B bulk entry using A's customer id -> (400, {'error': 'Row 1: choose the customer.'})
+< [tenancy] B bulk entry paid from A's cash book id -> [400, {'error': 'The selected cash book was not found.'}]
+---
+> [tenancy] B bulk entry using A's customer id -> (400, {'error': 'Row 1: The selected customer was not found.'})
+> [tenancy] B bulk entry paid from A's cash book id -> [400, {'error': 'Row 1: The selected cash book was not found.'}]
+39c39
+< [backup] export B, import into empty C -> [200, {'customers': 1, 'cashBooks': 1, 'invoices': 42, 'records': 43}]
+---
+> [backup] export B, import into empty C -> [200, {'customers': 1, 'cashBooks': 1, 'invoices': 42, 'records': 43, 'entryBatches': 2}]

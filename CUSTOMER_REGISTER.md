@@ -1,6 +1,6 @@
 # Customer Register
 
-**Updated for P03 (2026-12-31).** P03 changes: section 0b is new (provisional decisions on money), section 2 is up to date, assumptions A28 to A35 and A45 to A50 were added (A36 to A44 are used in the register of P04), section 3a lists the missing signed data, and section 9b says what users will notice. The P02 review arrived on 2026-12-31; its points are in sections 0b, 6 and 9b and in `P02_REVIEW_RESPONSE.md`. No customer answer was received in P03.
+**Updated for P04 (2026-12-31).** P04 changes: section 0c is new (provisional decisions on entry, approvals and credit), the role table has new lines, assumptions A36 to A44 come from P04 (A45 to A50 from P03), section 3a lists what is missing for P04, section 8 is up to date, and section 9c says what users will notice. The P02 review is answered in P03 (`P02_REVIEW_RESPONSE.md`), and P04 is built on the corrected P03. No customer answer and no P03 review was received.
 
 This is the Customer Feedback and Clarification Register. Every item is **OPEN**. Nobody has approved an answer. A provisional decision is ours; it lets the work continue and can be changed.
 
@@ -51,11 +51,35 @@ Nothing here is a signed financial rule. Where a rule is not known, the app keep
 | PB-Q39 | Is a correction a new opening or a dated entry? Do two people approve it? Does it change issued statements? | Made-up balances only | Still the opening itself is changed, by the owner or CFO, with a reason and the amounts that the person saw. **This is not the final accounting rule** | A dated entry needs a posting rule | GAP-065, 096 | P08, P10 |
 | Credit limit | Does the limit also stop bulk entry and corrections? | One rule for every route | Yes. Changes that lower the debt are always allowed | One service | GAP-018 | P04 |
 
+## 0c. Provisional decisions made in P04
+
+Nobody has approved these. Each one can be changed in one place.
+
+| ID | Approval or answer requested | Why we continue | Provisional decision in the app | What is affected if the answer differs | Gaps | Resolve in |
+| --- | --- | --- | --- | --- | --- | --- |
+| PB-Q14 | What may change on a job after it is saved, and what must a document show when one line is rejected? | A safe middle way is possible | A change after the first approval cancels that approval. Finishing the work, due dates and the employee can still change. A rejected line stays on the invoice, struck through and not charged | One list of protected facts (`ApprovalRules`); the invoice page | GAP-012, 079 | P08 |
+| PB-Q15 | How are packages, quotations and invoices used in daily work? When is a quotation over? | The supplied way works | A quotation never posts. It can be converted once, closed as not accepted with a reason, and opened again. If the VAT rate changed, the person confirms the new total. No end date is checked. Bulk entry saves a package name as one line | Quotation page, packages | GAP-086, 090, 091 | P10 |
+| PB-Q16 | Which numbers and prefixes, and may a number be missing? | The supplied numbers are kept | INV, QUO, BILL and so on per business, without duplicates. Cancelled and closed documents keep their number. Bulk entry batches have their own numbers (BAT) | Number settings | none | P08 |
+| PB-Q17 | Who submits, approves, unlocks, rejects and deletes? One person or two? Which steps need a reason? | The review asks for the workflow in P04 | First approval: manager, owner or CFO. Final approval, reopening and rejecting a locked entry: owner or CFO. The final approval locks for everybody. Two different people is a setting, off by default. Reject, reopen, delete, cancel and close need a reason | Role checks, one setting | GAP-012, 021 | P08 |
+| PB-Q19 (approve all) | One page, all rows found, or every page? | An exact list is safe in every case | The person chooses rows, a page, or all rows found by the filters, sees number and amount, and confirms. If one row changed, nothing is decided. Up to 1,000 rows at a time | One screen | GAP-014 | P08 |
+| PB-Q19 (credit) | When does the app warn, when does it stop, and who may pass it? | One rule on every route | Warning from a percent of the limit (setting, 100 at the start), warning or block above the limit as set for the customer, block on hold. Exactly on the limit is allowed. A manager, the owner or the CFO may pass a limit, only the owner or CFO a hold, with a reason of at least 10 letters. It is in the audit log | One service, one setting | GAP-018 | P05 |
+| PB-Q57 | Which filters, columns and exports are needed? | The customer's list of wishes gives most of them | Data pool: 3 months, 12 months, all, 100 rows a page, newest first, totals of all rows found, job date and entry date, export of the same rows. Quotations and invoices: filter by customer and status, export | Screens only | GAP-047 | P08 |
+| PB-Q60 | What is the difference between due date, expiry and completion? | They are separate facts | Three separate fields for each line. A due date is not an expiry date. The person who does the work sets them. The warning time is the setting that exists already | Work items, alerts | GAP-091 | P07 |
+| PB-Q61 | Real batch size, speed, file format, what happens with wrong rows? | A tested way for 200 rows was asked for | Typing, pasting from Excel, or CSV with a template, up to 1,000 rows. Wrong rows stay on the screen with the reason; the good ones can be saved alone. A job counts as "saved before" when customer, service and application number are the same, or without a number when all facts are the same; a person can say that it is another job. The file is kept. No .xlsx | Bulk entry | GAP-066, 088 | P10 |
+| PB-Q07 | Commission or agent fee without an agent? | Supplied behaviour | Allowed, with a warning before saving | One check | GAP-076 | P08 |
+| Walk-in | Walk-in customer in bulk entry? | Rows would be lost without a rule | A row needs a customer. Walk-in sales use Quick entry | One check | GAP-003 | P05 |
+
 ### Provisional role table
 
 | Area | Owner | Manager | CFO | Accountant | Staff | PRO |
 | --- | --- | --- | --- | --- | --- | --- |
-| Change an entry with final approval (approvals on) | Yes | No | Yes | No | No | No |
+| Change an entry with final approval (approvals on, P04) | No, reopen it first | No | No, reopen it first | No | No | No |
+| Give the first approval (P04) | Yes | Yes | Yes | No | No | No |
+| Give the final approval; reopen or reject a locked entry, with a reason (P04) | Yes | No | Yes | No | No | No |
+| Reject, restore or delete an entry that is not locked, with a reason (P04) | Yes | Yes | Yes | No | No | No |
+| Pass a credit limit, with a reason (P04) | Yes | Yes | Yes | No | No | No |
+| Pass a hold, with a reason (P04) | Yes | No | Yes | No | No | No |
+| See the history of an entry; archive a batch (P04) | Yes | Yes | Yes | No | No | No |
 | Change an entry with the first approval (approvals on) | Yes | Yes | Yes | No | No | No |
 | Profit of an entry | Yes | Yes | Yes | Yes | No | No |
 | Dashboard | Full | Full | Full | Without profit | Without profit | Work and own reminders only |
@@ -115,6 +139,9 @@ The proposal in Set 01 is to keep all five in the first release. The customer de
 | ID | Needed | From | Used now instead | Blocks | Status |
 | --- | --- | --- | --- | --- | --- |
 | DATA-01 | Real, anonymised examples: about 20 entries, 5 invoices, the VAT return of one quarter, and the balances of 3 customers and 2 agents on one day | Customer and finance | The validation workbook and 35 made-up cases | Signed acceptance of the money rules (GAP-085) | OPEN |
+| ST-02 | Pictures of the old screens that may be shown (Quick entry, Bulk entry, data pool, quotation) | Customer owner | Our own design | The comparison of the screens (GAP-047) | OPEN |
+| ST-03 | A target for the time of each job, and a person who does each job three times in the old and the new way | Operations | A scripted browser, three trials each | Acceptance of the productivity (GAP-088) | OPEN |
+| WITNESS-04 | Names of the operations manager and the finance reviewer who look at the P04 demonstration | Customer owner | Our own checks for each role | Signed acceptance of P04 | OPEN |
 | SIGN-01 | Yes or No for each case in `P03_FINANCE_CASES.xlsx`, with name and date | Finance | Our own second calculation | Same | OPEN |
 
 ## 4. Questions raised by the test results
@@ -200,7 +227,7 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A5 | Made-up data is enough for P00. No customer data was used. | All P00 tests | Project lead and customer | OPEN |
 | A6 | The plan limits written in the code are only what the app does now, not the agreed plans (PB-D02, PB-Q48). | Basic and Full comparison below | Product owner and finance | OPEN |
 | A7 | The "expected" result in each gap is a proposal. | `GAP_REGISTER.md` | Project lead | OPEN |
-| A8 | A walk-in customer in bulk entry is expected to work without choosing an existing customer. The app refuses it today. | GAP-003 | Customer owner | OPEN |
+| A8 | A walk-in customer in bulk entry is expected to work without choosing an existing customer. The app refuses it with a clear message (P04); Quick entry accepts walk-in customers. | GAP-003 | Customer owner | OPEN |
 | A10 | The role table in section 0 is a safe start. | P01 rights | Customer owner | OPEN |
 | A11 | An accountant may see pay data, because they run payroll in the supplied app. | GAP-016 | Customer owner | OPEN |
 | A12 | "My reminders" are private. | GAP-038 | Customer owner | OPEN |
@@ -233,6 +260,15 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A48 | A PRO needs commission and agent fee to choose an agent, but not the price of the customer. | GAP-094 | Customer owner | OPEN |
 | A49 | While one person saves opening balances, others wait up to about one second to save settings or names. | GAP-096 | Customer owner | OPEN |
 | A50 | No setting changes a saved entry or document. Two settings change what reports count, also for old days, as in the supplied app: count only finally approved entries, and claim the VAT on expenses. The month in which the VAT quarter ends changes the VAT periods. | GAP-019 | Finance | OPEN |
+| A36 | A change of money, date, customer, service, application number, agent, staff or cash book cancels the first approval. Work dates and the employee do not. | GAP-012 | Finance | OPEN |
+| A37 | After reopening, both approvals are needed again. | GAP-012 | Finance | OPEN |
+| A38 | A reason has at least 3 letters; a reason to pass a credit limit, a hold or a rule has at least 10. | PB-Q17, PB-Q19 | Customer owner | OPEN |
+| A39 | All good rows of one customer in a batch count together against the credit limit. | PB-Q19 | Finance | OPEN |
+| A40 | A rejected line stays visible on the invoice of the customer. | GAP-079 | Customer owner and finance | OPEN |
+| A41 | A quotation keeps the discount that was promised, also when a rule says something else later. The same as A46. | GAP-064 | Finance | OPEN |
+| A42 | A date in a file is read day first (31/12/2026). An unclear name, date or amount is never guessed. | PB-Q61 | Operations | OPEN |
+| A43 | The file and the rows of a batch are kept without an end date, because deleting them must not hide posted money. | PB-Q53, PB-Q61 | Customer owner | OPEN |
+| A44 | Work can be marked as finished after the final approval. | PB-Q14 | Operations and finance | OPEN |
 | A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
 
 ## 7. Basic and Full plans in the app now
@@ -252,10 +288,10 @@ These come from the customer call notes in Set 01 and the mapping. The notes are
 
 | Topic | In the app now | To confirm | Phase | Status |
 | --- | --- | --- | --- | --- |
-| Paste or import rows from a spreadsheet | Typed bulk rows only | Real batch size and process (PB-Q61) | P04 | OPEN |
-| Lock rows after final approval | Two approvals, but no lock | Who may unlock (PB-Q17) | P04 | OPEN |
+| Paste or import rows from a spreadsheet | Built in P04: paste from Excel, CSV file with a template, check before saving. No .xlsx | Real batch size and process (PB-Q61) | P04 | OPEN |
+| Lock rows after final approval | Built in P04: the final approval locks, the owner or CFO reopens with a reason | Who may unlock (PB-Q17) | P04 | OPEN |
 | PRO people working for many companies | Built in P02: one PRO, many companies and customers. No statement per PRO yet | Relationships, names and payment (PB-Q62) | P05, P08 | OPEN |
-| Packages with steps and due dates | A package is only a list of priced lines | Steps and alerts (PB-Q60) | P04 | OPEN |
+| Packages with steps and due dates | A package is a list of priced lines. After saving, each line has its own dates, payment and completion (P04) | Steps and alerts (PB-Q60) | P04 | OPEN |
 | WhatsApp button on enquiries | Not present | Link only, or sending through a service (PB-Q51) | P07 | OPEN |
 | Arabic and other languages | English back office | Which languages and where (PB-Q49) | P01, P10 | OPEN |
 
@@ -297,6 +333,23 @@ Useful for training. No customer feedback on it was received yet.
 - A planned settings change says "Not started" when the value was changed meanwhile. The owner or CFO decides.
 - A correction of an opening balance is refused when somebody changed it meanwhile.
 - The amounts, balances and reports did not change with the update.
+
+## 9c. What users will notice after P04
+
+- Bulk entry: paste from Excel or import a CSV file, check all rows, save the good ones and correct the others. Enter goes to the next row, Ctrl+D copies from above.
+- Bulk entry finds jobs that are already saved.
+- Saved batches are listed with their file and results. They can be archived, not deleted.
+- The data pool has 100 rows a page, buttons for 3 months, 12 months and all, and the history of each entry.
+- To approve many entries, choose them first. The app shows the number and the amount.
+- An entry with the final approval is locked for everybody. The owner or CFO reopens it with a reason.
+- Changing an entry after the first approval means that it needs this approval again.
+- Reject, reopen, delete, cancel and close ask for a reason.
+- A manager can pass a credit limit with a reason. A hold needs the owner or CFO.
+- A quotation can be closed as not accepted.
+- A changed invoice says "Revision" and its earlier versions can be opened. A rejected line is struck through.
+- The employee can be chosen on every entry form. Work items show the days until the document expires.
+- With the service rules on (they are off), bulk entry and the data pool also check the service charge, as the other forms do.
+- The update itself changes no amount, balance or report.
 
 ## 10. Evidence notes from the manual test
 
