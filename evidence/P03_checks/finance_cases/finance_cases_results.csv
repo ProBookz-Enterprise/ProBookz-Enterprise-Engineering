@@ -1,0 +1,36 @@
+case,title,policy,expected_customer,app_customer,expected_bank,app_bank,expected_agent_payable,app_agent_payable,expected_agent_receivable,app_agent_receivable,expected_vat,app_vat,expected_profit,app_profit,result
+F01,"Our bank pays the fee, sale on credit",,1100.00,1100.00,-1000.00,-1000.00,0,0.00,0.00,0.00,0,0.00,100.00,100.00,MATCH
+F02,"Our bank pays, customer pays all",,0.00,0.00,105.00,105.00,0,0.00,0.00,0.00,5.00,5.00,100.00,100.00,MATCH
+F03,"Customer pays in advance, then part of it is used",,-250.00,-250.00,300.00,300.00,0,0.00,0.00,0.00,0,0.00,50.00,50.00,MATCH
+F04,Part payment,,494.50,494.50,-400.00,-400.00,0,0.00,0.00,0.00,4.50,4.50,90.00,90.00,MATCH
+F05,"Customer's own card pays the fee, with VAT",,94.50,94.50,0,0.00,0,0.00,0.00,0.00,4.50,4.50,90.00,90.00,MATCH
+F06,"Customer's card, agent gives commission and takes a fee",,100.00,100.00,0,0.00,0,0.00,25.00,25.00,0,0.00,125.00,125.00,MATCH
+F07,"Our bank, commission given back by the agent",,1100.00,1100.00,-975.00,-975.00,0,0.00,0.00,0.00,0,0.00,125.00,125.00,MATCH
+F08,"Agent's card, commission deducted, then settled",,0.00,0.00,125,125.00,0.00,0.00,0,0.00,0,0.00,125.00,125.00,MATCH
+F09,"Agent's card, commission returned later, then settled both ways",,0.00,0.00,125,125.00,0.00,0.00,0.00,0.00,0,0.00,125.00,125.00,MATCH
+F10,"Agent's card, no agent fee",,1100.00,1100.00,0,0.00,970.00,970.00,0,0.00,0,0.00,130.00,130.00,MATCH
+F11,"Agent's card, only an agent fee",,1100.00,1100.00,0,0.00,1005.00,1005.00,0,0.00,0,0.00,95.00,95.00,MATCH
+F12,Fee only: no charge and no commission,,1000.00,1000.00,-1000.00,-1000.00,0,0.00,0.00,0.00,0,0.00,0.00,0.00,MATCH
+F13,"Fee only on the agent's card, commission is all we earn",,76.14,76.14,0,0.00,21.14,21.14,0,0.00,0,0.00,55.00,55.00,MATCH
+F14,Service only: no government fee,,52.50,52.50,0.00,0.00,0,0.00,0.00,0.00,2.50,2.50,50.00,50.00,MATCH
+F15,"Quick entry, charge typed with VAT inside",,1094.50,1094.50,-1000.00,-1000.00,0,0.00,25.00,25.00,4.50,4.50,115.00,115.00,MATCH
+F16,"Quick entry, charge 10.00 with VAT inside (rounding)",,10.00,10.00,0.00,0.00,0,0.00,0.00,0.00,0.48,0.48,9.52,9.52,MATCH
+F17,Fils: 33.33 with VAT,,35.01,35.01,-0.01,-0.01,0,0.00,0.00,0.00,1.67,1.67,33.33,33.33,MATCH
+F18,Exact half fils: VAT on 0.10 is 0.005,,0.11,0.11,0.00,0.00,0,0.00,0.00,0.00,0.01,0.01,0.10,0.10,MATCH
+F19,Largest usual amounts,,1129629.61,1129629.61,0,0.00,1001234.55,1001234.55,54321.09,54321.09,6172.84,6172.84,176543.31,176543.31,MATCH
+F20,Correction: charge and fee were typed wrong,,1050.00,1050.00,-900.00,-900.00,0,0.00,0.00,0.00,0,0.00,150.00,150.00,MATCH
+F21,Correction: agent and commission added later,,1100.00,1100.00,-1000.00,-1000.00,0,0.00,25.00,25.00,0,0.00,125.00,125.00,MATCH
+F22,Rejected,,0.00,0.00,0,0.00,0.00,0.00,0,0.00,0.00,0,0.00,0,MATCH
+F23,Rejected and restored,,1105.00,1105.00,-1000.00,-1000.00,0,0.00,25.00,25.00,5.00,5.00,125.00,125.00,MATCH
+F24,"Entry deleted, another one stays",,1070.00,1070.00,-1000.00,-1000.00,0,0.00,0.00,0.00,0,0.00,70.00,70.00,MATCH
+F25,"Invoice cancelled, another one stays",,1073.50,1073.50,-1000.00,-1000.00,0,0.00,0.00,0.00,3.50,3.50,70.00,70.00,MATCH
+F26,Rejected after the customer paid: the money stays as an advance,,-1105.00,-1105.00,1105.00,1105.00,0,0.00,0.00,0.00,0.00,0,0.00,0,MATCH
+F27,Invoice work not finished: no income yet,,1105.00,1105.00,-1000.00,-1000.00,0,0.00,25.00,25.00,5.00,5.00,0,0,MATCH
+F28,Invoice work finished later,,1105.00,1105.00,-1000.00,-1000.00,0,0.00,25.00,25.00,5.00,5.00,125.00,125.00,MATCH
+F29,Discount as large as the charge,,1000.00,1000.00,-1000.00,-1000.00,0,0.00,0.00,0.00,0.00,0.00,0.00,0.00,MATCH
+F30,"Discount above the charge, without VAT",,950.00,950.00,-1000.00,-1000.00,0,0.00,0.00,0.00,0,0.00,-50.00,-50.00,MATCH
+F31,All four ways to pay on one customer,,1415.00,1415.00,0.00,0.00,950.00,950.00,0.00,0.00,15.00,15.00,450.00,450.00,MATCH
+F32,"Discount above the charge, with VAT (negative tax)","OPEN PB-D05, PB-D08: refused until finance decides",0,0.00,0,0.00,0,0.00,0,0.00,0,0,0,0,"REFUSED as expected: Row 1: VAT would be negative, because the discount is more than the service charge. The rule for this case is not decided yet, so it can't be saved with VAT."
+F33,Agent's card without an agent,refused: nobody would owe the money,0,0.00,0,0.00,0,0.00,0,0.00,0,0,0,0,"REFUSED as expected: Agent card is an agent's card. Choose the agent, so that the amount we owe is saved."
+F34,Negative fee,refused: use reject or delete,0,0.00,0,0.00,0,0.00,0,0.00,0,0,0,0,"REFUSED as expected: Row 1: The government fee can't be negative. To take an entry back, reject or delete it."
+F35,"100 charge and 10 discount, both typed with VAT inside",OPEN PB-Q08: how to round,90.01,90.01,0.00,0.00,0,0.00,0.00,0.00,4.29,4.29,85.72,85.72,MATCH

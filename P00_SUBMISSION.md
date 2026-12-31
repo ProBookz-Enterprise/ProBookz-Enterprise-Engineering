@@ -3,7 +3,7 @@
 How to use this file:
 
 1. Copy the text below the line into the P00 thread in Google Classroom.
-2. In Google Classroom, replace the one blank, `[PASTE ENGINEERING SHA]`. Leave this file unchanged, because a new commit would change the engineering SHA.
+2. In Google Classroom, replace the one blank, `c45cb1b0f1a642564289c925d83ea3208097b8fa`. Leave this file unchanged, because a new commit would change the engineering SHA.
 3. Remove the lines you do not agree with. Lines marked "reported" are your own results.
 
 ---

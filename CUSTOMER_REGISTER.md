@@ -1,6 +1,6 @@
 # Customer Register
 
-**Updated for P02 (2026-12-30).** P02 changes: section 0a is new (PB-Q21, PB-Q22, PB-Q37, PB-Q39 and PB-Q62 have a provisional decision), the role table has the P02 pages, assumptions A20 to A27 were added, and section 9a says what users will notice. No customer answer was received in P02. The P01 review came in on 2026-12-30: PB-Q17, PB-Q46, PB-Q48, PB-Q49 and PB-Q57 stay open, and the question about visible profit is now A27.
+**Updated for P03 (2026-12-31).** P03 changes: section 0b is new (provisional decisions on money), section 2 is up to date, assumptions A28 to A35 and A45 to A50 were added (A36 to A44 are used in the register of P04), section 3a lists the missing signed data, and section 9b says what users will notice. The P02 review arrived on 2026-12-31; its points are in sections 0b, 6 and 9b and in `P02_REVIEW_RESPONSE.md`. No customer answer was received in P03.
 
 This is the Customer Feedback and Clarification Register. Every item is **OPEN**. Nobody has approved an answer. A provisional decision is ours; it lets the work continue and can be changed.
 
@@ -28,6 +28,29 @@ Until an item is answered, its affected work waits and other approved work conti
 | PB-Q62 | Can one PRO work for many companies? Who pays the PRO or referrer, and how is a referrer different from staff? What are the right names? | Separate lists change no balance | PRO and referrers have their own list, separate from staff, agents and logins. One PRO can have many companies and customers. An entry can name the PRO and the employee. No fee for a PRO is calculated | Statement and payment per PRO | GAP-067 | P05, P08 |
 | PB-Q46 (settings) | Who may change tax, bank, approval and default amounts? | The supplied app let a manager change them without a log | The owner or CFO. A manager can ask, and the owner or CFO approves. A change can start on a later day, never in the past | List of protected settings | GAP-023 | P04, P10 |
 
+## 0b. Provisional decisions made in P03
+
+Nothing here is a signed financial rule. Where a rule is not known, the app keeps what the supplied app did, or refuses the row.
+
+| ID | Approval or answer requested | Why we continue | Provisional decision in the app | What is affected if the answer differs | Gaps | Resolve in |
+| --- | --- | --- | --- | --- | --- | --- |
+| PB-Q01 | Is the sign of every account right? | The workbook shows the signs | A customer who owes us is plus. An advance is minus. What an agent owes us and what we owe the agent are two separate amounts | One function (`Ledger.Effect`) | GAP-029 | P08 |
+| PB-Q05 | Is this the right equation: customer total = government fee + service charge - discount + VAT? | It matches the workbook | As written. Profit = service charge - discount + commission - agent fee | One function | GAP-029 | P08 |
+| PB-Q06, PB-Q23, PB-D04 (P4) | Is every way to pay in the workbook sheet Cases right? Is the agent fee always part of what we owe the agent? | The four ways are tested against a second calculation | The supplied behaviour. The agent fee is part of what we owe when the agent's card paid | The function and new entries. Old balances would need a decision | GAP-075 | P05 |
+| PB-Q07 | May an entry have no charge, or a commission without an agent? | Rows without a charge are in the customer's files | A row with only the government fee is allowed. Commission or fee without an agent is allowed and listed by the finance check | Entry check | GAP-076 | P04 |
+| PB-Q08, PB-D08 (negative tax) | What happens when the discount is above the charge and there is VAT? How is VAT rounded when it is inside the typed amounts? | **Affected operation deferred:** such a row is refused | Refused on every route. Without VAT it is allowed. Each amount is rounded alone, half a fils up | Entry check, rounding for new documents | GAP-002, 032, 077 | P08 |
+| PB-Q09 | Which VAT rate and customer details does an issued invoice keep? | An issued document must not change by itself | The rate, name, TRN and address of the day it was issued | Correction of an invoice, credit note | GAP-019, 068, 081 | P08 |
+| PB-Q11, PB-Q13, PB-D05 (P7) | Does income count on the entry date, or when the work is finished? Does fixed commission wait too? | Both can be calculated | Supplied behaviour: an entry without work steps counts on its date; an invoice line counts when finished, in the month of the invoice; fixed commission counts at once. The other calculation is ready in the finance check | Profit reports and partner shares | GAP-001, 078 | P08 |
+| PB-Q18 | Do entries that wait for approval count in balances and reports? | The supplied app has a setting for it | The setting stays: off means that all entries count, on means that only finally approved ones count. Person and time are now saved | Balances | GAP-012 | P04 |
+| PB-Q20 | How is a wrong entry taken back? | Needed for safe corrections | Reject or delete with the log. A negative amount is refused. No reversal entry is made | Credit note, closed periods | GAP-081, 082 | P08 |
+| PB-Q21, GAP-063 | Who may confirm the service rules, and how is it written down? | Rules stay off | Switching on, and each rule approved later, needs the name, the day and the place of the written confirmation. The app cannot check it. The owner or CFO who enters it answers for it | Switch on form | GAP-063, 095 | P04 |
+| PB-Q21 (prices) | Which price is the right one: rule, package or quotation? | One check for every route | The rule. A package keeps the package price, and a quotation keeps the price it promised. Others need a reason from the owner, a manager or the CFO | One check | GAP-064 | P04 |
+| PB-Q46 (rules) | Which rule amounts may staff and a PRO see? | Hiding more is safer than showing more | Staff see price, discount, commission and fee of the job. A PRO sees commission and fee only. Rule numbers are for finance roles | One function | GAP-094 | P04 |
+| PB-Q46 (planned settings) | What happens to a planned change when the value was changed meanwhile? | No setting may start by surprise | It does not start. The owner or CFO approves it again or cancels it | Settings | GAP-098 | P04 |
+| PB-Q37 | Do entries before the opening date count on top of the opening balances? | Only made-up balances are used | Supplied P02 behaviour: they count, with a warning. **No real balance is entered until finance answers** | Opening page, migration | GAP-065 | P10 |
+| PB-Q39 | Is a correction a new opening or a dated entry? Do two people approve it? Does it change issued statements? | Made-up balances only | Still the opening itself is changed, by the owner or CFO, with a reason and the amounts that the person saw. **This is not the final accounting rule** | A dated entry needs a posting rule | GAP-065, 096 | P08, P10 |
+| Credit limit | Does the limit also stop bulk entry and corrections? | One rule for every route | Yes. Changes that lower the debt are always allowed | One service | GAP-018 | P04 |
+
 ### Provisional role table
 
 | Area | Owner | Manager | CFO | Accountant | Staff | PRO |
@@ -49,6 +72,7 @@ Until an item is answered, its affected work waits and other approved work conti
 | Other values than the rules, with a reason (P02) | Yes | Yes | Yes | No | No | No |
 | Credit limit, hold and group of a customer (P02) | Yes | Yes | Yes | Yes | No | No |
 | PRO and referrer list (P02) | Yes | Yes | Yes | Yes | Yes | No |
+| Finance check (P03, no screen yet) | Yes | Yes | Yes | Yes | No | No |
 | Audit log, backup, partner shares | Yes | No | Yes | No | No | No |
 
 Documents, hub, banking and VAT also need the Full plan.
@@ -69,11 +93,11 @@ The proposal in Set 01 is to keep all five in the first release. The customer de
 
 | ID | What the app does now | Decision needed | Owner | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| P7 (PB-D05) | Fixed referral commission counts when work is saved, even if it is not finished. Percentage commission waits until it is finished. | Should fixed commission count when work is saved, or when it is finished? | Owner and finance | P03, P08 | OPEN |
-| Negative tax (PB-D05, PB-D08) | Service 50 with discount 100: bulk entry saves VAT -2.50 and customer total -52.50. Quick entry and invoice refuse it. | Block it, cap the discount, allow it with a warning, or treat it as a credit with its own VAT rule? | Owner and finance | P03, P08 | OPEN |
-| P4 (PB-D04) | The agent fee is included in what we owe the agent. | Is this correct for every type of entry? | Finance | P03 | OPEN |
+| P7 (PB-D05) | Fixed referral commission counts when work is saved, even if it is not finished. Percentage commission waits. Since P03 the profit and loss page shows how much of it is on unfinished work. | Should fixed commission count when work is saved, or when it is finished? | Owner and finance | P08 | OPEN |
+| Negative tax (PB-D05, PB-D08) | Since P03 every route refuses service 50 with discount 100 and VAT. Before, bulk entry saved VAT -2.50. | Keep refusing it, cap the discount, or treat it as a credit with its own VAT rule? | Owner and finance | P08 | OPEN |
+| P4 (PB-D04) | The agent fee is included in what we owe the agent. The cases are in the finance workbook, sheets Cases and Decisions. | Is this correct for every type of entry? | Finance | P05 | OPEN |
 | P6 (PB-D08) | The VAT report has no government-fee figure, so that part could not be compared. | Is a government-fee figure needed in the VAT report? | Finance | P08 | OPEN |
-| Invoice VAT rate (PB-Q09) | Editing an issued invoice applies today's VAT rate from Settings. | Should the original rate stay? What can be corrected, and how? | Owner and finance | P03, P08 | OPEN |
+| Invoice VAT rate (PB-Q09) | Since P03 an issued invoice keeps its rate when it is edited. | Is that right? What can be corrected, and with which document? | Owner and finance | P08 | OPEN |
 | Commission rounding (GAP-032) | Percentage commission rounds an exact half differently from other amounts. Read in source, not run. | Which rounding rule applies? | Finance | P08 | OPEN |
 
 ## 3. Questions for P00
@@ -85,6 +109,13 @@ The proposal in Set 01 is to keep all five in the first release. The customer de
 | PB-Q63 | Confirm source rights, supplier licenses, candidate adoption vs clean rebuild, and which reference screens may be shared. | Needed for the reuse decision (PB-D01) | Sahir, technical lead, rights owner | P00 | OPEN |
 | Ownership | Who owns the source code, and who can approve publication? PENDING CONFIRMATION. The P00 reviewer reports that both repositories are public now. | Needed before any public access (PB-D01) | Project lead, code owner | P00 | OPEN |
 | Move | When should the repositories move to the Ziyabo GitHub organization? | Pending discussion with Sahir and Mubashira | Project lead | P12 | OPEN |
+
+## 3a. Data and signatures that are missing
+
+| ID | Needed | From | Used now instead | Blocks | Status |
+| --- | --- | --- | --- | --- | --- |
+| DATA-01 | Real, anonymised examples: about 20 entries, 5 invoices, the VAT return of one quarter, and the balances of 3 customers and 2 agents on one day | Customer and finance | The validation workbook and 35 made-up cases | Signed acceptance of the money rules (GAP-085) | OPEN |
+| SIGN-01 | Yes or No for each case in `P03_FINANCE_CASES.xlsx`, with name and date | Finance | Our own second calculation | Same | OPEN |
 
 ## 4. Questions raised by the test results
 
@@ -188,6 +219,20 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A25 | An archived party can be restored by the people who may edit it. | GAP-062 | Customer owner | OPEN |
 | A26 | The three amounts 1,360.85, 3,550.77 and 3,626.91 in the tests come from the validation workbook. They are examples, not approved rules. | PB-Q22 | Finance | OPEN |
 | A27 | Staff do not get the profit of an entry, but they can work it out from the service charge, commission and fee that they enter. These fields stay visible, because staff need them for the work. | GAP-042, PB-Q46 | Customer owner | OPEN |
+| A28 | A quotation gives one invoice. A second one needs a copy of the quotation. | GAP-013 | Customer owner | OPEN |
+| A29 | A discount above the charge without VAT is a real case, because the workbook has it. | GAP-002 | Finance | OPEN |
+| A30 | The type of a cash book never changes after its first transaction. | GAP-074 | Finance | OPEN |
+| A31 | A payment to an agent may be larger than the debt. The rest is then an advance to the agent. | PB-Q24 | Finance | OPEN |
+| A32 | An old day is calculated from the present amounts. A corrected amount also changes the view of an old day. | GAP-082 | Finance | OPEN |
+| A33 | Documents from before P03 show the present name of the customer, because the old one was never saved. | GAP-068 | Customer owner | OPEN |
+| A34 | The second person who saves an old page must open it again. The app does not mix two changes. | GAP-031 | Customer owner | OPEN |
+| A35 | The answer of a saving request is kept for 30 days to stop double saves. It holds the same data as the answer on screen. | GAP-027 | Customer owner | OPEN |
+| A45 | A package in Quick entry keeps its package prices, also when a rule says another price. | GAP-064 | Customer owner | OPEN |
+| A46 | A quotation keeps the price it promised when it becomes an invoice. | GAP-064 | Customer owner | OPEN |
+| A47 | An old entry with another price can be saved again if its price is not changed. | GAP-064 | Customer owner | OPEN |
+| A48 | A PRO needs commission and agent fee to choose an agent, but not the price of the customer. | GAP-094 | Customer owner | OPEN |
+| A49 | While one person saves opening balances, others wait up to about one second to save settings or names. | GAP-096 | Customer owner | OPEN |
+| A50 | No setting changes a saved entry or document. Two settings change what reports count, also for old days, as in the supplied app: count only finally approved entries, and claim the VAT on expenses. The month in which the VAT quarter ends changes the VAT periods. | GAP-019 | Finance | OPEN |
 | A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
 
 ## 7. Basic and Full plans in the app now
@@ -236,6 +281,22 @@ Useful for training. No customer feedback on it was received yet.
 - Settings have a History page that also lists what is still missing.
 - Nothing changes in the entry forms until the owner or CFO switches the automatic rules on.
 - The amounts, invoice numbers and reports did not change with the update.
+
+## 9b. What users will notice after P03
+
+- Negative amounts, a negative VAT and an agent's card without an agent are refused, with the reason and the row number.
+- Bulk entry also stops when a customer is on hold or over the limit.
+- Pressing Save twice, or again after a lost connection, saves once.
+- When somebody else changed the same record, the app says so and asks to open it again.
+- A quotation gives one invoice only.
+- An issued invoice keeps its VAT rate and the customer's name, TRN and address.
+- Profit and loss says how much commission is on unfinished work.
+- The type of a used cash book cannot be changed.
+- The automatic rules are switched on in Service rules, no longer in Settings, and only with a written confirmation.
+- When the rules are on, the price of the rule fills the forms and other prices need a reason.
+- A planned settings change says "Not started" when the value was changed meanwhile. The owner or CFO decides.
+- A correction of an opening balance is refused when somebody changed it meanwhile.
+- The amounts, balances and reports did not change with the update.
 
 ## 10. Evidence notes from the manual test
 

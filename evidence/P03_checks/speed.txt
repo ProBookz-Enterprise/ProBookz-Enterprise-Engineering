@@ -1,0 +1,32 @@
+entries,page,median ms,slowest ms
+5000,/dashboard,146,165
+5000,/records,111,126
+5000,/reports/receivables,280,307
+5000,/reports/profit-loss,111,121
+5000,/reports/finance-check,175,256
+5000,/search?q=Customer%201,13,14
+60000,/dashboard,673,891
+60000,/records,179,227
+60000,/reports/receivables,953,989
+60000,/reports/profit-loss,213,229
+60000,/reports/finance-check,966,1280
+60000,/search?q=Customer%201,13,17
+
+Final source, Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd. One user, one machine. Not a load test and not an approved time target (GAP-030).
+Pages with 5,000 entries were slower than in the first P03 measurement (dashboard 146 ms, was 45 ms). The first P03 build was measured again on the same machine at the same time: 176 and 174 ms, the corrected build 184 ms. So the machine is slower today, not the code.
+
+OPENING BALANCES, the largest allowed list (2,000 rows), three lists after each other (speed_openings.py)
+step,ms
+list 1: preview of 2000 rows,237
+list 1: another person adds a customer while it is saved,1010
+list 1: save of 2000 rows,1065
+opening page with 2000 customers,95
+list 2: preview of 2000 rows,224
+list 2: save of 2000 rows,723
+list 2: another person adds a customer while it is saved,676
+opening page with 4000 customers,104
+list 3: preview of 2000 rows,336
+list 3: save of 2000 rows,828
+list 3: another person adds a customer while it is saved,782
+opening page with 6000 customers,122
+Another person who adds a customer in the same second waits until the list is saved (up to about 1 second). That is wanted: the two can't overwrite each other.

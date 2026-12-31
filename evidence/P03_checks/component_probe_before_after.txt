@@ -1,0 +1,16 @@
+34c34
+< [retry] same quotation converted by 6 parallel requests: answers, invoices made -> [[200, 200, 200, 200, 200, 200], 6]
+---
+> [retry] same quotation converted by 6 parallel requests: answers, invoices made -> [[200, 400, 400, 400, 400, 400], 1]
+36,37c36,37
+< [input] bulk entry with a negative government fee and service charge -> [200, {'saved': 1}]
+< [input] customer over a BLOCK credit limit: invoice / bulk entry -> [400, 200]
+---
+> [input] bulk entry with a negative government fee and service charge -> [400, {'error': "Row 1: The government fee can't be negative. To take an entry back, reject or delete it."}]
+> [input] customer over a BLOCK credit limit: invoice / bulk entry -> [400, 400]
+39,40c39,40
+< [backup] export B, import into empty C -> [200, {'customers': 1, 'cashBooks': 1, 'invoices': 47, 'records': 49}]
+< [backup] customer balance total / records / invoices, B then C -> [[-354.0, 49, 46], [-354.0, 49, 46]]
+---
+> [backup] export B, import into empty C -> [200, {'customers': 1, 'cashBooks': 1, 'invoices': 42, 'records': 43}]
+> [backup] customer balance total / records / invoices, B then C -> [[241.0, 43, 41], [241.0, 43, 41]]

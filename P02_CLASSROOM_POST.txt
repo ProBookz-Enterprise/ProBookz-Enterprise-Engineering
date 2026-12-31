@@ -6,9 +6,9 @@ This is our recommendation. The independent reviewer makes the decision. P02 was
 REPOSITORIES
 Application: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Business-Management
 Engineering: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Engineering
-App SHA (tested commit): <APP SHA>
+App SHA (tested commit): 2240e1a65a0db4705a2d8f2c7addc8fc09997055
 App SHA of P01: afa3ca3299eacb3651ea311056aec1f3bbe853ea
-Engineering SHA: <ENGINEERING SHA>
+Engineering SHA: 2a6b60faeb3f3010014ec1ec9d905bafb867a03a
 Repomix: evidence/repomix-P02.xml, 107 files, SHA-256 94dddbb0a67aec745ef8e072c9f4aa577b19e9e7bff791328678e1f20d2747bc
 
 WHAT IS NEW
@@ -22,8 +22,19 @@ Corrected: a new card limit or a new way to settle with an agent no longer chang
 No posting rule, VAT rule or report formula was changed.
 
 RESULTS ON THE TESTED COMMIT (evidence/P02_local/SUMMARY.txt)
-<PASTE THE LINES OF SUMMARY.txt HERE>
-
+Commit: 2240e1a65a0db4705a2d8f2c7addc8fc09997055
+Tree: 96a8374fabd93037bff81a7b618ab6823e554742
+dotnet: 10.0.401
+node: v24.12.0
+Source of this commit, compared with the P02 package: 107 of 107 files have the same text
+Tracked build files: 0
+1_dotnet_build: PASSED
+2_dotnet_test: PASSED
+3_packages: PASSED
+4_npm_ci: PASSED
+5_npm_build: PASSED
+Tests: Passed! - Failed: 0, Passed: 147, Skipped: 0, Total: 147
+Files changed by the build: 0
 EXTRA CHECKS (separate Linux environment, P01 commit plus the P02 files, made-up data)
 Git tree tested: 96a8374fabd93037bff81a7b618ab6823e554742 (SUMMARY.txt shows the tree of the submitted commit)
 147 of 147 tests on PostgreSQL 16.16, 17.12 and 18.4

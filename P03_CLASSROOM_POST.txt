@@ -1,0 +1,71 @@
+P03 SUBMISSION: ProBookz, financial calculation and independent checks
+
+RECOMMENDATION: PASS WITH ACCEPTED LIMITATIONS
+This is our recommendation. The independent reviewer makes the decision. P03 was done under the standing authorization and includes the points of the independent P02 review. Finance has not signed the money rules.
+
+REPOSITORIES
+Application: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Business-Management
+Engineering: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Engineering
+App SHA (tested commit): <PASTE APP SHA>
+App SHA of P02: 2240e1a65a0db4705a2d8f2c7addc8fc09997055
+Engineering SHA: <PASTE ENGINEERING SHA>
+Repomix: evidence/repomix-P03.xml, 119 files, SHA-256 b4915c2a132372c64b289615903586381a009288c25bdc3d4c63d862cc6eb2de
+
+WHAT IS NEW
+One function gives the effect of every entry on customer, own money, agent, VAT and profit, and a finance check proves that the totals agree.
+Negative amounts, negative VAT and an agent's card without an agent are refused on every route.
+Saving twice or after a lost connection saves once. Two people cannot overwrite each other. A quotation gives one invoice.
+Issued invoices keep their VAT rate and the customer's name, TRN and address.
+Entry, work, approval and rejection have their own dates and persons.
+These are bounded financial integrity corrections. The posting, VAT and report formulas stay as they were, and no finance rule was decided.
+
+POINTS OF THE P02 REVIEW (all answered in P02_REVIEW_RESPONSE.md)
+The price and discount of a service rule now hold on every route. Another price needs an authorized person and a reason (GAP-064).
+Each role sees only the rule amounts it needs (GAP-094).
+Switching the rules on needs a recorded confirmation; they stay off (GAP-095).
+Opening balances and other changes at the same moment cannot overwrite each other (GAP-096).
+Settings always need the present version (GAP-097), and a planned change never starts over another value (GAP-098).
+10 new tests failed before these corrections and pass now.
+
+RESULTS ON THE TESTED COMMIT (evidence/P03_local/SUMMARY.txt)
+<PASTE THE LINES OF SUMMARY.txt HERE>
+
+EXTRA CHECKS (separate Linux environment, P02 commit plus the P03 files, made-up data)
+Git tree tested: 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd (SUMMARY.txt shows the tree of the submitted commit)
+218 of 218 tests on PostgreSQL 16.16, 17.12 and 18.4
+35 finance cases with a second calculation: 32 match, 3 are refused as expected
+30 of 30 new browser checks, and the 43 and 51 of P01 and P02 again
+Regression: 43 of 43 workbook runs match
+Fresh install on PostgreSQL 16.16 and 18.4
+Upgrade of a P02 database with 55 businesses: 880 answers before and after are identical
+
+REGISTERS
+Gap register: 90 gaps, 49 resolved (independent verification pending), 39 open, 2 deferred. 1 Critical and 11 High are still open.
+Customer register: new provisional decisions on money (section 0b) and 14 new assumptions.
+
+OPEN CRITICAL AND HIGH GAPS
+Critical: GAP-012 (approval workflow, P04)
+High, waiting for finance: GAP-002 (negative tax rule; such rows are refused now), GAP-082 (closed periods), GAP-085 (signature on the finance cases)
+High, waiting for the customer: GAP-063 (service rules), GAP-065 (real opening balances)
+High, entry workflow: GAP-014 (P04)
+High, backup of files: GAP-020 (P07, P12)
+High, structure and speed: GAP-029, 030 (step by step)
+High, production database login: GAP-071 (P12)
+High, source ownership and publication permission: GAP-051 (not confirmed; needed now, not only in P12)
+
+BLOCKED UNTIL SIGNED
+P7 (fixed commission on unfinished work), negative tax, P4 (agent fee), and the income date. The app keeps the supplied behaviour or refuses the row.
+
+QUESTIONS TO THE REVIEWER
+1. Who from finance can check and sign P03_FINANCE_CASES.xlsx (35 cases, Yes or No)?
+2. Please calculate the SHA-256 of evidence/repomix-P03.xml yourself and compare it with the value above.
+3. Can the review use private repositories with named readers until the publication permission is given?
+
+LIMITATIONS
+Only made-up data was used. There is no credit note, no lock for closed periods, and no screen for the finance check yet.
+The screens were not compared with the old ones, because no authorised screens were supplied.
+No load test with many users, no screen-reader test and no cloud deployment was made.
+Details: P03_SUBMISSION.md
+
+NEXT
+P04 continues under the standing authorization.

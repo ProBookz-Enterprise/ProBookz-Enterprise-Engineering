@@ -1,0 +1,192 @@
+[
+ {
+  "area": "save once",
+  "check": "three fast clicks on Convert make one invoice and show no error",
+  "result": "PASS",
+  "observed": 1
+ },
+ {
+  "area": "save once",
+  "check": "answer lost, person presses Save again: one payment",
+  "result": "PASS",
+  "observed": {
+   "first": "Can't reach the server. Check your internet connection and try again.",
+   "second": "Payment saved.",
+   "payments": 1
+  }
+ },
+ {
+  "area": "save once",
+  "check": "the same payment again on purpose is a new one",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "save once",
+  "check": "no other errors",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "two people",
+  "check": "saving an old page is refused with a clear message",
+  "result": "PASS",
+  "observed": "Someone else changed this record. Reload and try again."
+ },
+ {
+  "area": "two people",
+  "check": "approving figures that changed is refused, then the page shows the new ones",
+  "result": "PASS",
+  "observed": "Someone else changed this record. Reload and try again."
+ },
+ {
+  "area": "two people",
+  "check": "after that the approval works",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "two people",
+  "check": "no other errors",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "documents",
+  "check": "the issued invoice keeps the customer's name",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "documents",
+  "check": "the edit form shows the invoice's own VAT rate",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "documents",
+  "check": "a line can be added to a saved invoice (GAP-011), 5% stays",
+  "result": "PASS",
+  "observed": [
+   167.5,
+   5
+  ]
+ },
+ {
+  "area": "documents",
+  "check": "a new invoice uses today's rate",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "documents",
+  "check": "no errors",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "money",
+  "check": "P&L says how much commission is on unfinished work",
+  "result": "PASS",
+  "observed": "Staff / PRO commission20.0020.00 of it on work not yet doneExpenses0.00Net profit-"
+ },
+ {
+  "area": "money",
+  "check": "a discount above the charge with VAT is refused and says why",
+  "result": "PASS",
+  "observed": "Row 1: VAT would be negative, because the discount is more than the service charge. The rule for this case is not decided yet, so it can't be saved with VAT."
+ },
+ {
+  "area": "money",
+  "check": "the typed row is still there",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "money",
+  "check": "no other errors",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "review",
+  "check": "the settings page has no switch for the rules any more",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "review",
+  "check": "switching on asks who confirmed the rules",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "review",
+  "check": "the rules are on and the page says so",
+  "result": "PASS",
+  "observed": "Automatic rules are on."
+ },
+ {
+  "area": "review",
+  "check": "invoice form: price 100 and discount 10 come from the rule",
+  "result": "PASS",
+  "observed": [
+   "100",
+   "10"
+  ]
+ },
+ {
+  "area": "review",
+  "check": "staff can't save another price, and the message says why",
+  "result": "PASS",
+  "observed": "Typing: The rule says service charge 100.00, not 130.00. Ask the owner, a manager or the CFO if this job is different."
+ },
+ {
+  "area": "review",
+  "check": "with the price of the rule it is saved",
+  "result": "PASS",
+  "observed": "Total94.50Paid0.00Balance due94.50Thank you for your business."
+ },
+ {
+  "area": "review",
+  "check": "quick entry: staff can't type over the price of the rule",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "review",
+  "check": "a manager saves another price with a reason",
+  "result": "PASS",
+  "observed": "Total126.00Paid0.00Balance due126.00Thank you for your business."
+ },
+ {
+  "area": "review",
+  "check": "manager: no failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "review",
+  "check": "the history warns before the day comes",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "review",
+  "check": "the change did not start, and the page says why",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "review",
+  "check": "the owner approves it over the present value",
+  "result": "PASS",
+  "observed": 6
+ },
+ {
+  "area": "review",
+  "check": "owner: no failed request",
+  "result": "PASS",
+  "observed": []
+ }
+]

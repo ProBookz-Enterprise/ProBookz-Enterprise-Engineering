@@ -1,0 +1,46 @@
+The 10 new tests on the first P03 build (Git tree e7ab24ac94b015420dcb8487da9f79a58bc74abf), before the corrections. PostgreSQL 16.16, made-up data.
+Only the way to switch the rules on was adapted in the test file, because the old build has no page for it.
+A few tests stop at a missing new field, so the message does not show the whole defect. On the corrected source all 10 pass (dotnet_test.txt).
+
+  Failed ProBookz.Tests.ReviewFindingTests.An_old_missing_or_zero_version_never_overwrites_the_settings [3 s]
+  Error Message:
+   PUT /settings answered 200: {"tenantId":"432cc701-97ec-470d-8458-07a77b64c650","version":2,"openingDate":null,"autoRules":false,"businessName":"Synthetic business","tradeName":"","address":"","trn":"","mobile":"2","phone":"","whatsapp":"
+  Failed ProBookz.Tests.ReviewFindingTests.A_planned_change_never_starts_over_another_value [291 ms]
+  Error Message:
+   System.Collections.Generic.KeyNotFoundException : The given key was not present in the dictionary.
+  Failed ProBookz.Tests.ReviewFindingTests.Planned_changes_follow_each_other_and_a_cancelled_one_stops_the_next [161 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple (6, 7)
+Actual:   Tuple (5.00, 7)
+  Failed ProBookz.Tests.ReviewFindingTests.The_same_new_name_and_an_archive_at_the_same_moment_give_one_clear_result [1 s]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                ↓ (pos 1)
+Expected: [200, 400, 200]
+Actual:   [200, 200, 200]
+                ↑ (pos 1)
+  Failed ProBookz.Tests.ReviewFindingTests.The_price_of_the_rule_holds_on_every_route [694 ms]
+  Error Message:
+   POST /bulk-entry answered 200: {"saved":1}
+  Failed ProBookz.Tests.ReviewFindingTests.Rules_are_switched_on_only_with_a_recorded_confirmation [329 ms]
+  Error Message:
+   PUT /settings answered 200: {"tenantId":"b5a1e2c1-7513-4b33-a605-189b8d90f477","version":1,"openingDate":null,"autoRules":true,"businessName":"Synthetic business","tradeName":"","address":"","trn":"","mobile":"","phone":"","whatsapp":"",
+  Failed ProBookz.Tests.ReviewFindingTests.A_correction_belongs_to_the_amount_on_the_screen [202 ms]
+  Error Message:
+   POST /opening/correct answered 200: {"kind":"correction","openingDate":"2026-01-01","hash":"dbbe57735f3a46c6a688bc42849ba434","accounts":1,"owesUs":200.00,"weOwe":0,"cash":0,"capital":0,"reason":"Signed list was read wrong","savedBy":"cc
+  Failed ProBookz.Tests.ReviewFindingTests.A_changed_price_is_checked_and_an_old_one_stays [688 ms]
+  Error Message:
+   PUT /records/f7fec492-fbc0-4b24-b9d0-a463c017032e answered 200: {"kind":"entry","txnNo":"BILL-00001","submitDate":"2026-12-31T09:13:37.915699+00:00","date":"2026-12-31","customerId":"0dde252e-26e7-4619-9e23-c6685701555b","staffId":null,"
+  Failed ProBookz.Tests.ReviewFindingTests.A_new_card_limit_and_an_opening_balance_at_the_same_moment_keep_the_debt [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple (200, 400, 300, 1)
+Actual:   Tuple (200, 200, 0.00, 1)
+  Failed ProBookz.Tests.ReviewFindingTests.A_role_gets_only_the_rule_values_it_works_with [456 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Null
+Actual:   Object
+
+Failed!  - Failed:    10, Passed:     0, Skipped:     0, Total:    10, Duration: 9 s - ProBookz.Tests.dll (net10.0)

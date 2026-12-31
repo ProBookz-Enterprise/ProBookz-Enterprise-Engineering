@@ -1,0 +1,2 @@
+55 businesses x 16 answers: 880 identical, 0 different; old status codes {200: 880}
+fields that are new in P03: /records.finalApprovedAt, /records.managerApprovedAt, /records.rejectedAt, /records.rowVersion, /reports/profit-loss.referralNotFinished, /work-items.finalApprovedAt, /work-items.managerApprovedAt, /work-items.rejectedAt, /work-items.rowVersion

@@ -1,0 +1,21 @@
+npm run typecheck
+
+> probookz-web@1.0.0 typecheck
+> tsc --noEmit
+
+npm run build
+
+> probookz-web@1.0.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:   0.27 kB
+dist/assets/index-DF9vgfS1.css    9.16 kB │ gzip:   2.72 kB
+dist/assets/index-CgUjvVIP.js   456.83 kB │ gzip: 131.67 kB
+✓ built in 1.09s
+npm audit
+found 0 vulnerabilities

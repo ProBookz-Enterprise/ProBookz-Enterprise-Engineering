@@ -1,0 +1,331 @@
+[
+ {
+  "area": "opening",
+  "check": "cells pasted from Excel fill the table",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "“12,5” is refused, not read as 125",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "a name from old entries is added to the service list",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "one wrong row: said in the row, and Save stays closed",
+  "result": "PASS",
+  "observed": "They owe us: enter the amount without a minus."
+ },
+ {
+  "area": "opening",
+  "check": "an edit removes the old preview",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "the CSV template fills every table, typed rows stay",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "a customer gets a group",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "typed rows are still there after visiting another page",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "a PRO is linked to a company",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "settings",
+  "check": "a manager's tax change is sent for approval and not used yet",
+  "result": "PASS",
+  "observed": "Sent to the owner or CFO for approval."
+ },
+ {
+  "area": "settings",
+  "check": "a manager sees it waiting and can't approve it",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "a preview saves nothing; Save all saves everything together",
+  "result": "PASS",
+  "observed": "9 accounts saved."
+ },
+ {
+  "area": "opening",
+  "check": "PB-T32: cash 200, card used 300 of 5,000, loan 7,000",
+  "result": "PASS",
+  "observed": {
+   "Car Loan": [
+    7000,
+    null
+   ],
+   "Card, blue": [
+    300,
+    4700
+   ],
+   "Cash": [
+    200,
+    null
+   ]
+  }
+ },
+ {
+  "area": "settings",
+  "check": "a manager saves a phone number directly",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "settings",
+  "check": "open points are listed",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "an entry keeps the employee and the PRO",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "settings",
+  "check": "after the approval the rate is 6 and the version is higher",
+  "result": "PASS",
+  "observed": "Settings version 2"
+ },
+ {
+  "area": "parties",
+  "check": "a used customer is archived with a reason",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "a correction with a reason changes the balance and stays in the log",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "the log shows the value before and after",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "settings",
+  "check": "a later first day plans the change and changes nothing today",
+  "result": "PASS",
+  "observed": "Planned for 09 Feb 2027."
+ },
+ {
+  "area": "opening",
+  "check": "the customer form has no opening field and saves without touching it",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "after that save the balance is the same",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "opening",
+  "check": "no failed request or page error",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "settings",
+  "check": "two saves after each other work",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "settings",
+  "check": "no failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "rules",
+  "check": "an accountant makes drafts and can't approve them",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "accountant: no failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "layout",
+  "check": "the new pages fit 390, 768 and 1366 px in three test languages",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "layout",
+  "check": "no cut-off buttons, tabs or badges",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "layout",
+  "check": "no failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "keyboard",
+  "check": "every control of the new pages has a name",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "rules",
+  "check": "amount step: 3,650.76 counts as Tasheel, 3,650.77 as Tawjeeh",
+  "result": "PASS",
+  "observed": [
+   "Counts asService chargeDiscountCommission to usAgent feeTasheel75.00not set60.005.00Govt fee 3,650.76 (from 0.00) counts as Tasheel.",
+   "Counts asService chargeDiscountCommission to usAgent feeTawjeehnot setnot set20.000.00Govt fee 3,650.77 (from 3,650.77) counts as Tawjeeh."
+  ]
+ },
+ {
+  "area": "rules",
+  "check": "the owner turns automatic rules on",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "staff quick entry: commission 60, fee 5 and charge 75 come from the rules and are closed for staff",
+  "result": "PASS",
+  "observed": {
+   "commission": "60",
+   "fee": "5",
+   "charge": "75",
+   "locked": true
+  }
+ },
+ {
+  "area": "rules",
+  "check": "staff can save it",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "bulk entry row: rule Tawjeeh with commission 20",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "bulk entry is saved",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "staff: no failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "rules",
+  "check": "a manager saves another commission with a reason",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "it leaves the list",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "Show archived brings it back with the reason",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "it can't be chosen for new work",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "old entries still show the name",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "Restore makes it available again",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "companies can be archived too",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "parties",
+  "check": "no failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "rules",
+  "check": "the entry keeps the reason",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "the entry form shows by which rule it was saved",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "PRO chooses an agent on a work item without a dead end",
+  "result": "PASS",
+  "observed": [
+   "Saved."
+  ]
+ },
+ {
+  "area": "rules",
+  "check": "owner: no failed request",
+  "result": "PASS",
+  "observed": []
+ }
+]

@@ -1,0 +1,22 @@
+FRESH INSTALL: empty databases, final P03 source
+  PostgreSQL 16.16: four migrations applied; tables: 57, with row security: 50
+  PostgreSQL 18.4: four migrations applied; tables: 57, with row security: 50
+
+UPGRADE: copy of a P02 database, made-up data
+55 businesses, 158 entries, 130 invoices, 855 audit rows
+Upgrade
+Applying migration '20261231065929_MoneySafety'
+  55 of 55 P02 tables: all rows and P02 columns unchanged; changed: []; tables now 56
+  converted quotations: 2, invoices marked as their one invoice: 2, invoices made from a quotation: 12
+Back to P02
+Reverting migration '20261231065929_MoneySafety'.
+  55 of 55 P02 tables: all rows and P02 columns unchanged; changed: []; tables now 55
+Upgrade again
+Applying migration '20261231065929_MoneySafety'
+  55 of 55 P02 tables: all rows and P02 columns unchanged; changed: []; tables now 56
+Fresh install and upgraded database: 0 structure lines different of 1215
+
+CORRECTED P03 (after the P02 review), Git tree 0ed7dc83eb3c2a2bf7fcebd89203813a5fc6e1bd
+  No migration and no table changed. The four migrations were applied again to an empty database with the corrected build (PostgreSQL 16.16).
+  Fresh database and upgraded P02 database compared again: 0 structure lines different. The 880 answers were compared again on the corrected build (upgrade_compare.txt).
+  Backwards and upgrade again (above) ran on the first P03 build with the same migration files.

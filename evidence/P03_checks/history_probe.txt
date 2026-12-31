@@ -1,0 +1,7 @@
+audit rows added by a settings change -> 1
+audit rows added by approving one row -> 1
+approve-all: rows approved, audit rows added -> [1, 0]
+issued invoice [rate, VAT]: when issued, after Settings changed to 10%, after editing only the note -> [[5.0, 5.0], [5.0, 5.0], [5.0, 5.0]]
+saved invoice: edit both lines / remove one line / add one new line -> [[200, 2], [200, 1], [200, 2]]
+saved quotation: edit both lines / remove one line / add one new line -> [[200, 2], [200, 1], [200, 2]]
+P02: customer opening changed on the normal form without a reason: answer, audit rows added -> [[400, 'Opening balances are entered on the page Opening balances, not here.'], 0]
