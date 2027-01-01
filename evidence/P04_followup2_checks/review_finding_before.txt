@@ -1,0 +1,22 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  ProBookz.Domain -> <app repo>/api/src/ProBookz.Domain/bin/Release/net10.0/ProBookz.Domain.dll
+  ProBookz.Application -> <app repo>/api/src/ProBookz.Application/bin/Release/net10.0/ProBookz.Application.dll
+  ProBookz.Infrastructure -> <app repo>/api/src/ProBookz.Infrastructure/bin/Release/net10.0/ProBookz.Infrastructure.dll
+  ProBookz.Api -> <app repo>/api/src/ProBookz.Api/bin/Release/net10.0/ProBookz.Api.dll
+  ProBookz.Tests -> <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll
+Test run for <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:06.75]     ProBookz.Tests.ReviewP03Tests.An_answer_saved_before_roles_were_kept_is_never_shown_again [FAIL]
+  Failed ProBookz.Tests.ReviewP03Tests.An_answer_saved_before_roles_were_kept_is_never_shown_again [538 ms]
+  Error Message:
+   Assert.DoesNotContain() Failure: Sub-string found
+           ↓ (pos 2)
+String: "{"secretOfManager":123}"
+Found:  "secretOfManager"
+  Stack Trace:
+     at ProBookz.Tests.ReviewP03Tests.An_answer_saved_before_roles_were_kept_is_never_shown_again() in <app repo>/api/tests/ProBookz.Tests/ReviewP03Tests.cs:line 105
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:     1, Skipped:     0, Total:     2, Duration: 4 s - ProBookz.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

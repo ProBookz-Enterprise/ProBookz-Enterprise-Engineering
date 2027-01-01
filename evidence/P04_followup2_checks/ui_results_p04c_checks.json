@@ -1,0 +1,30 @@
+[
+ {
+  "area": "old stored answer",
+  "check": "the payment is saved, its answer is lost",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "old stored answer",
+  "check": "Save again: the app says that it was saved already",
+  "result": "PASS",
+  "observed": "This was saved already. The answer can't be shown again after the app was updated. Nothing was saved again. Look in the list."
+ },
+ {
+  "area": "old stored answer",
+  "check": "Save a third time: still one payment",
+  "result": "PASS",
+  "observed": {
+   "third": "This was saved already. The answer can't be shown again after the app was updated. Nothing was saved again. Look in the list.",
+   "payments": 1,
+   "keys": 1
+  }
+ },
+ {
+  "area": "old stored answer",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ }
+]

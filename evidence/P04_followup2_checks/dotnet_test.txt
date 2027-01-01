@@ -1,0 +1,6 @@
+PostgreSQL 16.16
+Passed!  - Failed:     0, Passed:   260, Skipped:     0, Total:   260, Duration: 50 s - ProBookz.Tests.dll (net10.0)
+PostgreSQL 17.10
+Passed!  - Failed:     0, Passed:   260, Skipped:     0, Total:   260, Duration: 46 s - ProBookz.Tests.dll (net10.0)
+PostgreSQL 18.4
+Passed!  - Failed:     0, Passed:   260, Skipped:     0, Total:   260, Duration: 45 s - ProBookz.Tests.dll (net10.0)

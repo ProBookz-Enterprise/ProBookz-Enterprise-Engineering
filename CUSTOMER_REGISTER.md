@@ -1,6 +1,6 @@
 # Customer Register
 
-**Updated after the P03 review (2026-12-31): section 0d and assumptions A51 to A53 are new.** P04 before that: P04 changes: section 0c is new (provisional decisions on entry, approvals and credit), the role table has new lines, assumptions A36 to A44 come from P04 (A45 to A50 from P03), section 3a lists what is missing for P04, section 8 is up to date, and section 9c says what users will notice. The P02 review is answered in P03 (`P02_REVIEW_RESPONSE.md`), and P04 is built on the corrected P03. No customer answer was received.
+**Updated after the review of the P03 follow-up (2027-01-01): assumption A54 is new. The reviewer gave no finance approval, and every question stays open.** Before that, after the P03 review: section 0d and assumptions A51 to A53. P04 before that: P04 changes: section 0c is new (provisional decisions on entry, approvals and credit), the role table has new lines, assumptions A36 to A44 come from P04 (A45 to A50 from P03), section 3a lists what is missing for P04, section 8 is up to date, and section 9c says what users will notice. The P02 review is answered in P03 (`P02_REVIEW_RESPONSE.md`), and P04 is built on the corrected P03. No customer answer was received.
 
 This is the Customer Feedback and Clarification Register. Every item is **OPEN**. Nobody has approved an answer. A provisional decision is ours; it lets the work continue and can be changed.
 
@@ -285,6 +285,7 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A51 | A repeated request after the role of the person changed is refused, even if the new role may do the same. | GAP-027 | Development | OPEN |
 | A52 | An issued invoice that goes back to an earlier customer shows the name, TRN and address of that time. | GAP-068 | Finance | OPEN |
 | A53 | A payment stays with the customer who paid when the invoice goes to another customer. | GAP-081 | Finance | OPEN |
+| A54 | If it is not known for which role an old answer was stored, nobody gets it again, and the person looks in the list. | GAP-027 | Development | OPEN |
 | A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
 
 ## 7. Basic and Full plans in the app now

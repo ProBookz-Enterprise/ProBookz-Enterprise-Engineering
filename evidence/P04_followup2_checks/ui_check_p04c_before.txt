@@ -1,0 +1,5 @@
+PASS [old stored answer] the payment is saved, its answer is lost 
+PASS [old stored answer] Save again: the app says that it was saved already -> "This was saved already. The answer can't be shown again after the app was updated. Nothing was saved again. Look in the list."
+FAIL [old stored answer] Save a third time: still one payment -> {"third":"Payment saved.","payments":2,"keys":2}
+PASS [old stored answer] no unexpected errors in the browser 
+3 of 4 passed

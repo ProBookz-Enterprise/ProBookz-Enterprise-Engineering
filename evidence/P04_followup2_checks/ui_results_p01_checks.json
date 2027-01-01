@@ -1,0 +1,413 @@
+[
+ {
+  "area": "states",
+  "check": "trial ended: banner shown, New is not offered",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approved",
+  "check": "owner: cannot edit an entry with final approval (P04: locked for everybody), sees the profit",
+  "result": "PASS",
+  "observed": {
+   "finalEdit": 0,
+   "waitingEdit": 1,
+   "profit": 1,
+   "bad": []
+  }
+ },
+ {
+  "area": "layout",
+  "check": "en: phone menu opens and closes with Escape",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "search",
+  "check": "finds customer, invoice, work item and company of this business only",
+  "result": "PASS",
+  "observed": [
+   "Alpha Trading LLC · 0500000001Customer",
+   "INV-00001 · Alpha Trading LLCInvoice",
+   "Visa typing · Alpha-APP-1Work item",
+   "Alpha Client CompanyCompany"
+  ]
+ },
+ {
+  "area": "roles",
+  "check": "platform admin without a business sees only the platform page",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "keyboard",
+  "check": "arrow keys and Enter open a result",
+  "result": "PASS",
+  "observed": "#/invoices/08d7a48f-c2a5-4376-9a9e-80fe9e5aa9f3"
+ },
+ {
+  "area": "approved",
+  "check": "manager: cannot edit an entry with final approval (P04: locked for everybody), sees the profit",
+  "result": "PASS",
+  "observed": {
+   "finalEdit": 0,
+   "waitingEdit": 1,
+   "profit": 1,
+   "bad": []
+  }
+ },
+ {
+  "area": "switch",
+  "check": "after switching business the dashboard shows the new business only",
+  "result": "PASS",
+  "observed": {
+   "oldFigureStillShown": false,
+   "newFigureShown": true
+  }
+ },
+ {
+  "area": "search",
+  "check": "text of another business gives a truthful empty answer",
+  "result": "PASS",
+  "observed": "CloseNothing found for “beta”."
+ },
+ {
+  "area": "keyboard",
+  "check": "Escape closes search",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approved",
+  "check": "staff: cannot edit an entry with final approval (P04: locked for everybody), does not see the profit",
+  "result": "PASS",
+  "observed": {
+   "finalEdit": 0,
+   "waitingEdit": 1,
+   "profit": 0,
+   "bad": []
+  }
+ },
+ {
+  "area": "keyboard",
+  "check": "first Tab stop is the skip link",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "keyboard",
+  "check": "skip link moves to the content",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "keyboard",
+  "check": "every shell and dashboard control has a name",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "approved",
+  "check": "staff: Quick entry shows no profit",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "locale",
+  "check": "en: figures on screen",
+  "result": "INFO",
+  "observed": [
+   "111.00",
+   "0.00",
+   "0.00",
+   "111.00",
+   "0.00",
+   "1"
+  ]
+ },
+ {
+  "area": "states",
+  "check": "dashboard failure shows an error and no figures",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "states",
+  "check": "server not reachable: says so instead of showing the sign-in page",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "states",
+  "check": "Try again continues without a new sign-in",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "roles",
+  "check": "accountant: every one of 37 menu pages opens, no refused or failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "roles",
+  "check": "accountant: typing /team shows a clear message and asks the server nothing",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "new",
+  "check": "accountant: New list",
+  "result": "INFO",
+  "observed": [
+   "Quick entry",
+   "Bulk entry",
+   "Invoice",
+   "Quotation",
+   "Customer",
+   "Payment",
+   "Expense",
+   "Enquiry",
+   "Reminder"
+  ]
+ },
+ {
+  "area": "switch",
+  "check": "two tabs in two businesses: a save after a token refresh goes to the business shown in that tab",
+  "result": "PASS",
+  "observed": {
+   "shownBusiness": "1",
+   "otherBusiness": "0"
+  }
+ },
+ {
+  "area": "roles",
+  "check": "owner: every one of 48 menu pages opens, no refused or failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "access",
+  "check": "removed while working: the app asks for another business",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "new",
+  "check": "owner: New list",
+  "result": "INFO",
+  "observed": [
+   "Quick entry",
+   "Bulk entry",
+   "Invoice",
+   "Quotation",
+   "Customer",
+   "Payment",
+   "Expense",
+   "Enquiry",
+   "Reminder"
+  ]
+ },
+ {
+  "area": "new",
+  "check": "accountant: every New item opens (9)",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "locale",
+  "check": "long: figures on screen",
+  "result": "INFO",
+  "observed": [
+   "111.00",
+   "0.00",
+   "0.00",
+   "111.00",
+   "0.00",
+   "1"
+  ]
+ },
+ {
+  "area": "locale",
+  "check": "long: amounts are identical to English",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "new",
+  "check": "owner: every New item opens (9)",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "layout",
+  "check": "rtl: phone menu opens and closes with Escape",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "roles",
+  "check": "staff: every one of 28 menu pages opens, no refused or failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "locale",
+  "check": "rtl: figures on screen",
+  "result": "INFO",
+  "observed": [
+   "111.00",
+   "0.00",
+   "0.00",
+   "111.00",
+   "0.00",
+   "1"
+  ]
+ },
+ {
+  "area": "locale",
+  "check": "rtl: amounts are identical to English",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "locale",
+  "check": "rtl: menu is on the right",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "layout",
+  "check": "shell and dashboard fit 390, 768 and 1366 px in all three test languages",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "layout",
+  "check": "no cut-off menu, button or label text",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "roles",
+  "check": "staff: typing /vat shows a clear message and asks the server nothing",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "new",
+  "check": "staff: New list",
+  "result": "INFO",
+  "observed": [
+   "Quick entry",
+   "Bulk entry",
+   "Invoice",
+   "Quotation",
+   "Customer",
+   "Payment",
+   "Expense",
+   "Enquiry",
+   "Reminder"
+  ]
+ },
+ {
+  "area": "new",
+  "check": "staff: every New item opens (9)",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "roles",
+  "check": "manager: every one of 43 menu pages opens, no refused or failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "roles",
+  "check": "manager: typing /audit shows a clear message and asks the server nothing",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "new",
+  "check": "manager: New list",
+  "result": "INFO",
+  "observed": [
+   "Quick entry",
+   "Bulk entry",
+   "Invoice",
+   "Quotation",
+   "Customer",
+   "Payment",
+   "Expense",
+   "Enquiry",
+   "Reminder"
+  ]
+ },
+ {
+  "area": "roles",
+  "check": "pro: every one of 10 menu pages opens, no refused or failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "new",
+  "check": "manager: every New item opens (9)",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "roles",
+  "check": "pro: typing /customers shows a clear message and asks the server nothing",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "new",
+  "check": "pro: New list",
+  "result": "INFO",
+  "observed": [
+   "Reminder"
+  ]
+ },
+ {
+  "area": "new",
+  "check": "pro: every New item opens (1)",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "roles",
+  "check": "cfo: every one of 47 menu pages opens, no refused or failed request",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "roles",
+  "check": "cfo: typing /lists/owners shows a clear message and asks the server nothing",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "new",
+  "check": "cfo: New list",
+  "result": "INFO",
+  "observed": [
+   "Quick entry",
+   "Bulk entry",
+   "Invoice",
+   "Quotation",
+   "Customer",
+   "Payment",
+   "Expense",
+   "Enquiry",
+   "Reminder"
+  ]
+ },
+ {
+  "area": "new",
+  "check": "cfo: every New item opens (9)",
+  "result": "PASS",
+  "observed": []
+ }
+]

@@ -1,0 +1,26 @@
+  Determining projects to restore...
+  Restored <app repo>/api/src/ProBookz.Application/ProBookz.Application.csproj (in 114 ms).
+  Restored <app repo>/api/src/ProBookz.Domain/ProBookz.Domain.csproj (in 1 ms).
+  Restored <app repo>/api/tests/ProBookz.Tests/ProBookz.Tests.csproj (in 262 ms).
+  Restored <app repo>/api/src/ProBookz.Infrastructure/ProBookz.Infrastructure.csproj (in 276 ms).
+  Restored <app repo>/api/src/ProBookz.Api/ProBookz.Api.csproj (in 276 ms).
+  ProBookz.Domain -> <app repo>/api/src/ProBookz.Domain/bin/Release/net10.0/ProBookz.Domain.dll
+  ProBookz.Application -> <app repo>/api/src/ProBookz.Application/bin/Release/net10.0/ProBookz.Application.dll
+  ProBookz.Infrastructure -> <app repo>/api/src/ProBookz.Infrastructure/bin/Release/net10.0/ProBookz.Infrastructure.dll
+  ProBookz.Api -> <app repo>/api/src/ProBookz.Api/bin/Release/net10.0/ProBookz.Api.dll
+  ProBookz.Tests -> <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll
+Test run for <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:43.56]     ProBookz.Tests.AccessTests.Approved_entries_are_protected_and_reopened_with_a_reason [FAIL]
+  Failed ProBookz.Tests.AccessTests.Approved_entries_are_protected_and_reopened_with_a_reason [437 ms]
+  Error Message:
+   System.IndexOutOfRangeException : Index was outside the bounds of the array.
+  Stack Trace:
+     at System.Text.Json.JsonDocument.GetArrayIndexElement(Int32 currentIndex, Int32 arrayIndex)
+   at ProBookz.Tests.AccessTests.<>c__DisplayClass25_0.<<Approved_entries_are_protected_and_reopened_with_a_reason>g__Entry|1>d.MoveNext() in <app repo>/api/tests/ProBookz.Tests/AccessTests.cs:line 393
+--- End of stack trace from previous location ---
+   at ProBookz.Tests.AccessTests.Approved_entries_are_protected_and_reopened_with_a_reason() in <app repo>/api/tests/ProBookz.Tests/AccessTests.cs:line 403
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:   257, Skipped:     0, Total:   258, Duration: 43 s - ProBookz.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
