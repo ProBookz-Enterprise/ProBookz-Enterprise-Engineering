@@ -1,0 +1,44 @@
+[
+ {
+  "area": "old period",
+  "check": "profit-loss: no note for the present period",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "old period",
+  "check": "profit-loss: an ended period says it is a provisional view",
+  "result": "PASS",
+  "observed": "/reports/pl"
+ },
+ {
+  "area": "old period",
+  "check": "partners: no note for the present period",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "old period",
+  "check": "partners: an ended period says it is a provisional view",
+  "result": "PASS",
+  "observed": "/partners"
+ },
+ {
+  "area": "old period",
+  "check": "vat: no note for the present period",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "old period",
+  "check": "vat: an ended period says it is a provisional view",
+  "result": "PASS",
+  "observed": "/vat"
+ },
+ {
+  "area": "old period",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ }
+]

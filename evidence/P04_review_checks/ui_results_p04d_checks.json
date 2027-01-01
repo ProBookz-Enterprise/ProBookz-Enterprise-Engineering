@@ -1,0 +1,119 @@
+[
+ {
+  "area": "half finished rows",
+  "check": "eight untouched rows with today's date are blank",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "half finished rows",
+  "check": "a row with only a customer, a date or an unticked VAT box stops the save",
+  "result": "PASS",
+  "observed": "3 rows need a look. Nothing was saved."
+ },
+ {
+  "area": "half finished rows",
+  "check": "each of them says what is missing",
+  "result": "PASS",
+  "observed": [
+   "Enter the service or an amount.",
+   "Choose the customer. Enter the service or an amount.",
+   "Choose the customer. Enter the service or an amount."
+  ]
+ },
+ {
+  "area": "half finished rows",
+  "check": "saving the good one keeps the three here",
+  "result": "PASS",
+  "observed": "1 row saved (BAT-00001). 3 still here: correct and save again."
+ },
+ {
+  "area": "half finished rows",
+  "check": "from a file: no date, only a date and only VAT are problems, and nothing is saved",
+  "result": "PASS",
+  "observed": {
+   "rows": 4,
+   "f": "3 rows need a look. Nothing was saved.",
+   "says": [
+    "Enter the date.",
+    "Choose the customer. Enter the service or an amount.",
+    "Enter the date. Choose the customer. Enter the service or an amount."
+   ]
+  }
+ },
+ {
+  "area": "decisions",
+  "check": "a second person with an old page does not give the final approval by mistake",
+  "result": "PASS",
+  "observed": "Someone else changed this record. Reload and try again."
+ },
+ {
+  "area": "half finished rows",
+  "check": "the saved batch counts 4 rows sent and 1 saved",
+  "result": "PASS",
+  "observed": [
+   4,
+   1
+  ]
+ },
+ {
+  "area": "half finished rows",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "decisions",
+  "check": "reject and restore work from the screen",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "decisions",
+  "check": "delete works from the screen",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "decisions",
+  "check": "cancelling an invoice works from the screen",
+  "result": "PASS",
+  "observed": "void"
+ },
+ {
+  "area": "decisions",
+  "check": "an adjustment is approved and rejected from the screen",
+  "result": "PASS",
+  "observed": [
+   "approved",
+   "rejected"
+  ]
+ },
+ {
+  "area": "decisions",
+  "check": "every decision was sent with a version",
+  "result": "PASS",
+  "observed": [
+   "approve true",
+   "approve true",
+   "review true",
+   "restore true",
+   "9da191ab true",
+   "void true",
+   "approve true",
+   "reject true"
+  ]
+ },
+ {
+  "area": "decisions",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "decisions",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ }
+]

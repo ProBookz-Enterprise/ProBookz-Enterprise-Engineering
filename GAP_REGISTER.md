@@ -1,13 +1,15 @@
 # Cumulative Gap Register
 
-**Updated after the review of the P03 follow-up (2027-01-01). 100 gaps: 59 Resolved, 39 Open, 2 Deferred, 0 Accepted.**
-Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are reported by the developer. 0 Critical does not mean that a reviewer has verified it.
+**Updated after the independent P04 review (2027-01-01). 102 gaps: 59 Resolved, 41 Open, 2 Deferred, 0 Accepted.**
+Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are reported by the developer. 0 Critical does not mean that a reviewer has verified it.
 
-- GAP-001 to GAP-032 come from P00. GAP-033 to GAP-055 were added in P01, GAP-056 and GAP-057 after the P00 review, GAP-058 to GAP-068 in P02, GAP-069 to GAP-073 after the P01 review, GAP-074 to GAP-085 in P03, GAP-094 to GAP-098 after the P02 review, GAP-086 to GAP-093 and GAP-099 in P04, and GAP-100 after the P03 follow-up. No number was reused or removed.
+- GAP-001 to GAP-032 come from P00. GAP-033 to GAP-055 were added in P01, GAP-056 and GAP-057 after the P00 review, GAP-058 to GAP-068 in P02, GAP-069 to GAP-073 after the P01 review, GAP-074 to GAP-085 in P03, GAP-094 to GAP-098 after the P02 review, GAP-086 to GAP-093 and GAP-099 in P04, GAP-100 after the P03 follow-up, and GAP-101 and GAP-102 after the P04 review. No number was reused or removed.
 - P02 changed GAP-023 (resolved), GAP-029, GAP-030, GAP-040, GAP-047 and one typing mistake in GAP-057. After the P01 review: GAP-012, GAP-015, GAP-017, GAP-029, GAP-030, GAP-045, GAP-051 and GAP-057.
 - P03 resolved GAP-011, 013, 018, 019, 027, 031, 064, 068, 074, 075, 083 and 094 to 098, and changed GAP-001, 002, 014, 029, 030, 051, 057, 063 and 065. The P02 review arrived on 2026-12-31: `P02_REVIEW_RESPONSE.md`.
-- P04 resolved GAP-003, 010, 012, 014, 079, 080, 086, 087 and 099, and changed GAP-021, 029, 030, 040, 047, 063, 064, 066, 076 and 081. The P03 review arrived later on the same day: `P03_REVIEW_RESPONSE.md`. It changed GAP-002, 027, 029, 057, 068, 081, 082 and 085 and the reviewer status of all gaps it names. Its findings belong to these existing gaps, so no new number was needed. P04 is not reviewed yet.
+- P04 resolved GAP-003, 010, 012, 014, 079, 080, 086, 087 and 099, and changed GAP-021, 029, 030, 040, 047, 063, 064, 066, 076 and 081. The P03 review arrived later on the same day: `P03_REVIEW_RESPONSE.md`. It changed GAP-002, 027, 029, 057, 068, 081, 082 and 085 and the reviewer status of all gaps it names. Its findings belong to these existing gaps, so no new number was needed. P04 was reviewed on 2027-01-01.
 - The review of this follow-up arrived on 2027-01-01: `P03_FOLLOWUP_REVIEW_RESPONSE.md`. It changed GAP-027 and the reviewer status of all gaps it names. GAP-100 was found by us and is new.
+- The independent P04 review arrived on 2027-01-01: `P04_REVIEW_RESPONSE.md`. It changed GAP-003, 012, 014, 018 and the reviewer status of all gaps it names. GAP-101 comes from that review. GAP-102 was found by us.
+- Three different things are kept apart: resolved by the developer, source and evidence inspected by the reviewer, and independently verified. No gap has reached the third one.
 - **Independent reviewer status**: Text in quotes is from the P01 or P02 review. The words after "P03 review" are a short form of that review. "Correction evidenced" means that the reviewer inspected source and submitted evidence. The reviewer ran no tests, so no gap is independently reproduced, and no gap is formally accepted as a limitation of its own.
 - **Resolved** means corrected and tested by us. It is not an independent acceptance: every resolved gap says "Independent verification: PENDING" until the reviewer confirms it.
 - Severity and target of 14 gaps come from the independent P00 review, section 9. For the others, severity, owner and target are our proposals.
@@ -118,20 +120,22 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 | GAP-098 | A planned settings change could start over another value | Financial correctness | Medium | P03 | P03 | Resolved |
 | GAP-099 | The reason for another price was lost on a quotation | Financial correctness | Low | P04 | P04 | Resolved |
 | GAP-100 | Two tests had December 2026 typed in | Engineering quality | Low | P04 | P04 | Resolved |
+| GAP-101 | Going back to the database before P04 loses data | Database and performance | High | P04 | P12 | Open |
+| GAP-102 | Approving payroll, leave and a service rule does not say which version was seen | Security and tenant isolation | Medium | P04 | P09 | Open |
 
 ## By category
 
 | Category | All | Not resolved |
 | --- | --- | --- |
 | Clean Architecture | 1 | 1 |
-| Database and performance | 3 | 3 |
+| Database and performance | 4 | 4 |
 | Deployment readiness | 2 | 2 |
 | Engineering quality | 11 | 3 |
 | Financial correctness | 25 | 8 |
 | Functional parity | 14 | 7 |
 | Pending approvals | 7 | 6 |
 | Security | 1 | 0 |
-| Security and tenant isolation | 22 | 4 |
+| Security and tenant isolation | 23 | 5 |
 | Testing and regression | 7 | 3 |
 | UI/UX | 7 | 4 |
 
@@ -180,7 +184,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Category:** Functional parity
 - **Description:** Bulk Entry fails when Customer is left blank/walk-in: API throws BadHttpRequestException because empty customerId cannot be parsed as Guid. Frontend shows "Something went wrong. Please try again."
 - **Evidence:** Manual P00 test (reported), `evidence/01_bulk_entry_error.png`; `evidence/P00_component_probes/component_probe_results.json`
-- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf Extended in the P04 review correction, Git tree 22e4fb29b80a16499dc6d9a685f84769eea791f0.
 - **Severity:** Medium
 - **Business and technical impact:** Staff cannot save a walk-in row and are not told why. The extra checks also got error 500, not 400, for any badly formed request.
 - **Provisional decision:** A blank customer is refused. Walk-in customers use Quick entry until the customer answers (register item Walk-in).
@@ -188,8 +192,8 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Owner:** Development
 - **Target phase:** P04
 - **Status:** Resolved
-- **Closure evidence:** A row without a customer is refused with "Choose the customer." and stays on the screen; the other rows can be saved. Tests: `No_row_disappears_silently`, `Two_hundred_rows_lose_nothing_and_post_nothing_twice`; browser check "bulk 200 rows". Independent verification: PENDING. If walk-in rows are wanted, that is a new rule (register item Walk-in).
-- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
+- **Closure evidence:** A row without a customer is refused with "Choose the customer." and stays on the screen; the other rows can be saved. Tests: `No_row_disappears_silently`, `Two_hundred_rows_lose_nothing_and_post_nothing_twice`; browser check "bulk 200 rows". Independent verification: PENDING. If walk-in rows are wanted, that is a new rule (register item Walk-in). After the P04 review: the concern was right. A row with only a customer, staff member, agent, cash book, employee or date was skipped without a word, also from a file. Now only a blank row is skipped; one filled field makes it a row that must be completed or removed, and the saved batch counts it. Two related points were corrected: a row with a customer, a day and a number but no service and no amount was saved as an entry of 0.00, now it is a problem of that row; a row of a file without a date took the day of today, now the date is asked for. Test `A_bulk_row_with_one_field_comes_back_with_its_problem` (11 cases, 9 failed before); browser check `ui_check_p04d.cjs`. Independent verification: PENDING.
+- **Independent reviewer status:** Not named in the P01 review. P04 review: pass with limitations; a row with only identifiers, a date or other partial input must not disappear silently, Medium, to verify (section 2). Verified and corrected by us, that correction is not reviewed yet. Not independently reproduced.
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:18`, `api/src/ProBookz.Api/Common/Common.cs:28`. **Requirement:** PB-R04-05
 
 ### GAP-004: A package has a known high severity vulnerability
@@ -316,7 +320,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P04
 - **Status:** Resolved
 - **Closure evidence:** Quick entry says that the row cannot be saved and why, and switches Save off, before anything is sent. A loss without VAT is still possible after a question. Browser check "quick entry and work". Independent verification: PENDING.
-- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced. The work of P03 and P04 is not reviewed yet.
+- **Independent reviewer status:** Not named in the P01 review. Not independently reproduced. The work of P03 and P04 was reviewed on 2027-01-01.
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:194`, `web/src/pages/Sales.tsx:343`. **Requirement:** PB-R04-05
 
 ### GAP-011: Cannot add a line to a saved invoice or quotation
@@ -343,7 +347,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Category:** Security and tenant isolation
 - **Description:** STAFF and PRO logins can edit a finally approved row. It stays approved.
 - **Evidence:** `evidence/P00_component_probes/component_probe_results.json`
-- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P01 commit, Git tree f6cd0e097785e5403311144e208ba7586e5d9ef7. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf Extended in the P04 review correction, Git tree 22e4fb29b80a16499dc6d9a685f84769eea791f0.
 - **Severity:** Critical
 - **Business and technical impact:** Approved amounts can change without a new approval.
 - **Provisional decision:** The final approval locks an entry for everybody. The owner or CFO reopens it with a reason, and then both approvals are needed again, or rejects it with a reason. A change of money, date, customer, service, agent, staff or cash book after the first approval cancels that approval. Finishing the work stays possible. An invoice follows its entries. All this waits for PB-Q17.
@@ -351,8 +355,8 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Owner:** Development
 - **Target phase:** P01 (who may change), P04 (workflow)
 - **Status:** Resolved
-- **Closure evidence:** The list of the P01 review is built: lock after the final approval, reopening by an authorized person with a reason, a change cancels the approval, a new approval, two different people as a setting (GAP-021), full history on screen, and the same rule for simultaneous saves. The rule is checked inside SaveChanges, so no route can skip it. Tests: `Approved_entries_are_protected_and_reopened_with_a_reason`, `An_approval_covers_the_money_and_not_the_work`, `A_decision_counts_for_exactly_the_rows_that_were_seen`, `Two_people_and_the_report_gate`, `An_approved_invoice_is_locked_and_keeps_its_earlier_versions`; browser check "approvals" with staff, manager and CFO. Independent verification: PENDING. The policy itself is not approved by the customer (PB-Q17).
-- **Independent reviewer status:** P01 review, section 10: "PARTIALLY ADDRESSED, P04 remains open". P02 review, section 14: principal outstanding, P04. P03 review: to be completed in P04 (section 11). The work of P04 is not reviewed yet. P03 follow-up review: to be assessed in the P04 review; no Critical gap reported by the developer does not mean no independently verified Critical gap (section 9). Not independently reproduced.
+- **Closure evidence:** The list of the P01 review is built: lock after the final approval, reopening by an authorized person with a reason, a change cancels the approval, a new approval, two different people as a setting (GAP-021), full history on screen, and the same rule for simultaneous saves. The rule is checked inside SaveChanges, so no route can skip it. Tests: `Approved_entries_are_protected_and_reopened_with_a_reason`, `An_approval_covers_the_money_and_not_the_work`, `A_decision_counts_for_exactly_the_rows_that_were_seen`, `Two_people_and_the_report_gate`, `An_approved_invoice_is_locked_and_keeps_its_earlier_versions`; browser check "approvals" with staff, manager and CFO. Independent verification: PENDING. The policy itself is not approved by the customer (PB-Q17). After the P04 review: many rows together already needed the version of each row, but one row alone did not (approve, reject, reopen, restore, delete), nor did cancelling an invoice and deciding an adjustment. A second click without a version gave the final approval. Now the server refuses every such decision without a version (`version_missing`) and with an old one (409), and nothing is saved. Every way of changing an entry was tried: direct edit, invoice, work item, bulk entry, delete, restore, reject, reopen, and switching approvals off and on. That last one had a defect: an approved entry changed while approvals were off kept the names of the people who had approved the old figures. The names are removed now and the log says so. Editing without a version is still possible for other programs; there the lock and the cancelled first approval protect. Tests in `ReviewP04Tests`; before: `evidence/P04_review_checks/review_findings_before.txt`. State: resolved by the developer, independent verification PENDING, policy of the customer PENDING (PB-Q17).
+- **Independent reviewer status:** P01 review, section 10: "PARTIALLY ADDRESSED, P04 remains open". P02 review, section 14: principal outstanding, P04. P03 review: to be completed in P04 (section 11). P03 follow-up review: to be assessed in the P04 review; no Critical gap reported by the developer does not mean no independently verified Critical gap (section 9). P04 review: source correction evidenced for most controls; the mandatory version is a required bounded correction, High; the authority policy of the customer is pending; closing it needs the check of every way to change an entry (sections 7 and 9). The correction is not reviewed yet. Not independently reproduced.
 - **Independent P00 review:** Critical, target P01 (who may change), P04 (workflow) (we proposed High)
 - **Linked gaps:** GAP-031, GAP-021
 - **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:144`. **Requirement:** PB-R04-06
@@ -383,7 +387,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Category:** Security and tenant isolation
 - **Description:** Approve all changes rows without writing to the audit log. It also ignores the dates and filters on screen.
 - **Evidence:** `evidence/P00_component_probes/history_probe_results.json`
-- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf
+- **Commit:** Found on f789e2ae9ffb704caa7beb565a20a0506cde120e. Corrected in the P04 commit, Git tree 8c4d2950b9c99269ccd302573a81e8f5ffb194cf Extended in the P04 review correction, Git tree 22e4fb29b80a16499dc6d9a685f84769eea791f0.
 - **Severity:** High
 - **Business and technical impact:** No record of who approved. The filter part was read in source, not run.
 - **Provisional decision:** Many rows are decided together only as an exact list of rows with their versions, up to 1,000. The screen says how many entries and how much money first. PB-Q19 stays open.
@@ -391,8 +395,8 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Owner:** Development
 - **Target phase:** P04
 - **Status:** Resolved
-- **Closure evidence:** `/records/approve-all` is removed. `POST /records/review` takes the rows that were on the screen, refuses all of them if one changed, and writes one audit line with person and reason for each entry. Tests: `A_decision_counts_for_exactly_the_rows_that_were_seen`, `Approving_together_writes_who_and_when`; the history probe now shows 2 audit lines for 1 entry (before 0). Independent verification: PENDING.
-- **Independent reviewer status:** P01 review, section 10: "OPEN, P04". P02 review, section 14: principal outstanding, P04. P03 review: complete approval audit expected in P04 (section 11). The work of P04 is not reviewed yet. Not independently reproduced.
+- **Closure evidence:** `/records/approve-all` is removed. `POST /records/review` takes the rows that were on the screen, refuses all of them if one changed, and writes one audit line with person and reason for each entry. Tests: `A_decision_counts_for_exactly_the_rows_that_were_seen`, `Approving_together_writes_who_and_when`; the history probe now shows 2 audit lines for 1 entry (before 0). Independent verification: PENDING. After the P04 review: the check of the version is now inside `ReviewService` for one row and for many. Tests: missing version, old version, one old row, one row the person may not decide, a row of another business, a change during the approval. A refused batch leaves the entries, all balances and the audit log exactly as they were (`One_wrong_row_refuses_the_whole_batch_and_leaves_no_trace`, `A_change_during_the_approval_wins_or_loses_as_a_whole`).
+- **Independent reviewer status:** P01 review, section 10: "OPEN, P04". P02 review, section 14: principal outstanding, P04. P03 review: complete approval audit expected in P04 (section 11). P04 review: same bounded correction, High (section 7). The correction is not reviewed yet. Not independently reproduced.
 - **Independent P00 review:** High, target P04
 - **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:194`. **Requirement:** PB-R04-06
 
@@ -468,8 +472,8 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Owner:** Development, with the owner and finance for the rule
 - **Target phase:** P03
 - **Status:** Resolved
-- **Closure evidence:** One check for every route (`EntryRules`, `CreditService`). Tests: `Wrong_amounts_are_refused_on_every_route`, `The_credit_limit_holds_on_every_route`. The amounts and the limit are now also checked on corrections, restored entries and invoice changes. Independent verification: PENDING.
-- **Independent reviewer status:** P01 review, section 10: "OPEN, P03". P02 review, section 14: principal outstanding, P03. P03 review: reported corrected; keep the negative tests (section 11). Not independently reproduced.
+- **Closure evidence:** One check for every route (EntryRules, CreditService). Tests: Wrong_amounts_are_refused_on_every_route, The_credit_limit_holds_on_every_route. The amounts and the limit are now also checked on corrections, restored entries and invoice changes. Independent verification: PENDING. After the P04 review: no defect found for waiting entries. A waiting entry uses the limit as soon as it is saved, also when the reports count only approved entries, so the approvals add nothing. Five people saving 300 each at the same moment against a limit of 1,000: three are saved. Test `Waiting_entries_together_never_pass_the_credit_limit` (passed before and after). Not checked at the approval, because no rule exists: the limit was lowered or the customer was put on hold after the entry was saved (PB-Q19, assumption A55).
+- **Independent reviewer status:** P01 review, section 10: "OPEN, P03". P02 review, section 14: principal outstanding, P03. P03 review: reported corrected; keep the negative tests (section 11). P04 review: pass with policy limitations; several waiting entries must not pass the credit limit together at the final approval, High, to verify (section 4). Verified by us, not reviewed yet. Not independently reproduced.
 - **Independent P00 review:** High, target P03
 - **Linked gaps:** GAP-002
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`. **Requirement:** PB-R03-04; PB-R04-03
@@ -527,7 +531,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P04
 - **Status:** Open
 - **Closure evidence:** The setting "two different people" is built and tested (test `Two_people_and_the_report_gate`). It is off until PB-Q17 is answered.
-- **Independent reviewer status:** Not named in the P01 review. P03 review: approval separation remains open (section 11). The work of P04 is not reviewed yet. Not independently reproduced.
+- **Independent reviewer status:** Not named in the P01 review. P03 review: approval separation remains open (section 11). P04 review: remains open: two people is a setting and off, the customer must confirm it (section 7). Not independently reproduced.
 - **Source at P00:** `api/src/ProBookz.Api/Features/SalesEndpoints.cs:172`. **Requirement:** PB-R04-06
 
 ### GAP-022: PRO login has wide rights
@@ -635,7 +639,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P03, P04
 - **Status:** Resolved
 - **Closure evidence:** The web app sends a key with every saving request, and the server saves one key once, in the same transaction as the data. Tests: The_same_key_saves_once, Ten_clicks_at_the_same_moment_save_once, A_key_belongs_to_one_request_one_person_and_one_business, A_refused_request_leaves_no_key_and_no_data. Browser: lost answer, Save pressed again, one payment. Limits: another program that sends no key is not protected; the same rows typed again later on purpose are saved, because they can be real. Independent verification: PENDING. Limits checked after the P03 review, with tests in `ReviewP03Tests`: without a key the same row twice gives two entries (`Without_a_key_a_repeat_is_a_second_entry`); after 30 days the key is forgotten and the row is saved again (`A_key_protects_for_30_days_and_not_longer`); a failure in the middle of a save leaves no entry and no key (`A_failure_late_in_the_request_leaves_nothing`). Two defects were found and corrected: a person whose role was lowered still got the stored answer of a manager for the same key (nothing was saved again); now the present role and plan are checked first and another role is told "access_changed" (`A_repeat_needs_the_same_access_as_the_first_request`). Lists that hold money, such as cheques, bills, cash books and card statements, ignored the key; now they are covered (`Lists_that_hold_money_are_saved_once_too`). All other POST routes are listed with the reason in `Every_saving_route_has_the_protection_or_is_on_this_list`; a new route fails this test until somebody decides. After the review of the follow-up: the reported risk was real. An answer stored by a version that did not keep the role could still be shown after the role was lowered. Nobody gets such an answer now ("access_unknown"), and the request is not run again. Test `An_answer_saved_before_roles_were_kept_is_never_shown_again` (bulk entry, invoice, payment; failed before, passes now). Another staff file, an ended subscription and a smaller plan stop a repeat too: `Every_other_change_of_access_stops_a_repeat_too`. Found on the way: after such a refusal the web app forgot its key, so pressing Save once more saved the payment twice. It keeps the key now, for 10 minutes; browser check `ui_check_p04c.cjs` (failed before, passes now).
-- **Independent reviewer status:** P01 review, section 10: "OPEN, P03/P04". P02 review, section 14: principal outstanding, P03/P04. P03 review: bounded duplicate protection, limitations remain (section 11); endpoint coverage and supplied keys, Medium, P04 to P05 (section 12). P03 follow-up review: correction evidenced; answers stored before roles were kept are a potential authorization exposure, High, next bounded correction (section 3). The correction of this point is not reviewed yet. Not independently reproduced.
+- **Independent reviewer status:** P01 review, section 10: "OPEN, P03/P04". P02 review, section 14: principal outstanding, P03/P04. P03 review: bounded duplicate protection, limitations remain (section 11); endpoint coverage and supplied keys, Medium, P04 to P05 (section 12). P03 follow-up review: correction evidenced; answers stored before roles were kept are a potential authorization exposure, High, next bounded correction (section 3). The correction of this point is not reviewed yet. P04 review: replay of old stored answers is the remaining risk (sections 5 and 10). That review looked at app commit 8e89e33f; the correction is in the later commit 1d02f0a378ed5280fb717ab315574121a6e0151c and is not reviewed yet. Not independently reproduced.
 - **Independent P00 review:** High, target P03, P04 (we proposed Medium)
 - **Linked gaps:** GAP-013
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:154`. **Requirement:** PB-R03-04
@@ -673,7 +677,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P01 onward, step by step
 - **Status:** Open
 - **Closure evidence:** Assessment done in P01 (ARCHITECTURE_ASSESSMENT.md). Part done: ids, roles, approval and row security are checked in shared places. The financial code is not moved yet. P02: rule selection is plain logic in ProBookz.Application/ServiceRules.cs; settings, rules and openings each have one service. The routes of the older features still hold rules. The review asks to keep tracking: rules in the API layer, direct use of the database class, the place of money calculations, transaction limits, shared checks and use cases that can be tested alone. P03: the effects of an entry, the amount rules and the state changes are plain logic outside the API (Ledger.Effects.cs, EntryRules.cs, Record). The invoice service is still in the API. P04: approval rules (`ApprovalRules`) and credit states are plain logic without a database; bulk entry, review and credit each have one service used by every route. Invoices are still in the API project. After the P03 review, by reading the source: balances of customers, cash books and agents, the credit check, statements, profit and loss, VAT and the finance check all use the same basic functions of `Ledger` (`CustTotal`, `BookEffect`, `AgentRowEffect`, `Profit`), and `Effect` is made from these. The finance check compares opening, movements and closing with the balances of the reports. Totals of single columns on screens and in the profit and loss statement are added up from the entries directly. Moving the last sums stays open.
-- **Independent reviewer status:** P01 review, section 10: "OPEN, progressive correction". P02 review, section 11: "must remain open". P03 review: progressive (section 11); use of the one money effect on every path, Medium, P04 to P08 (section 12). P03 follow-up review: progressive improvement, remains open, no rewrite (sections 2 and 10). Not independently reproduced.
+- **Independent reviewer status:** P01 review, section 10: "OPEN, progressive correction". P02 review, section 11: "must remain open". P03 review: progressive (section 11); use of the one money effect on every path, Medium, P04 to P08 (section 12). P03 follow-up review: progressive improvement, remains open, no rewrite (sections 2 and 10). P04 review: remains open, no rewrite (section 13). Not independently reproduced.
 - **Independent P00 review:** High, target P01 onward, step by step (we proposed Medium)
 - **Linked gaps:** GAP-030
 - **Source at P00:** `api/src/ProBookz.Api/Features/InvoiceService.cs:22`. **Requirement:** PB-R01-03
@@ -693,7 +697,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P03 onward, P11
 - **Status:** Open
 - **Closure evidence:** First measurement in P01 (evidence/P01_checks/speed.txt): with 60,000 entries, about one year at 200 a day, the dashboard needs 0.6 seconds and receivables 0.8 seconds. With 120,000 entries they need 1.4 and 2.5 seconds. Not corrected yet. Measured again in P02 (evidence/P02_checks/speed.txt): with 60,000 entries receivables 1.1 s and dashboard 0.7 s, with 120,000 entries 2.3 s and 1.4 s. One user, one run, on the first P02 build; the later correction did not touch these reports. Measured again in P03 (evidence/P03_checks/speed.txt): with 60,000 entries receivables 0.9 s and dashboard 0.6 s, on the final source: about the same as P02. The new finance check needs 0.9 s. The largest opening list (2,000 rows) needs 0.3 s for the preview and about 1 s to save, also as the third list (speed_openings.py). To measure in P11, as the P02 review asks: large customer and agent lists, growth of the opening history, several users, number of queries, memory, bulk entry. Not corrected. P04: the data pool reads pages of 100 with totals of all rows found: 246 ms with 60,000 entries, measured on the final source. The balances still load the whole business.
-- **Independent reviewer status:** P01 review, section 10: "OPEN, performance evidence improved". P02 review, section 13: retain and extend, P11. P03 review: performance and loading of the ledger remain open (section 11). P03 follow-up review: remains open (section 10). Not independently reproduced.
+- **Independent reviewer status:** P01 review, section 10: "OPEN, performance evidence improved". P02 review, section 13: retain and extend, P11. P03 review: performance and loading of the ledger remain open (section 11). P03 follow-up review: remains open (section 10). P04 review: remains open (section 13). Not independently reproduced.
 - **Independent P00 review:** High, target P03 onward, P11 (we proposed Medium)
 - **Linked gaps:** GAP-029
 - **Source at P00:** `api/src/ProBookz.Infrastructure/LedgerLoader.cs:10`. **Requirement:** PB-R11-03
@@ -991,7 +995,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P04
 - **Status:** Deferred
 - **Closure evidence:** None yet.
-- **Independent reviewer status:** P01 review, section 7: ST-02 stays NOT_RUN. P02 review, section 12: retain; ST-02 is NOT_RUN. P03 review: not named. Not independently reproduced.
+- **Independent reviewer status:** P01 review, section 7: ST-02 stays NOT_RUN. P02 review, section 12: retain; ST-02 is NOT_RUN. P03 review: not named. P04 review: ST-02 stays NOT_RUN (section 14). Not independently reproduced.
 
 ### GAP-048: Basic plan in the code differs from the README
 
@@ -1059,7 +1063,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** Now (project coordination), P12
 - **Status:** Open
 - **Closure evidence:** None yet.
-- **Independent reviewer status:** P01 review, section 14: must remain open. P02 review, section 15: "remains open", immediate dependency. P03 review: immediate publication dependency; public visibility is not a permission (sections 11 and 14). P03 follow-up review: immediate coordination dependency: authorized publication or private review access (section 11). Not independently reproduced.
+- **Independent reviewer status:** P01 review, section 14: must remain open. P02 review, section 15: "remains open", immediate dependency. P03 review: immediate publication dependency; public visibility is not a permission (sections 11 and 14). P03 follow-up review: immediate coordination dependency: authorized publication or private review access (section 11). P04 review: written permission or private access is still needed (section 16). Not independently reproduced.
 
 ### GAP-052: P00 scope baseline (ST-01) and signatures are missing
 
@@ -1162,8 +1166,8 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Owner:** Development
 - **Target phase:** P01
 - **Status:** Resolved
-- **Closure evidence:** evidence/repomix-P01.xml has all 96 files; each was compared with the source. To check the file: Get-FileHash evidence\repomix-P01.xml and compare with P01_SUBMISSION.md. The same check is possible for evidence/repomix-P02.xml. The reviewer has not recalculated a checksum yet (Low, next review). Independent verification: PENDING. For P03: Get-FileHash evidence\repomix-P03.xml, compare with P03_SUBMISSION.md. For P04: evidence\repomix-P04.xml with P04_SUBMISSION.md, and evidence\repomix-P04-followup.xml with P03_REVIEW_RESPONSE.md. For the second follow-up: evidence\repomix-P04-followup2.xml with P03_FOLLOWUP_REVIEW_RESPONSE.md.
-- **Independent reviewer status:** P01 review, section 10: "Improved coverage; independent checksum verification remains pending". P02 review, section 14: independent checksum verification, Low, next review. P03 review: full checksum verification, Low, next review (section 12). P03 follow-up review: header and structure inspected; full checksum and coverage verification pending, retain (section 8). Not independently reproduced.
+- **Closure evidence:** evidence/repomix-P01.xml has all 96 files; each was compared with the source. To check the file: Get-FileHash evidence\repomix-P01.xml and compare with P01_SUBMISSION.md. The same check is possible for evidence/repomix-P02.xml. The reviewer has not recalculated a checksum yet (Low, next review). Independent verification: PENDING. For P03: Get-FileHash evidence\repomix-P03.xml, compare with P03_SUBMISSION.md. For P04: evidence\repomix-P04.xml with P04_SUBMISSION.md, and evidence\repomix-P04-followup.xml with P03_REVIEW_RESPONSE.md. For the second follow-up: evidence\repomix-P04-followup2.xml with P03_FOLLOWUP_REVIEW_RESPONSE.md. For the P04 review: evidence\repomix-P04-review.xml with P04_REVIEW_RESPONSE.md.
+- **Independent reviewer status:** P01 review, section 10: "Improved coverage; independent checksum verification remains pending". P02 review, section 14: independent checksum verification, Low, next review. P03 review: full checksum verification, Low, next review (section 12). P03 follow-up review: header and structure inspected; full checksum and coverage verification pending, retain (section 8). P04 review: retain (section 12). Not independently reproduced.
 - **Source at P00:** P00 independent review. **Requirement:** Section 10
 
 ### GAP-058: Changing a card limit changed the debt of the card
@@ -1351,7 +1355,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P03, P07
 - **Status:** Resolved
 - **Closure evidence:** Name, TRN and address of the customer are saved on the document. Test: An_issued_invoice_keeps_its_vat_rate_and_customer_details. Documents from before P03 show the present details, because the old ones were never saved. The phone is the present one. Independent verification: PENDING. After the P03 review: editing without another customer never refreshes the details. Another customer brings the details of that customer, as it must. Going back to the first customer took the details of today, which was wrong; now the details saved with the earlier version are used. Test `Going_back_to_the_first_customer_brings_back_the_details_of_the_issue`. Every step stays readable as an earlier version.
-- **Independent reviewer status:** Not named in the P02 review. P03 review: a change of the customer can refresh historical details, Medium, P04 (section 12). P03 follow-up review: correction evidenced; keep the test permanently (section 4). Not independently reproduced.
+- **Independent reviewer status:** Not named in the P02 review. P03 review: a change of the customer can refresh historical details, Medium, P04 (section 12). P03 follow-up review: correction evidenced; keep the test permanently (section 4). P04 review: keep the regression; invoice print with 60 lines waits for the customer (section 5). Not independently reproduced.
 
 ### GAP-069: Reference check compared an id with all old ids of the row
 
@@ -1572,7 +1576,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P08
 - **Status:** Open
 - **Closure evidence:** Part done in P04: every earlier version of an invoice is kept and can be opened and printed, with person and reason, and cannot be changed. A credit note with its own number waits for PB-Q09 and PB-Q20. Checked after the P03 review: when an invoice with a payment is moved to another customer, the payment stays with the person who paid, as an advance, and the other customer owes the invoice (test `A_payment_stays_with_the_customer_who_paid`). The app does not ask before this. Whether it must be refused, as for cancelling, belongs to the reversal policy (PB-Q20).
-- **Independent reviewer status:** Found by us in P03. P03 review: no approved policy for immutable financial reversals, High, P04 to P08 (section 12); cancelling and deleting are not an immutable reversal (section 6). P03 follow-up review: remains open; an invoice moved to another customer after a payment belongs here (sections 4 and 6). Not independently reproduced.
+- **Independent reviewer status:** Found by us in P03. P03 review: no approved policy for immutable financial reversals, High, P04 to P08 (section 12); cancelling and deleting are not an immutable reversal (section 6). P03 follow-up review: remains open; an invoice moved to another customer after a payment belongs here (sections 4 and 6). P04 review: remains open: immutable reversal policy, credit notes, customer changed after a payment (section 5). Not independently reproduced.
 
 ### GAP-082: Entries in a filed VAT period or an old month can still change
 
@@ -1589,7 +1593,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P08
 - **Status:** Open
 - **Closure evidence:** Part done after the P03 review: the finance check names itself a provisional analytical view, and Profit and loss, Partners and VAT show a note for a period that has ended. Test `An_old_date_is_worked_out_from_today_and_says_so` (several lines, part of the work finished, both approvals, a later rejection, an old cutoff, nothing counted twice, date and amount of the entry unchanged); browser check `ui_check_p04b.cjs`. A deleted entry disappears from the old date without a line in the list of later changes; it is in the audit log only. A lock, a stored closing and a rule for later rejections wait for finance (PB-Q13, PB-Q20).
-- **Independent reviewer status:** Found by us in P03. P03 review: reconstruction from present values and effect of later rejections on earlier periods, both High, P04 to P08 (section 12). P03 follow-up review: remains open; the labels are appropriate for now, but tested provisional behaviour is not historical correctness (section 5). Not independently reproduced.
+- **Independent reviewer status:** Found by us in P03. P03 review: reconstruction from present values and effect of later rejections on earlier periods, both High, P04 to P08 (section 12). P03 follow-up review: remains open; the labels are appropriate for now, but tested provisional behaviour is not historical correctness (section 5). P04 review: remains open: integrity of earlier periods (section 5). Not independently reproduced.
 
 ### GAP-083: The bills that a payment covers could not be changed
 
@@ -1640,7 +1644,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P08
 - **Status:** Open
 - **Closure evidence:** Prepared after the P03 review: `P03_FINANCE_CASES_EXPLAINED.md` explains every case in words, with amounts, expected and actual result, difference, rule, who decides and the state of the approval. Nobody has signed it.
-- **Independent reviewer status:** Found by us in P03. P03 review: signature of finance pending (section 11). The matrix must be readable without the source (section 7). P03 follow-up review: remains open, all scenarios unsigned (section 6). Not independently reproduced.
+- **Independent reviewer status:** Found by us in P03. P03 review: signature of finance pending (section 11). The matrix must be readable without the source (section 7). P03 follow-up review: remains open, all scenarios unsigned (section 6). P04 review: remains open, finance has not signed (section 14). Not independently reproduced.
 
 ### GAP-094: Rule answers showed more than a role needs
 
@@ -1776,7 +1780,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P11
 - **Status:** Open
 - **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+- **Independent reviewer status:** Found by us in P04. P04 review: retain: functional pass, productivity BLOCKED; the times are machine measurements with different input methods (section 6). Not independently reproduced.
 
 ### GAP-089: Work items show the first 500 only
 
@@ -1810,7 +1814,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P10
 - **Status:** Open
 - **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+- **Independent reviewer status:** Found by us in P04. P04 review: retain, no policy may be invented (section 8). Not independently reproduced.
 
 ### GAP-091: Packages have no steps with dates or responsible people
 
@@ -1827,7 +1831,7 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Target phase:** P10
 - **Status:** Open
 - **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us in P04. Not reviewed yet.
+- **Independent reviewer status:** Found by us in P04. P04 review: retain, no policy may be invented (section 8). Not independently reproduced.
 
 ### GAP-092: The customer type "advance" is only a label
 
@@ -1896,3 +1900,37 @@ Still open or deferred: 0 Critical, 10 High, 22 Medium, 9 Low. These numbers are
 - **Status:** Resolved
 - **Closure evidence:** All tests pass on 2027-01-01. The suite was also run on a copy whose app clock was moved 30, 58 and 90 days ahead. The corrected tests passed. Four other tests failed there because of the method: three compare with the real saving time, which was not moved, and one needs the web folder, which was not in the copy. Independent verification: PENDING.
 - **Independent reviewer status:** Found by us after the P03 follow-up review. Not reviewed yet.
+
+### GAP-101: Going back to the database before P04 loses data
+
+- **Originating phase:** P04
+- **Category:** Database and performance
+- **Description:** The downgrade of the migration `SalesControls` removes the saved batches and the earlier versions of invoices, and turns closed quotations into cancelled ones. It is not a lossless way back. GAP-020 and GAP-045 are about backups and do not cover this.
+- **Evidence:** P04 review, section 11; README of the app, section 16; migration `SalesControls`
+- **Commit:** Since the P04 commit. Git tree 22e4fb29b80a16499dc6d9a685f84769eea791f0 has the same migration.
+- **Severity:** High
+- **Business and technical impact:** After real use, a downgrade would destroy evidence of who entered and changed what.
+- **Provisional decision:** Going back means restoring the backup that was made before the upgrade. The downgrade is only for test databases.
+- **Proposed correction:** Write and practise a recovery plan: backup, restore into a second database, compare, and what happens with work entered after the upgrade.
+- **Owner:** Development, customer IT
+- **Target phase:** P12
+- **Status:** Open
+- **Closure evidence:** None yet. No recovery was practised on real data.
+- **Independent reviewer status:** P04 review: recovery limitation, High, target P12 (section 11). Not independently reproduced.
+
+### GAP-102: Approving payroll, leave and a service rule does not say which version was seen
+
+- **Originating phase:** P04
+- **Category:** Security and tenant isolation
+- **Description:** These three approvals send no version. Somebody could change a payroll draft, a leave request or a draft rule between looking and approving. Entries, invoices, adjustments and settings are protected.
+- **Evidence:** Found by us while answering the P04 review: `HrEndpoints`, `RuleService`
+- **Commit:** Git tree 22e4fb29b80a16499dc6d9a685f84769eea791f0
+- **Severity:** Medium
+- **Business and technical impact:** An approval could cover figures that the approver did not see.
+- **Provisional decision:** Not changed now: these screens are outside the bounded correction that was asked for. The owner or manager looks again after approving.
+- **Proposed correction:** Give these three the same mandatory version as the entries, with the same tests.
+- **Owner:** Development
+- **Target phase:** P09
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us after the P04 review. Not reviewed yet.

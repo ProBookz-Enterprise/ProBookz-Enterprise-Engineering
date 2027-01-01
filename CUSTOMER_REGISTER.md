@@ -1,6 +1,6 @@
 # Customer Register
 
-**Updated after the review of the P03 follow-up (2027-01-01): assumption A54 is new. The reviewer gave no finance approval, and every question stays open.** Before that, after the P03 review: section 0d and assumptions A51 to A53. P04 before that: P04 changes: section 0c is new (provisional decisions on entry, approvals and credit), the role table has new lines, assumptions A36 to A44 come from P04 (A45 to A50 from P03), section 3a lists what is missing for P04, section 8 is up to date, and section 9c says what users will notice. The P02 review is answered in P03 (`P02_REVIEW_RESPONSE.md`), and P04 is built on the corrected P03. No customer answer was received.
+**Updated after the independent P04 review (2027-01-01): section 0e, section 9e, DATA-02 and assumptions A55 to A58 are new. The workflow is provisional and not approved by the customer.** Before that, after the review of the P03 follow-up: **assumption A54 is new. The reviewer gave no finance approval, and every question stays open.** Before that, after the P03 review: section 0d and assumptions A51 to A53. P04 before that: P04 changes: section 0c is new (provisional decisions on entry, approvals and credit), the role table has new lines, assumptions A36 to A44 come from P04 (A45 to A50 from P03), section 3a lists what is missing for P04, section 8 is up to date, and section 9c says what users will notice. The P02 review is answered in P03 (`P02_REVIEW_RESPONSE.md`), and P04 is built on the corrected P03. No customer answer was received.
 
 This is the Customer Feedback and Clarification Register. Every item is **OPEN**. Nobody has approved an answer. A provisional decision is ours; it lets the work continue and can be changed.
 
@@ -114,6 +114,24 @@ The reviewer accepted P03 as bounded engineering work. **This is not a financial
 
 Documents, hub, banking and VAT also need the Full plan.
 
+## 0e. After the independent P04 review
+
+The reviewer accepted P04 as bounded engineering work. **Operations and finance have not accepted it.** These answers are needed. Nothing below was decided by us.
+
+| ID | Answer requested | Who | What the app does until then | Gaps | Resolve in |
+| --- | --- | --- | --- | --- | --- |
+| PB-Q17 | Must the two approvals come from two different people? | Customer owner | A setting, off | GAP-021 | P08 |
+| PB-Q17 | Who may approve, reject, reopen, delete and switch approvals off? | Customer owner | As in section 0c; only the owner or CFO switches | GAP-012 | P08 |
+| PB-Q17 | What about entries saved or changed while approvals were off? | Customer owner, finance | They count, without the name of an approver | GAP-012 | P08 |
+| PB-Q19 | From which percent of the limit does the app warn? Is exactly on the limit allowed? | Finance | 100 percent at the start; exactly on the limit is allowed | GAP-018 | P05 |
+| PB-Q19 | Does a waiting entry use the limit? | Finance | Yes, as soon as it is saved | GAP-018 | P05 |
+| PB-Q19 | The limit is lowered, or the customer is put on hold, after an entry was saved. Must the approval stop? | Finance, customer owner | No. The entry was checked when it was saved | GAP-018 | P05 |
+| PB-Q19 | What does a hold stop, and who may pass a limit or a hold? | Customer owner | As in section 0c | GAP-018 | P05 |
+| PB-Q20 | How is a final amount taken back: reversal entry, credit note, or cancelling? | Finance | Cancelling and rejecting, with reason and log | GAP-081, 082 | P08 |
+| PB-Q15 | Until when is a quotation valid? | Customer owner | The date is shown, not checked | GAP-090 | P10 |
+| PB-Q61 | Should a package in Bulk entry add all its steps? | Operations | It is one line, with a warning | GAP-091 | P10 |
+| PRINT-01 | Is the printed invoice with 60 lines right? | Customer owner | Our own layout | GAP-047 | P08 |
+
 ## 1. Scope choices (ST-01)
 
 The proposal in Set 01 is to keep all five in the first release. The customer decides.
@@ -154,6 +172,7 @@ The proposal in Set 01 is to keep all five in the first release. The customer de
 | DATA-01 | Real, anonymised examples: about 20 entries, 5 invoices, the VAT return of one quarter, and the balances of 3 customers and 2 agents on one day | Customer and finance | The validation workbook and 35 made-up cases | Signed acceptance of the money rules (GAP-085) | OPEN |
 | ST-02 | Pictures of the old screens that may be shown (Quick entry, Bulk entry, data pool, quotation) | Customer owner | Our own design | The comparison of the screens (GAP-047) | OPEN |
 | ST-03 | A target for the time of each job, and a person who does each job three times in the old and the new way | Operations | A scripted browser, three trials each | Acceptance of the productivity (GAP-088) | OPEN |
+| DATA-02 | Data that looks like a normal week: number of customers, rows in one bulk entry, typical services and mistakes | Operations | Made-up rows, up to 200 in one file | The comparison of speed and the demonstration (GAP-088) | OPEN |
 | WITNESS-04 | Names of the operations manager and the finance reviewer who look at the P04 demonstration | Customer owner | Our own checks for each role | Signed acceptance of P04 | OPEN |
 | SIGN-01 | Yes or No for each case in `P03_FINANCE_CASES.xlsx`, with name and date | Finance | Our own second calculation | Same | OPEN |
 
@@ -286,6 +305,10 @@ These 50 questions are also OPEN. The full wording is in Set 04, file `Customer_
 | A52 | An issued invoice that goes back to an earlier customer shows the name, TRN and address of that time. | GAP-068 | Finance | OPEN |
 | A53 | A payment stays with the customer who paid when the invoice goes to another customer. | GAP-081 | Finance | OPEN |
 | A54 | If it is not known for which role an old answer was stored, nobody gets it again, and the person looks in the list. | GAP-027 | Development | OPEN |
+| A55 | The credit limit is checked when an entry is saved or grows, not again at its approval. | PB-Q19 | Finance | OPEN |
+| A56 | An approved entry that is changed while approvals are off keeps counting, without the names of the approvers. | PB-Q17 | Customer owner | OPEN |
+| A57 | A bulk row with one filled field must be completed or removed. A job needs at least a service or an amount. | GAP-003 | Operations | OPEN |
+| A58 | If a file has a date column and the cell is empty, the person enters the date. The app does not take today. | GAP-003 | Operations | OPEN |
 | A9 | VAT is calculated on the service charge after discount, not on the government fee. Seen in the test: 50 gives 2.50. | VAT checks | Finance | OPEN |
 
 ## 7. Basic and Full plans in the app now
@@ -372,6 +395,14 @@ Useful for training. No customer feedback on it was received yet.
 
 - Profit and loss, Partners and VAT show a note for a period that has ended: a provisional view, worked out from the entries as they are today.
 - An invoice that goes back to its first customer shows the details of the first issue again.
+- No amount, balance or report changes, and the database does not change.
+
+## 9e. What users will notice after the P04 review
+
+- Bulk entry: a row with only a customer or only a date is not skipped any more. It must be completed or removed.
+- Bulk entry: a row without a service and without an amount can't be saved. A file row without a date asks for the date.
+- If somebody else changed an entry, invoice or adjustment meanwhile, approving, rejecting, deleting or cancelling asks to load the page again.
+- After the update everybody reloads the open pages once.
 - No amount, balance or report changes, and the database does not change.
 
 ## 10. Evidence notes from the manual test

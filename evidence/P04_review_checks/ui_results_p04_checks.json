@@ -1,0 +1,594 @@
+[
+ {
+  "area": "quick entry and work",
+  "check": "a discount above the charge is refused before saving (GAP-010)",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk keyboard",
+  "check": "Enter goes to the same column of the next row",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk keyboard",
+  "check": "Ctrl+D copies the cell above",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk keyboard",
+  "check": "arrows move and never change an amount",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quick entry and work",
+  "check": "work items show the days left",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "the template has the column names and one example",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "staff see no approve, reject, delete or history",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk keyboard",
+  "check": "two rows typed and saved without the mouse",
+  "result": "PASS",
+  "observed": "2 rows saved (BAT-00001)."
+ },
+ {
+  "area": "invoice",
+  "check": "a changed invoice says Revision 1",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quotation",
+  "check": "government fee and service are separate, with the employee and both dates",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "invoice",
+  "check": "the version before is still there, with its amounts, who and why",
+  "result": "PASS",
+  "observed": "This is revision 0. It was replaced on 1 Jan 2027, 05:27 by Paper Owner. Reason: Price agreed"
+ },
+ {
+  "area": "quotation",
+  "check": "a quotation posts nothing",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "bulk entry: price 100 and discount 10 come from the rule",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk keyboard",
+  "check": "typed rows are still there after looking at another page",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quick entry and work",
+  "check": "filters: expired, soon, none",
+  "result": "PASS",
+  "observed": [
+   "Expired",
+   "Soon",
+   "No date"
+  ]
+ },
+ {
+  "area": "quick entry and work",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "invoice",
+  "check": "a rejected line stays, struck through, and is not charged",
+  "result": "PASS",
+  "observed": "Customer pays us176.00Paid0.00Balance due176.0"
+ },
+ {
+  "area": "bulk keyboard",
+  "check": "clearing says how many rows are not saved",
+  "result": "PASS",
+  "observed": "Clear all"
+ },
+ {
+  "area": "bulk keyboard",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "200 rows are read from the file",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "rules",
+  "check": "bulk entry: staff can't save another price, and the row says why",
+  "result": "PASS",
+  "observed": "The rule says service charge 100.00, not 60.00. Ask the owner, a manager or the CFO if this job is different."
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "names and amounts that are not clear are shown, not dropped",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "phone 390 px",
+  "check": "no page is wider than the phone",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "phone 390 px",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "data pool",
+  "check": "3 months, 12 months, all",
+  "result": "PASS",
+  "observed": [
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "area": "data pool",
+  "check": "newest first",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "data pool",
+  "check": "the day it was entered is shown next to the job date",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "data pool",
+  "check": "the VAT box follows the new price",
+  "result": "PASS",
+  "observed": "10"
+ },
+ {
+  "area": "quotation",
+  "check": "not accepted: closed with the reason, number kept",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "invoice",
+  "check": "60 lines print on several A4 pages",
+  "result": "PASS",
+  "observed": "3 pages"
+ },
+ {
+  "area": "rules",
+  "check": "bulk entry: with the price of the rule it is saved",
+  "result": "PASS",
+  "observed": "1 row saved (BAT-00001)."
+ },
+ {
+  "area": "rules",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "the check counts every row and saves nothing",
+  "result": "PASS",
+  "observed": "200 rows checked: 184 good, 14 with a problem, 2 saved before or twice in the list. The good rows come to 248,492.00. Save the 184 good rows, keep the others here"
+ },
+ {
+  "area": "approvals",
+  "check": "100 rows a page, the sums are for all",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quotation",
+  "check": "closed quotations can be found",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quotation",
+  "check": "the quotation list can be exported",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "data pool",
+  "check": "saved with the new VAT",
+  "result": "PASS",
+  "observed": 10
+ },
+ {
+  "area": "invoice",
+  "check": "cancel asks for a reason and shows it",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "invoice",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "Save all saves nothing while rows have a problem",
+  "result": "PASS",
+  "observed": "16 rows need a look. Nothing was saved."
+ },
+ {
+  "area": "approvals",
+  "check": "the choice stays on other pages",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quotation",
+  "check": "another VAT rate: the new total is asked first, no saves nothing",
+  "result": "PASS",
+  "observed": [
+   "The total is not the same any more",
+   "QUO-00001 says 510.00 with 5% VAT. With today's rate of 10% the invoice would be 520.00. Confirm the new total, or edit the quotation first."
+  ]
+ },
+ {
+  "area": "data pool",
+  "check": "delete needs a reason and works",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "data pool",
+  "check": "the export has the same rows as the filter",
+  "result": "PASS",
+  "observed": 4
+ },
+ {
+  "area": "data pool",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quotation",
+  "check": "yes makes one invoice with the new total; employee and dates go with it",
+  "result": "PASS",
+  "observed": 20
+ },
+ {
+  "area": "approvals",
+  "check": "the manager sees number and amount before deciding",
+  "result": "PASS",
+  "observed": [
+   "Approve 101 entries?",
+   "101 entries, customer total 10,300.00."
+  ]
+ },
+ {
+  "area": "quotation",
+  "check": "a converted quotation can't be converted or cancelled",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "quotation",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "a manager can't give the final approval",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "the good rows are saved, the others stay",
+  "result": "PASS",
+  "observed": "184 rows saved (BAT-00002). 16 are still here: correct them and save again."
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "each row that stays says why",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "a job saved before is named",
+  "result": "PASS",
+  "observed": "This job is already saved as BILL-00001.\nThis is another job, save it too"
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "corrected rows are saved and the work goes on",
+  "result": "PASS",
+  "observed": "15 rows saved (BAT-00003)."
+ },
+ {
+  "area": "approvals",
+  "check": "all found: exactly the waiting ones",
+  "result": "PASS",
+  "observed": {
+   "manager_approved": 231
+  }
+ },
+ {
+  "area": "rules",
+  "check": "data pool: another price needs a reason first",
+  "result": "PASS",
+  "observed": "By rule: Visa."
+ },
+ {
+  "area": "rules",
+  "check": "data pool: a manager saves it with a reason",
+  "result": "PASS",
+  "observed": 130
+ },
+ {
+  "area": "rules",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "the same file again: no row is good",
+  "result": "PASS",
+  "observed": "200 rows checked: 0 good, 14 with a problem, 186 saved before or twice in the list. The good rows come to 0.00."
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "the list shows file, rows sent, saved and refused",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "a row that changed meanwhile stops the whole decision",
+  "result": "PASS",
+  "observed": "Someone else changed this record. Reload and try again."
+ },
+ {
+  "area": "approvals",
+  "check": "a change after the first approval cancels that approval",
+  "result": "PASS",
+  "observed": {
+   "manager_approved": 230,
+   "pending": 1
+  }
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "the original file can be downloaded unchanged",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "credit",
+  "check": "states at 750, 850, 1000 and 1001 of a limit of 1000 (warning from 80%)",
+  "result": "PASS",
+  "observed": [
+   "",
+   "near",
+   "limit",
+   "blocked"
+  ]
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "the result file has every row with its result",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "credit",
+  "check": "staff can't pass the limit",
+  "result": "PASS",
+  "observed": "Limit LLC will owe 1,001.00, over the credit limit of 1,000.00. Saving is blocked — raise the credit limit or take payment first."
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "archiving asks for a reason and changes no money",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "archived batches can be found again",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "the final approval names 230 entries",
+  "result": "PASS",
+  "observed": {
+   "cfo_approved": 230,
+   "pending": 1
+  }
+ },
+ {
+  "area": "approvals",
+  "check": "a manager can't change a locked entry",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "locked for the CFO too, only Reopen or Reject",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "without a reason the button stays off",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "reopened: both approvals are needed again",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "a block copied from Excel fills the cells",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "an Excel file is refused with a way to go on",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "a rejected entry shows its reason",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "an unknown column stops the import",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "a loss is asked before saving; no is no",
+  "result": "PASS",
+  "observed": [
+   "1 job loses money",
+   "Row 1: Pasted A: There is a commission or agent fee, but no agent. This job loses 50.00.",
+   "Save anyway"
+  ]
+ },
+ {
+  "area": "bulk 200 rows",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "the history names every step with person and reason",
+  "result": "PASS",
+  "observed": []
+ },
+ {
+  "area": "credit",
+  "check": "a manager can, with a reason",
+  "result": "PASS",
+  "observed": [
+   "Credit limit",
+   "Limit LLC will owe 1,001.00, over the credit limit of 1,000.00. Saving is blocked — raise the credit limit or take payment first."
+  ]
+ },
+ {
+  "area": "approvals",
+  "check": "a locked invoice has no Edit, but Reopen for the CFO",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "after reopening it can be edited",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "approvals",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "credit",
+  "check": "a hold is only for the owner or CFO",
+  "result": "PASS",
+  "observed": "Hold LLC is on hold: Old debt. Saving is blocked."
+ },
+ {
+  "area": "credit",
+  "check": "the owner can, with a reason",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "credit",
+  "check": "bulk entry asks once for all rows of the customer",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "credit",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "credit",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ },
+ {
+  "area": "credit",
+  "check": "no unexpected errors in the browser",
+  "result": "PASS",
+  "observed": ""
+ }
+]

@@ -1,0 +1,186 @@
+  Determining projects to restore...
+  Restored <app repo>/api/src/ProBookz.Domain/ProBookz.Domain.csproj (in 95 ms).
+  Restored <app repo>/api/src/ProBookz.Application/ProBookz.Application.csproj (in 20 ms).
+  Restored <app repo>/api/tests/ProBookz.Tests/ProBookz.Tests.csproj (in 1.02 sec).
+  Restored <app repo>/api/src/ProBookz.Infrastructure/ProBookz.Infrastructure.csproj (in 1.04 sec).
+  Restored <app repo>/api/src/ProBookz.Api/ProBookz.Api.csproj (in 1.04 sec).
+  ProBookz.Domain -> <app repo>/api/src/ProBookz.Domain/bin/Release/net10.0/ProBookz.Domain.dll
+  ProBookz.Application -> <app repo>/api/src/ProBookz.Application/bin/Release/net10.0/ProBookz.Application.dll
+  ProBookz.Infrastructure -> <app repo>/api/src/ProBookz.Infrastructure/bin/Release/net10.0/ProBookz.Infrastructure.dll
+  ProBookz.Api -> <app repo>/api/src/ProBookz.Api/bin/Release/net10.0/ProBookz.Api.dll
+  ProBookz.Tests -> <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll
+Test run for <app repo>/api/tests/ProBookz.Tests/bin/Release/net10.0/ProBookz.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:06.59]     ProBookz.Tests.ReviewP04Tests.Switching_approvals_off_and_on_never_leaves_a_name_under_changed_figures [FAIL]
+[xUnit.net 00:00:06.92]     ProBookz.Tests.ReviewP04Tests.Cancelling_an_invoice_and_deciding_an_adjustment_need_the_version_too [FAIL]
+[xUnit.net 00:00:07.03]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "customerId", dayAndCustomer: False) [FAIL]
+[xUnit.net 00:00:07.22]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "staffId", dayAndCustomer: False) [FAIL]
+[xUnit.net 00:00:07.33]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "agentId", dayAndCustomer: False) [FAIL]
+[xUnit.net 00:00:07.42]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "applicationNo", dayAndCustomer: True) [FAIL]
+[xUnit.net 00:00:07.51]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "customerId", dayAndCustomer: True) [FAIL]
+  Failed ProBookz.Tests.ReviewP04Tests.Switching_approvals_off_and_on_never_leaves_a_name_under_changed_figures [538 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+           ↓ (pos 0)
+Expected: ["cfo_approved 0", "cfo_approved 4", "pending 0"]
+Actual:   ["cfo_approved 4", "cfo_approved 4", "manager_approved 2"]
+           ↑ (pos 0)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.Switching_approvals_off_and_on_never_leaves_a_name_under_changed_figures() in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 240
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.Cancelling_an_invoice_and_deciding_an_adjustment_need_the_version_too [332 ms]
+  Error Message:
+   POST /invoices/03bc8b4e-a06f-4de4-b629-87a77a4b42d1/void answered 204: 
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.Refused(Client c, String method, String path, Object body, String because, Int32 status) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 26
+   at ProBookz.Tests.ReviewP04Tests.Cancelling_an_invoice_and_deciding_an_adjustment_need_the_version_too() in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 164
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "customerId", dayAndCustomer: False) [114 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "staffId", dayAndCustomer: False) [185 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "agentId", dayAndCustomer: False) [115 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "applicationNo", dayAndCustomer: True) [86 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "3 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "customerId", dayAndCustomer: True) [87 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.60]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "beneficiaryId", dayAndCustomer: False) [FAIL]
+[xUnit.net 00:00:07.90]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "date", dayAndCustomer: False) [FAIL]
+[xUnit.net 00:00:08.00]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "cashBookId", dayAndCustomer: False) [FAIL]
+[xUnit.net 00:00:08.08]     ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "given", dayAndCustomer: False) [FAIL]
+[xUnit.net 00:00:08.49]     ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "reject") [FAIL]
+[xUnit.net 00:00:08.82]     ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "restore") [FAIL]
+[xUnit.net 00:00:09.04]     ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "reopen") [FAIL]
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "beneficiaryId", dayAndCustomer: False) [87 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "date", dayAndCustomer: False) [85 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "cashBookId", dayAndCustomer: False) [98 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(field: "given", dayAndCustomer: False) [84 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                                  ↓ (pos 1)
+Expected: <generated>                                    ["1 ok", "3 error", "4 ok"]
+Actual:   IEnumerableSelectIterator<JsonElement, string> ["1 ok", "4 ok"]
+                                                                  ↑ (pos 1)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_bulk_row_with_one_field_comes_back_with_its_problem(String field, Boolean dayAndCustomer) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 276
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "reject") [243 ms]
+  Error Message:
+   POST /records/ca5a2cf7-95d1-40c7-8cb4-17a3462cc064/reject without a version answered 200: (the entry)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(String step) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 70
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "restore") [329 ms]
+  Error Message:
+   POST /records/4fc5dd0e-14c3-47fe-ac54-9b1ce23fac07/restore without a version answered 200: (the entry)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(String step) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 70
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "reopen") [220 ms]
+  Error Message:
+   POST /records/75fe56d4-9d88-4ba6-b224-b3d24459453b/reopen without a version answered 200: (the entry)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(String step) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 70
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:09.25]     ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "delete") [FAIL]
+[xUnit.net 00:00:09.44]     ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "approve") [FAIL]
+  Failed ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "delete") [209 ms]
+  Error Message:
+   DELETE /records/d00a3fa2-11ea-417c-8e5a-586f9b393b8e without a version answered 204: 
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(String step) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 70
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(step: "approve") [184 ms]
+  Error Message:
+   POST /records/f3c834ef-2876-4459-87aa-f7162855f93d/approve without a version answered 200: (the entry)
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.One_entry_is_never_decided_without_or_with_an_old_version(String step) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 70
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:11.62]     ProBookz.Tests.ReviewP04Tests.One_wrong_row_refuses_the_whole_batch_and_leaves_no_trace [FAIL]
+[xUnit.net 00:00:11.79]     ProBookz.Tests.ReviewP04Tests.A_second_click_without_reading_again_never_gives_the_final_approval [FAIL]
+  Failed ProBookz.Tests.ReviewP04Tests.One_wrong_row_refuses_the_whole_batch_and_leaves_no_trace [328 ms]
+  Error Message:
+   POST /records/review answered 400: {"error":"Send the version of every entry, so that nothing is decided that nobody saw."}
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.Refused(Client c, String method, String path, Object body, String because, Int32 status) in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 26
+   at ProBookz.Tests.ReviewP04Tests.One_wrong_row_refuses_the_whole_batch_and_leaves_no_trace() in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 108
+--- End of stack trace from previous location ---
+  Failed ProBookz.Tests.ReviewP04Tests.A_second_click_without_reading_again_never_gives_the_final_approval [167 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 400
+Actual:   200
+  Stack Trace:
+     at ProBookz.Tests.ReviewP04Tests.A_second_click_without_reading_again_never_gives_the_final_approval() in <app repo>/api/tests/ProBookz.Tests/ReviewP04Tests.cs:line 93
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    18, Passed:     6, Skipped:     0, Total:    24, Duration: 10 s - ProBookz.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
