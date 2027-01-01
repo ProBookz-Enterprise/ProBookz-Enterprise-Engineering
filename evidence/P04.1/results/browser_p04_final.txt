@@ -1,0 +1,94 @@
+PASS [bulk 200 rows] the template has the column names and one example 
+PASS [quick entry and work] a discount above the charge is refused before saving (GAP-010) 
+PASS [approvals] staff see no approve, reject, delete or history 
+PASS [invoice] a changed invoice says Revision 1 
+PASS [quick entry and work] work items show the days left 
+PASS [approvals] no unexpected errors in the browser 
+PASS [quotation] government fee and service are separate, with the employee and both dates 
+PASS [quotation] a quotation posts nothing 
+PASS [rules] bulk entry: price 100 and discount 10 come from the rule 
+PASS [invoice] the version before is still there, with its amounts, who and why -> "This is revision 0. It was replaced on 1 Jan 2027, 11:54 by Paper Owner. Reason: Price agreed"
+PASS [bulk keyboard] Enter goes to the same column of the next row 
+PASS [bulk keyboard] Ctrl+D copies the cell above 
+PASS [bulk keyboard] arrows move and never change an amount 
+PASS [bulk 200 rows] 200 rows are read from the file 
+PASS [bulk 200 rows] names and amounts that are not clear are shown, not dropped 
+PASS [rules] bulk entry: staff can't save another price, and the row says why -> "The rule says service charge 100.00, not 60.00. Ask the owner, a manager or the CFO if this job is different."
+PASS [invoice] a rejected line stays, struck through, and is not charged -> "Customer pays us176.00Paid0.00Balance due176.0"
+PASS [data pool] 3 months, 12 months, all -> [2,3,4]
+PASS [data pool] newest first 
+PASS [data pool] the day it was entered is shown next to the job date 
+PASS [data pool] the VAT box follows the new price -> "10"
+PASS [phone 390 px] no page is wider than the phone -> []
+PASS [phone 390 px] no unexpected errors in the browser 
+PASS [quotation] not accepted: closed with the reason, number kept 
+PASS [bulk keyboard] two rows typed and saved without the mouse -> "2 rows saved (BAT-00001)."
+PASS [rules] bulk entry: with the price of the rule it is saved -> "1 row saved (BAT-00001)."
+PASS [rules] no unexpected errors in the browser 
+PASS [quick entry and work] filters: expired, soon, none -> ["Expired","Soon","No date"]
+PASS [quick entry and work] no unexpected errors in the browser 
+PASS [invoice] 60 lines print on several A4 pages -> "4 pages"
+PASS [quotation] closed quotations can be found 
+PASS [quotation] the quotation list can be exported 
+PASS [data pool] saved with the new VAT -> 10
+PASS [bulk 200 rows] the check counts every row and saves nothing -> "200 rows checked: 184 good, 14 with a problem, 2 saved before or twice in the list. The good rows come to 248,492.00. Save the 184 good rows, keep the others here"
+PASS [bulk keyboard] typed rows are still there after looking at another page 
+PASS [bulk keyboard] clearing says how many rows are not saved -> "Clear all"
+PASS [bulk keyboard] no unexpected errors in the browser 
+PASS [approvals] 100 rows a page, the sums are for all 
+PASS [invoice] cancel asks for a reason and shows it 
+PASS [invoice] no unexpected errors in the browser 
+PASS [bulk 200 rows] Save all saves nothing while rows have a problem -> "16 rows need a look. Nothing was saved."
+PASS [quotation] another VAT rate: the new total is asked first, no saves nothing -> ["The total is not the same any more","QUO-00001 says 510.00 with 5% VAT. With today's rate of 10% the invoice would be 520.00. Confirm the new total, or edit the quotation first."]
+PASS [data pool] delete needs a reason and works 
+PASS [data pool] the export has the same rows as the filter -> 4
+PASS [data pool] no unexpected errors in the browser 
+PASS [quotation] yes makes one invoice with the new total; employee and dates go with it -> 20
+PASS [bulk 200 rows] the good rows are saved, the others stay -> "184 rows saved (BAT-00002). 16 are still here: correct them and save again."
+PASS [approvals] the choice stays on other pages 
+PASS [bulk 200 rows] each row that stays says why 
+PASS [bulk 200 rows] a job saved before is named -> "This job is already saved as BILL-00001.\nThis is another job, save it too"
+PASS [quotation] a converted quotation can't be converted or cancelled 
+PASS [quotation] no unexpected errors in the browser 
+PASS [approvals] the manager sees number and amount before deciding -> ["Approve 101 entries?","101 entries, customer total 10,300.00."]
+PASS [approvals] a manager can't give the final approval 
+PASS [bulk 200 rows] corrected rows are saved and the work goes on -> "15 rows saved (BAT-00003)."
+PASS [approvals] all found: exactly the waiting ones -> {"manager_approved":231}
+PASS [rules] data pool: another price needs a reason first -> "By rule: Visa."
+PASS [bulk 200 rows] the same file again: no row is good -> "200 rows checked: 0 good, 14 with a problem, 186 saved before or twice in the list. The good rows come to 0.00."
+PASS [rules] data pool: a manager saves it with a reason -> 130
+PASS [rules] no unexpected errors in the browser 
+PASS [bulk 200 rows] the list shows file, rows sent, saved and refused 
+PASS [bulk 200 rows] the original file can be downloaded unchanged 
+PASS [bulk 200 rows] the result file has every row with its result 
+PASS [bulk 200 rows] archiving asks for a reason and changes no money 
+PASS [bulk 200 rows] archived batches can be found again 
+PASS [bulk 200 rows] no unexpected errors in the browser 
+PASS [approvals] a row that changed meanwhile stops the whole decision -> "Someone else changed this record. Reload and try again."
+PASS [approvals] a change after the first approval cancels that approval -> {"manager_approved":230,"pending":1}
+PASS [credit] states at 750, 850, 1000 and 1001 of a limit of 1000 (warning from 80%) -> ["","near","limit","blocked"]
+PASS [credit] staff can't pass the limit -> "Limit LLC will owe 1,001.00, over the credit limit of 1,000.00. Saving is blocked — raise the credit limit or take payment first."
+PASS [approvals] the final approval names 230 entries -> {"cfo_approved":230,"pending":1}
+PASS [approvals] a manager can't change a locked entry 
+PASS [approvals] no unexpected errors in the browser 
+PASS [approvals] locked for the CFO too, only Reopen or Reject 
+PASS [approvals] without a reason the button stays off 
+PASS [bulk 200 rows] a block copied from Excel fills the cells 
+PASS [bulk 200 rows] an Excel file is refused with a way to go on 
+PASS [approvals] reopened: both approvals are needed again 
+PASS [bulk 200 rows] an unknown column stops the import 
+PASS [bulk 200 rows] a loss is asked before saving; no is no -> ["1 job loses money","Row 1: Pasted A: There is a commission or agent fee, but no agent. This job loses 50.00.","Save anyway"]
+PASS [bulk 200 rows] no unexpected errors in the browser 
+PASS [approvals] a rejected entry shows its reason 
+PASS [approvals] the history names every step with person and reason -> []
+PASS [approvals] a locked invoice has no Edit, but Reopen for the CFO 
+PASS [credit] a manager can, with a reason -> ["Credit limit","Limit LLC will owe 1,001.00, over the credit limit of 1,000.00. Saving is blocked — raise the credit limit or take payment first."]
+PASS [approvals] after reopening it can be edited 
+PASS [approvals] no unexpected errors in the browser 
+PASS [credit] a hold is only for the owner or CFO -> "Hold LLC is on hold: Old debt. Saving is blocked."
+PASS [credit] the owner can, with a reason 
+PASS [credit] bulk entry asks once for all rows of the customer 
+PASS [credit] no unexpected errors in the browser 
+PASS [credit] no unexpected errors in the browser 
+PASS [credit] no unexpected errors in the browser 
+93 of 93 passed

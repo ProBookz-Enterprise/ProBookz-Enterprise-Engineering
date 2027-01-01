@@ -1,0 +1,1522 @@
+diff --git a/README.md b/README.md
+index 8b3f898..2030118 100644
+--- a/README.md
++++ b/README.md
+@@ -308,3 +308,11 @@ Owner decision (same as probookz.net migration 042): when the agent pays the gov
+ - **Invoices** keep every earlier version. A rejected line stays on the document, struck through and not charged.
+ - **Data pool**: 100 rows a page, totals for all rows found, 3 months, 12 months and all, entry date and job date, history of each entry.
+ - **Not decided yet**: who approves, two people or one, credit thresholds and overrides (PB-Q14 to Q19, Q57, Q60, Q61). The above are provisional.
++
++## 17. P04.1 changes (screens only)
++
++- **Nothing to upgrade**: no change to the API, the database, calculations, roles or packages. Only the web app changed.
++- **Menu**: the dashboard and eight business groups. A group without a page for the role or plan is not shown. The same pages, rules and addresses as before; old links still work. Each page has one place, in `MENU` in `web/src/nav.ts`; a new page needs a line there.
++- **The role** next to the name is the role of the signed-in person in this business. It can't be switched.
++- **Colours, spacing and sizes** are variables at the top of `web/src/styles.css`. Use logical properties (`margin-inline-start`, not `margin-left`), so that right-to-left keeps working.
++- **Languages**: English only. Arabic waits for the customer's answer (PB-Q49); right-to-left was checked with the test language `?lang=x-rtl`.
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 58b2aab..bf02a4d 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -28,7 +28,8 @@ probookz-saas/
+     tests/ProBookz.Tests/        xUnit: ledger maths, access, business separation, row security
+   web/                           React app (Vite)
+     src/pages/                   screens, one file per area
+-    src/nav.ts, Palette.tsx      menu, page rules, search and New
++    src/nav.ts, Palette.tsx      menu (eight business groups), page rules, search and New
++    src/styles.css, icons.tsx    colours, spacing, tables, forms, print; the icons of the menu
+     src/i18n.ts, locales/        texts, numbers and dates
+     src/ui.tsx, lib.tsx, api.ts  tables, forms, hooks, API client
+   docs/
+diff --git a/web/src/App.tsx b/web/src/App.tsx
+index 3595832..9d436a0 100644
+--- a/web/src/App.tsx
++++ b/web/src/App.tsx
+@@ -3,9 +3,10 @@ import type { Session } from "./api";
+ import { t } from "./i18n";
+ import { AskHost } from "./ask";
+ import { Toasts, daysUntil, fmtDate, invalidateLookups, useAuth, useLookupsFailed, useRoute, type Route } from "./lib";
+-import { NEW_ITEMS, menuFor, ruleFor, type Rule } from "./nav";
++import { Icon } from "./icons";
++import { FOCUS, MENU, NEW_ITEMS, placeOf, ruleFor, type Group, type NavItem, type Rule } from "./nav";
+ import { Palette } from "./Palette";
+-import { Page } from "./ui";
++import { Page, initials } from "./ui";
+ import { AcceptInvite, Login, Register, ResetPassword } from "./pages/Auth";
+ import { Dashboard } from "./pages/Dashboard";
+ import { BulkEntry } from "./pages/Bulk";
+@@ -129,9 +130,13 @@ function Shell({ session, route }: { session: Session; route: Route }) {
+     return () => window.removeEventListener("keydown", onKey);
+   }, [biz]);
+   // after opening another page, the keyboard and screen reader continue at its start
+-  useEffect(() => { if (shownPath.current !== route.path) { shownPath.current = route.path; main.current?.focus(); } }, [route.path]);
++  useEffect(() => { if (shownPath.current !== route.path) { shownPath.current = route.path; main.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); } }, [route.path]);
+ 
+-  const here = "/" + route.parts.join("/") + (route.parts[0] === "invoices" && route.query.get("kind") === "quotation" ? "?kind=quotation" : "");
++  const place = placeOf(route.parts, route.query), on = place?.group.id;
++  // the group of the person's main work is open at the start; opening a page opens its group
++  const [groups, setGroups] = useState<Set<string>>(() => new Set(biz ? FOCUS[biz.role].open : []));
++  useEffect(() => { if (on) setGroups((g) => (g.has(on) ? g : new Set(g).add(on))); }, [on]);
++  const toggle = (id: string) => setGroups((g) => { const n = new Set(g); if (!n.delete(id)) n.add(id); return n; });
+   const rule = ruleFor(route.parts);
+   const own = route.parts[0] === "admin" || route.parts[0] === "account";
+   const content = own ? (route.parts[0] === "admin" && !session.user.isSuperAdmin ? null : screen(route)) : !biz ? <SuperAdmin /> : rule && !allows(rule) ? <NoAccess rule={rule} /> : screen(route);
+@@ -143,38 +148,32 @@ function Shell({ session, route }: { session: Session; route: Route }) {
+       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>{t("app.skip")}</a>
+       {open && <div className="shade" onClick={() => setOpen(false)} />}
+       <nav id="menu" aria-label={t("app.menu")} className={"side" + (open ? " open" : "")} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+-        <div className="brand">{t("app.name")}</div>
+-        {biz && <div className="biz">{biz.name} · {t(`plan.${biz.plan}`)}</div>}
+-        {biz && menuFor(biz.role).map(([grp, items]) => {
+-          const shown = items.filter(allows);
+-          if (!shown.length) return null;
+-          return (
+-            <div key={grp ?? ""}>
+-              {grp && <div className="grp">{t(grp)}</div>}
+-              {shown.map((i) => <a key={i.to} href={"#" + i.to} className={here === i.to ? "on" : ""} aria-current={here === i.to ? "page" : undefined}>{t(i.label)}</a>)}
+-            </div>
+-          );
+-        })}
+-        {session.user.isSuperAdmin && <><div className="grp">{t("nav.platform")}</div><a href="#/admin" className={here === "/admin" ? "on" : ""} aria-current={here === "/admin" ? "page" : undefined}>{t("nav.superAdmin")}</a></>}
++        <div className="brand"><span className="mark" aria-hidden="true">P.</span><div><strong>{t("app.name")}</strong><small>{t("app.edition")}</small></div></div>
++        <div className="side-in">
++          {biz && <div className="grp">{t("nav.workspace")}</div>}
++          {biz && MENU.map((g) => <MenuGroup key={g.id} g={g} items={g.items.filter(allows)} place={place} open={groups.has(g.id)} toggle={toggle} />)}
++          {session.user.isSuperAdmin && <><div className="grp">{t("nav.platform")}</div><a href="#/admin" className={"nav1" + (route.parts[0] === "admin" ? " on" : "")} aria-current={route.parts[0] === "admin" ? "page" : undefined}><Icon name="business" />{t("nav.superAdmin")}</a></>}
++        </div>
++        {biz && <div className="side-foot"><b>{biz.name}</b><span>{t("app.plan", { plan: t(`plan.${biz.plan}`) })}</span></div>}
+       </nav>
+       <div className="main">
+         <header className="top">
+-          <button className="btn2 sm menu-btn" aria-label={t("app.menu")} aria-controls="menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
+-          <div className="row">
++          <button className="btn2 menu-btn" aria-label={t("app.menu")} aria-controls="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="menu" /></button>
++          {biz && <span className="mono" aria-hidden="true">{initials(biz.name)}</span>}
++          <div className="company">
+             {session.businesses.length > 1
+               ? <select aria-label={t("app.business")} value={biz?.tenantId ?? ""} onChange={(e) => auth.switchTo(e.target.value)}>
+                   {!biz && <option value="">{t("app.choose")}</option>}
+                   {session.businesses.map((b) => <option key={b.tenantId} value={b.tenantId}>{b.name}</option>)}
+                 </select>
+-              : <b>{biz?.name}</b>}
+-            {biz && <span className="badge blue">{t(`role.${biz.role}`)}</span>}
+-          </div>
+-          <div className="row">
+-            {biz && <button className="btn2 sm" aria-haspopup="dialog" aria-keyshortcuts="Control+K" onClick={() => setPalette("search")}>{t("search.button")} <kbd>Ctrl K</kbd></button>}
+-            {newItems && <button className="btn sm" aria-haspopup="dialog" onClick={() => setPalette("new")}>+ {t("new.button")}</button>}
+-            <a className="muted small" href="#/account" title={t("app.account")}>{session.user.name}</a>
+-            <button className="btn2 sm" onClick={auth.signOut}>{t("app.signOut")}</button>
++              : <b title={biz?.name}>{biz?.name}</b>}
++            {biz && <small className="role-m">{t(`role.${biz.role}`)}</small>}
+           </div>
++          {biz && <button className="find" aria-haspopup="dialog" aria-keyshortcuts="Control+K" onClick={() => setPalette("search")}><Icon name="search" /><span>{t("search.button")}</span><kbd>Ctrl K</kbd></button>}
++          <span className="push" />
++          {newItems && <button className="btn" aria-haspopup="dialog" onClick={() => setPalette("new")}>+ {t("new.button")}</button>}
++          <a className="who" href="#/account" title={t("app.account")}><span className="mono round" aria-hidden="true">{initials(session.user.name)}</span><span className="who-text"><b>{session.user.name}</b>{biz && <small>{t(`role.${biz.role}`)}</small>}</span></a>
++          <button className="btn2 out" title={t("app.signOut")} onClick={auth.signOut}><Icon name="out" /><span>{t("app.signOut")}</span></button>
+         </header>
+         {trialLeft !== null && <div className="banner">{t("app.trial", { n: trialLeft, date: fmtDate(biz!.trialEndsOn) })}</div>}
+         {session.readOnly && <div className="banner">{t("app.readOnly", { reason: session.readOnly })}</div>}
+@@ -189,3 +188,19 @@ function Shell({ session, route }: { session: Session; route: Route }) {
+     </div>
+   );
+ }
++
++/** One of the business groups. A group without a page for this person is not drawn. */
++function MenuGroup({ g, items, place, open, toggle }: { g: Group; items: NavItem[]; place: ReturnType<typeof placeOf>; open: boolean; toggle: (id: string) => void }) {
++  if (!items.length) return null;
++  const link = (i: NavItem, className: string) => {
++    const here = place?.item === i;
++    return <a key={i.to} href={"#" + i.to} className={className + (here ? " on" : "")} aria-current={here ? (place.top ? "page" : "true") : undefined}>{!g.label && <Icon name={g.icon} />}{t(i.label)}</a>;
++  };
++  if (!g.label) return <>{items.map((i) => link(i, "nav1"))}<div className="grp">{t("nav.modules")}</div></>;
++  return (
++    <div>
++      <button type="button" className={"nav1" + (place?.group === g ? " in" : "")} aria-expanded={open} aria-controls={`menu-${g.id}`} onClick={() => toggle(g.id)}><Icon name={g.icon} /><span>{t(g.label)}</span><Icon name="chevron" className="chev" /></button>
++      <div id={`menu-${g.id}`} className="sub" hidden={!open}>{items.map((i) => link(i, "nav2"))}</div>
++    </div>
++  );
++}
+diff --git a/web/src/Palette.tsx b/web/src/Palette.tsx
+index 52df589..a8ee5c8 100644
+--- a/web/src/Palette.tsx
++++ b/web/src/Palette.tsx
+@@ -4,13 +4,13 @@ import { api, qs } from "./api";
+ import { t } from "./i18n";
+ import { go, useAuth } from "./lib";
+ import type { Key } from "./locales/en";
+-import { NEW_ITEMS, menuFor } from "./nav";
++import { MENU, NEW_ITEMS } from "./nav";
+ 
+ interface Hit { group: string; title: string; detail: string; link: string }
+ interface Option { group: string; title: string; detail: string; link: string }
+ 
+ export function Palette({ mode, onClose }: { mode: "search" | "new"; onClose: () => void }) {
+-  const { allows, role } = useAuth();
++  const { allows } = useAuth();
+   const dialog = useRef<HTMLDialogElement>(null);
+   const [q, setQ] = useState("");
+   const [found, setFound] = useState<{ q: string; hits: Hit[]; error?: string } | null>(null);
+@@ -37,12 +37,12 @@ export function Palette({ mode, onClose }: { mode: "search" | "new"; onClose: ()
+   const options = useMemo<Option[]>(() => {
+     if (mode === "new") return NEW_ITEMS.filter(allows).map((i) => ({ group: "", title: t(i.label), detail: "", link: i.to }));
+     if (text.length < 2) return [];
+-    const pages = (role ? menuFor(role) : []).flatMap(([group, items]) => items.filter(allows).map((i) => ({ group: t("search.pages"), title: t(i.label), detail: group ? t(group) : "", link: i.to })))
++    const pages = MENU.flatMap((g) => g.items.filter(allows).map((i) => ({ group: t("search.pages"), title: t(i.label), detail: g.label ? t(g.label) : "", link: i.to })))
+       .filter((p) => p.title.toLowerCase().includes(text.toLowerCase())).slice(0, 5);
+     // results of an older text are never shown under a newer one
+     const hits = found?.q === text ? found.hits.map((h) => ({ ...h, group: t(`search.${h.group}` as Key) })) : [];
+     return [...hits, ...pages];
+-  }, [mode, text, found, allows, role]);
++  }, [mode, text, found, allows]);
+   useEffect(() => setAt(0), [text]);
+ 
+   const open = (o: Option | undefined) => { if (o) { onClose(); go(o.link); } };
+diff --git a/web/src/icons.tsx b/web/src/icons.tsx
+new file mode 100644
+index 0000000..ae3fb48
+--- /dev/null
++++ b/web/src/icons.tsx
+@@ -0,0 +1,20 @@
++/* Line icons for the menu and the dashboard. They only decorate: the text next to them carries the meaning. */
++const PATHS = {
++  home: "M3 11l9-7 9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6",
++  sales: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20.5c1-4 4.2-6 8-6s7 2 8 6",
++  service: "M9 4h6v3H9zM9 5.5H5.5v15h13v-15H15M9 12h6M9 16h4",
++  finance: "M3 6.5h18v12H3zM3 10.5h18M15.5 15h2.5",
++  accounting: "M5 3.5h14v17H5zM8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01",
++  documents: "M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6",
++  hr: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.7-3.8 3.2-5.7 6.5-5.7s5.8 1.9 6.5 5.7M16 4.5a3.3 3.3 0 0 1 0 6M18 14.8c1.9.8 3.1 2.5 3.5 5.2",
++  customer: "M4 5h16v11.5H10.5L6 20.5v-4H4zM8 9.5h8M8 12.5h5",
++  business: "M4 20.5V4.5h9v16M13 9.5h7v11M2.5 20.5h19M7 8.5h3M7 12.5h3M7 16.5h3M16 13h1.5M16 16.5h1.5",
++  search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM16 16l4.5 4.5",
++  menu: "M4 6.5h16M4 12h16M4 17.5h16",
++  out: "M10 4H5v16h5M14 8l4 4-4 4M18 12H9",
++  chevron: "M9 5.5l6.5 6.5L9 18.5",
++} as const;
++export type IconName = keyof typeof PATHS;
++export const Icon = ({ name, className = "" }: { name: IconName; className?: string }) => (
++  <svg className={"ico " + className} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={PATHS[name]} /></svg>
++);
+diff --git a/web/src/locales/en.ts b/web/src/locales/en.ts
+index 4c99966..369b097 100644
+--- a/web/src/locales/en.ts
++++ b/web/src/locales/en.ts
+@@ -4,6 +4,8 @@ export const en = {
+   "app.loading": "Loading ProBookz…",
+   "app.skip": "Skip to the content",
+   "app.menu": "Menu",
++  "app.edition": "Enterprise",
++  "app.plan": "{plan} plan",
+   "app.signOut": "Sign out",
+   "app.account": "My account",
+   "app.business": "Business",
+@@ -34,7 +36,9 @@ export const en = {
+   "err.download": "Download failed.",
+   "err.status": "Request failed ({status}).",
+ 
+-  "nav.daily": "Daily work", "nav.sales": "Sales", "nav.money": "Money", "nav.reports": "Reports", "nav.documents": "Documents", "nav.office": "Office", "nav.hr": "HR", "nav.setup": "Setup", "nav.platform": "ProBookz",
++  "nav.workspace": "Workspace", "nav.modules": "Business modules", "nav.platform": "ProBookz", "nav.path": "Where you are",
++  "nav.g.sales": "Sales & CRM", "nav.g.service": "Service Operations", "nav.g.finance": "Financial Management", "nav.g.accounting": "Accounting & VAT",
++  "nav.g.documents": "Document Management", "nav.g.hr": "HR & Administration", "nav.g.customer": "Customer Experience", "nav.g.business": "Business Management",
+   "nav.dashboard": "Dashboard", "nav.quick": "Quick entry", "nav.bulk": "Bulk entry", "nav.work": "Work items", "nav.dataPool": "Data pool", "nav.enquiries": "Enquiries",
+   "nav.invoices": "Invoices", "nav.quotations": "Quotations", "nav.customers": "Customers", "nav.receivables": "Receivables",
+   "nav.payments": "Payments", "nav.expenses": "Expenses", "nav.cashBooks": "Cash & bank", "nav.adjustments": "Reconcile & adjust", "nav.cards": "Credit cards", "nav.loans": "Loans", "nav.bank": "Bank statement",
+@@ -42,9 +46,22 @@ export const en = {
+   "nav.companies": "Companies", "nav.employees": "Employees", "nav.tracker": "Document tracker",
+   "nav.officeAdmin": "Office admin", "nav.reminders": "My reminders", "nav.staffReminders": "Staff reminders", "nav.hub": "Services hub", "nav.contacts": "Vendors & contacts",
+   "nav.hrPayroll": "HR & payroll", "nav.departments": "Departments",
+-  "nav.agentSetup": "Service agents", "nav.cashBookSetup": "Cash books & cards", "nav.packages": "Packages", "nav.partnerSetup": "Partners", "nav.commissionGroups": "Commission groups",
++  "nav.agentSetup": "Agent list", "nav.cashBookSetup": "Cash books & cards", "nav.packages": "Packages", "nav.partnerSetup": "Partner list", "nav.commissionGroups": "Commission groups",
+   "nav.settings": "Settings", "nav.team": "Users & roles", "nav.audit": "Audit log", "nav.backup": "Backup", "nav.superAdmin": "Super admin",
+ 
++  "about.customers": "Balances, credit limits and statements of your customers.", "about.invoices": "Issued invoices with their payment and work status.", "about.quotations": "Offers to customers. A quotation changes no balance until it is converted.",
++  "about.customerGroups": "Groups of customers that share prices.", "about.representatives": "People who act for companies or bring customers.",
++  "about.quick": "Save one job with its payment in one step.", "about.bulk": "Type, paste or import many jobs, check them, then save.", "about.work": "Jobs to finish, with their due and expiry dates.", "about.dataPool": "Every saved entry: find, correct, approve or reject.",
++  "about.packages": "Services that are sold together.", "about.services": "The names used for services, with other spellings.", "about.rules": "Prices, commission and fees that are filled in by rule.",
++  "about.payments": "Money received from and paid to customers, agents and others.", "about.receivables": "Unpaid balances by age.", "about.expenses": "What the business spends, by category.", "about.cashBooks": "Balances and movements of cash and bank accounts.",
++  "about.adjustments": "Compare a counted balance with the books and correct it.", "about.cards": "Used and available amounts, and card due dates.", "about.loans": "Loans with what is left to pay.", "about.bank": "Import a bank statement and compare it with the books.", "about.cashBookSetup": "The accounts and cards that can be chosen in entries.",
++  "about.pl": "Income, costs and result of a period.", "about.vat": "VAT of a quarter, worked out from the entries.", "about.agents": "What we owe each agent and what each agent owes us.", "about.staffReport": "Work done by each staff member.", "about.commission": "Commission for staff and PROs who bring customers.", "about.opening": "Balances on the first day in ProBookz.",
++  "about.companies": "Companies of your customers and their documents.", "about.employees": "Employees of those companies and their documents.", "about.tracker": "Papers and passports that are with us.", "about.expiry": "Documents that expire soon or have expired.",
++  "about.hrPayroll": "Your own staff: leave, attendance and salaries.", "about.departments": "Departments and their heads.", "about.officeAdmin": "Licences, rent, bills and cheques of your office.", "about.reminders": "Your own list of things to remember.", "about.staffReminders": "Messages to staff with a due date.",
++  "about.enquiries": "People who asked for a service, and the next step.", "about.hub": "Government and other services: fees, time and papers needed.", "about.contacts": "Suppliers, service providers and specialists.",
++  "about.partners": "Capital, share and drawings of each partner.", "about.partnerSetup": "Names and shares of the partners.", "about.agentSetup": "Agents that can be chosen in entries.", "about.commissionGroups": "Who earns commission, for which customers.",
++  "about.settings": "Business details, VAT, documents and approvals.", "about.team": "Who can sign in, and with which role.", "about.audit": "Who changed what, and when.", "about.backup": "Download a copy of your data.",
++
+   "new.button": "New",
+   "new.title": "Add something new",
+   "new.quick": "Quick entry", "new.bulk": "Bulk entry", "new.invoice": "Invoice", "new.quotation": "Quotation", "new.customer": "Customer", "new.payment": "Payment", "new.expense": "Expense", "new.enquiry": "Enquiry", "new.reminder": "Reminder",
+@@ -70,17 +87,19 @@ export const en = {
+   "auth.newPasswordTitle": "Set a new password", "auth.backToSignIn": "Back to sign in", "auth.for": "For {name} ({email})",
+   "auth.newPassword": "New password (8+ characters)", "auth.again": "Type it again", "auth.saveSignIn": "Save and sign in", "auth.notSame": "The two passwords are not the same.",
+ 
+-  "dash.title": "Dashboard", "dash.hello": "Good day, {business}",
++  "dash.title": "Dashboard", "dash.overview": "Business overview · {date}", "dash.tasks": "Frequent tasks", "dash.tasksFor": "For your role: {role}",
+   "dash.quick": "+ Quick entry", "dash.newInvoice": "New invoice", "dash.newQuotation": "New quotation",
+   "dash.sales": "Today's sales", "dash.entries": "{n} entries", "dash.entries_one": "{n} entry", "dash.profit": "Today's profit", "dash.collected": "Collected today", "dash.owe": "Customers owe",
+   "dash.monthNet": "This month net", "dash.monthSub": "Profit {profit} · expenses {expenses}",
+   "dash.pending": "Pending work", "dash.overdue": "{n} overdue", "dash.noneOverdue": "none overdue", "dash.openWork": "Open the work list", "dash.waiting": "Waiting approval", "dash.review": "Review",
+-  "dash.alerts": "Alerts", "dash.clear": "All clear.", "dash.urgent": "Urgent", "dash.soon": "Soon", "dash.info": "Info",
++  "dash.alerts": "Needs attention", "dash.clear": "All clear.", "dash.urgent": "Urgent", "dash.soon": "Soon", "dash.info": "Info",
+   "dash.week": "Last 7 days", "dash.bar": "{date}: sales {sales}", "dash.barProfit": "{date}: sales {sales}, profit {profit}",
+   "dash.account": "Account", "dash.balance": "Balance", "dash.card": "Card", "dash.owed": "Owed", "dash.available": "Available", "dash.due": "Due", "dash.dueBy": "{amount} by {date}",
+   "dash.reminders": "Reminders", "dash.date": "Date", "dash.type": "Type", "dash.reminder": "Reminder", "dash.amount": "Amount", "dash.all": "All",
+ 
+-  "ui.loading": "Loading…", "ui.empty": "Nothing here yet.", "ui.total": "Total", "ui.from": "From", "ui.to": "To", "ui.lookback": "Provisional view of an earlier period, worked out from the entries as they are today. Later changes, rejections and deletions are included. Not a certified account.", "ui.choose": "Choose…",
++  "cust.new": "New customer", "cust.group": "Group", "cust.invoices": "Invoices", "cust.work": "Work items", "cust.entries": "Entries", "cust.dueNow": "Balance due now", "cust.opening": "Opening balance of the period", "cust.closing": "Closing balance of the period", "cust.openBills": "Unpaid bills",
++
++  "ui.loading": "Loading…", "ui.empty": "Nothing here yet.", "ui.total": "Total", "ui.from": "From", "ui.to": "To", "ui.lookback": "Provisional view of an earlier period, worked out from the entries as they are today. Later changes, rejections and deletions are included. Not a certified account.", "ui.choose": "Choose…", "ui.clearFilters": "Clear filters", "ui.role": "Role", "ui.type": "Type", "ui.account": "Account", "ui.days": "Number of days", "ui.file": "Choose a file", "ui.payFrom": "Pay from", "ui.payInto": "Paid into", "ui.required": "Required", "ui.enterSearch": "Type and press Enter",
+   "ui.save": "Save", "ui.saving": "Saving…", "ui.cancel": "Cancel", "ui.dismiss": "Dismiss",
+ 
+   "nav.representatives": "PRO & referrers", "nav.customerGroups": "Customer groups", "nav.services": "Service list", "nav.rules": "Service rules", "nav.opening": "Opening balances",
+@@ -135,6 +154,7 @@ export const en = {
+ 
+   "quick.loss": "This job loses money", "quick.discount": "The discount is more than the service charge, so this can't be saved. Lower the discount.", "quick.negative": "An amount can't be negative. To take a job back, reject it in the data pool.",
+ 
++  "bulk.factRows": "Filled rows", "bulk.factCheck": "Check", "bulk.factNotChecked": "Not checked", "bulk.factChecked": "{good} good, {wrong} to look at", "bulk.factSource": "Source", "bulk.factTyped": "Typed or pasted", "bulk.nextBad": "Next problem ({n})",
+   "bulk.tabEntry": "Enter rows", "bulk.tabSaved": "Saved batches", "bulk.title": "Many jobs without an invoice", "bulk.help": "Type rows, paste a block from Excel into a cell, or import a CSV file. Empty rows are skipped. A row with even one field filled must be completed or removed. Nothing is saved before you press Save all.",
+   "bulk.date": "Date", "bulk.customerId": "Customer", "bulk.application": "Service", "bulk.applicationNo": "App. no", "bulk.amount": "Govt fee", "bulk.cashBookId": "Paid from", "bulk.agentId": "Agent", "bulk.serviceCharge": "Service ch.", "bulk.cusDiscount": "Discount",
+   "bulk.agentCommission": "Comm.", "bulk.agentFee": "Agent fee", "bulk.staffId": "Staff", "bulk.vat": "VAT", "bulk.beneficiaryId": "Employee", "bulk.result": "Check",
+@@ -163,6 +183,8 @@ export const en = {
+ 
+   "hist.title": "History of {no}", "hist.when": "When", "hist.who": "Who", "hist.what": "What", "hist.detail": "Details", "hist.added": "Entered", "hist.modified": "Changed", "hist.deleted": "Deleted", "hist.approved": "First approval", "hist.final": "Final approval", "hist.rejected": "Rejected", "hist.reopened": "Reopened", "hist.cancelled": "Approval cancelled",
+ 
++  "inv.status": "Status", "inv.anyStatus": "All statuses", "inv.partHead": "Customer and terms", "inv.partPay": "Note and payment", "inv.partNote": "Note", "inv.qty": "Quantity",
++  "quick.toBulk": "Open bulk entry", "quick.partWho": "Customer and service", "quick.partAmounts": "Amounts and payment source", "quick.partWork": "Work and agent", "quick.partTotal": "Customer amount",
+   "inv.lineDue": "Work due", "inv.lineExpiry": "Document expiry", "inv.why": "Why is it changed? (kept with the earlier version)", "inv.totalTitle": "The total is not the same any more", "inv.totalOk": "Use the new total",
+   "inv.cancel": "Cancel", "inv.cancelTitle": "Cancel {no}?", "inv.cancelText": "Its lines leave the accounts. The document stays with its number.", "inv.cancelQuote": "Use this for a mistake. If the customer did not accept it, close it instead.", "inv.cancelled": "Cancelled.",
+   "inv.close": "Not accepted", "inv.closeTitle": "Close {no}?", "inv.closeText": "The quotation stays with its number and the reason. You can open it again.", "inv.closeReason": "Why did the customer not accept it?", "inv.closed": "Closed.", "inv.openAgain": "Open again", "inv.openedAgain": "Open again.", "inv.isClosed": "This quotation was not accepted and is closed.",
+@@ -170,6 +192,7 @@ export const en = {
+   "inv.present": "Present version", "inv.revision": "Revision {n}", "inv.replaced": "REPLACED", "inv.isOld": "This is revision {n}. It was replaced on {date} by {who}.", "inv.versions": "Earlier versions", "inv.version": "Version", "inv.firstIssue": "As first issued", "inv.replacedOn": "Replaced on",
+   "inv.for": "For {name}", "inv.dueOn": "Work due {date}", "inv.expiresOn": "Document expires {date}", "inv.notCharged": "Rejected, not charged", "inv.rejectedTotal": "Rejected lines, not charged",
+ 
++  "work.assigned": "Assigned to", "work.state": "Work status", "work.open": "Pending", "work.overdue": "Overdue", "work.finished": "Completed",
+   "work.expiry": "Document expiry", "work.anyExpiry": "Any expiry", "work.expired": "Expired", "work.soon": "Expires soon", "work.noExpiry": "No expiry date", "work.days": "Within days", "work.left": "{n} days left", "work.left_one": "{n} day left", "work.expiredAgo": "expired {n} days ago", "work.expiredAgo_one": "expired {n} day ago", "work.first500": "Only the first 500 work items are shown. Use the filters.",
+ } as const;
+ 
+diff --git a/web/src/nav.ts b/web/src/nav.ts
+index 0f10cad..9161a58 100644
+--- a/web/src/nav.ts
++++ b/web/src/nav.ts
+@@ -1,5 +1,6 @@
+ /* The menu, the New list and the page rules in one place. They follow the API's rules (AccessTests, "Role_table"); the API decides, this only avoids dead ends. */
+ import type { Role } from "./api";
++import type { IconName } from "./icons";
+ import type { Key } from "./locales/en";
+ 
+ export const APPROVERS: Role[] = ["owner", "cfo"];
+@@ -9,83 +10,86 @@ export const FINANCE: Role[] = [...MANAGERS, "accountant"];
+ export const OFFICE: Role[] = [...FINANCE, "staff"];
+ 
+ export interface Rule { module?: string; roles?: Role[] }
+-export interface NavItem extends Rule { to: string; label: Key }
+-type Group = [Key | null, NavItem[]];
++export interface NavItem extends Rule { to: string; label: Key; /** one line under the page title */ about?: Key }
++export interface Group { id: string; label: Key | null; icon: IconName; items: NavItem[] }
+ 
+-const GROUPS: Record<string, Group> = {
+-  home: [null, [{ to: "/", label: "nav.dashboard" }]],
+-  daily: ["nav.daily", [
+-    { to: "/quick", label: "nav.quick", module: "daily", roles: OFFICE },
+-    { to: "/bulk", label: "nav.bulk", module: "daily", roles: OFFICE },
+-    { to: "/work", label: "nav.work", module: "daily" },
+-    { to: "/data-pool", label: "nav.dataPool", module: "daily", roles: OFFICE },
+-    { to: "/lists/enquiries", label: "nav.enquiries", module: "sales", roles: OFFICE },
+-  ]],
+-  sales: ["nav.sales", [
+-    { to: "/invoices", label: "nav.invoices", module: "sales", roles: OFFICE },
+-    { to: "/invoices?kind=quotation", label: "nav.quotations", module: "sales", roles: OFFICE },
+-    { to: "/customers", label: "nav.customers", module: "reports", roles: OFFICE },
+-    { to: "/receivables", label: "nav.receivables", module: "reports", roles: OFFICE },
+-  ]],
+-  money: ["nav.money", [
+-    { to: "/payments", label: "nav.payments", module: "money", roles: OFFICE },
+-    { to: "/expenses", label: "nav.expenses", module: "money", roles: OFFICE },
+-    { to: "/cash-books", label: "nav.cashBooks", module: "money", roles: OFFICE },
+-    { to: "/adjustments", label: "nav.adjustments", module: "money", roles: FINANCE },
+-    { to: "/cards", label: "nav.cards", module: "banking", roles: OFFICE },
+-    { to: "/loans", label: "nav.loans", module: "banking", roles: OFFICE },
+-    { to: "/bank", label: "nav.bank", module: "banking", roles: FINANCE },
+-  ]],
+-  reports: ["nav.reports", [
+-    { to: "/reports/agents", label: "nav.agents", module: "reports", roles: OFFICE },
+-    { to: "/reports/staff", label: "nav.staffReport", module: "reports", roles: OFFICE },
+-    { to: "/reports/pl", label: "nav.pl", module: "reports", roles: FINANCE },
+-    { to: "/reports/commission", label: "nav.commission", module: "reports", roles: FINANCE },
+-    { to: "/vat", label: "nav.vat", module: "vat", roles: FINANCE },
+-    { to: "/expiry", label: "nav.expiry", module: "reports" },
+-    { to: "/partners", label: "nav.partners", module: "partners", roles: APPROVERS },
+-  ]],
+-  documents: ["nav.documents", [
+-    { to: "/companies", label: "nav.companies", module: "documents" },
+-    { to: "/employees", label: "nav.employees", module: "documents" },
+-    { to: "/tracker", label: "nav.tracker", module: "documents" },
+-  ]],
+-  office: ["nav.office", [
+-    { to: "/office", label: "nav.officeAdmin", module: "office", roles: OFFICE },
+-    { to: "/lists/reminders", label: "nav.reminders" },
+-    { to: "/lists/staff-reminders", label: "nav.staffReminders", roles: MANAGERS },
+-    { to: "/lists/hub-services", label: "nav.hub", module: "hub" },
+-    { to: "/lists/hub-contacts", label: "nav.contacts", module: "hub" },
+-  ]],
+-  hr: ["nav.hr", [
+-    { to: "/hr", label: "nav.hrPayroll", module: "hr" },
+-    { to: "/lists/departments", label: "nav.departments", module: "hr", roles: MANAGERS },
+-  ]],
+-  setup: ["nav.setup", [
+-    { to: "/lists/agents", label: "nav.agentSetup", roles: OFFICE },
+-    { to: "/lists/cash-books", label: "nav.cashBookSetup", roles: FINANCE },
+-    { to: "/lists/representatives", label: "nav.representatives", roles: OFFICE },
+-    { to: "/lists/customer-groups", label: "nav.customerGroups", roles: FINANCE },
+-    { to: "/lists/services", label: "nav.services", roles: FINANCE },
+-    { to: "/rules", label: "nav.rules", roles: FINANCE },
+-    { to: "/lists/packages", label: "nav.packages", roles: MANAGERS },
+-    { to: "/opening", label: "nav.opening", roles: APPROVERS },
+-    { to: "/lists/owners", label: "nav.partnerSetup", module: "partners", roles: ["owner"] },
+-    { to: "/lists/referral-groups", label: "nav.commissionGroups", module: "reports", roles: MANAGERS },
+-    { to: "/settings", label: "nav.settings", roles: MANAGERS },
+-    { to: "/team", label: "nav.team", roles: MANAGERS },
+-    { to: "/audit", label: "nav.audit", roles: APPROVERS },
+-    { to: "/backup", label: "nav.backup", roles: APPROVERS },
+-  ]],
+-};
++/** The eight business groups of the approved reference. Every page has one home; a page that is not built yet is not listed. */
++export const MENU: Group[] = [
++  { id: "home", label: null, icon: "home", items: [{ to: "/", label: "nav.dashboard" }] },
++  { id: "sales", label: "nav.g.sales", icon: "sales", items: [
++    { to: "/customers", label: "nav.customers", about: "about.customers", module: "reports", roles: OFFICE },
++    { to: "/invoices", label: "nav.invoices", about: "about.invoices", module: "sales", roles: OFFICE },
++    { to: "/invoices?kind=quotation", label: "nav.quotations", about: "about.quotations", module: "sales", roles: OFFICE },
++    { to: "/lists/customer-groups", label: "nav.customerGroups", about: "about.customerGroups", roles: FINANCE },
++    { to: "/lists/representatives", label: "nav.representatives", about: "about.representatives", roles: OFFICE },
++  ] },
++  { id: "service", label: "nav.g.service", icon: "service", items: [
++    { to: "/quick", label: "nav.quick", about: "about.quick", module: "daily", roles: OFFICE },
++    { to: "/bulk", label: "nav.bulk", about: "about.bulk", module: "daily", roles: OFFICE },
++    { to: "/work", label: "nav.work", about: "about.work", module: "daily" },
++    { to: "/data-pool", label: "nav.dataPool", about: "about.dataPool", module: "daily", roles: OFFICE },
++    { to: "/lists/packages", label: "nav.packages", about: "about.packages", roles: MANAGERS },
++    { to: "/lists/services", label: "nav.services", about: "about.services", roles: FINANCE },
++    { to: "/rules", label: "nav.rules", about: "about.rules", roles: FINANCE },
++  ] },
++  { id: "finance", label: "nav.g.finance", icon: "finance", items: [
++    { to: "/payments", label: "nav.payments", about: "about.payments", module: "money", roles: OFFICE },
++    { to: "/receivables", label: "nav.receivables", about: "about.receivables", module: "reports", roles: OFFICE },
++    { to: "/expenses", label: "nav.expenses", about: "about.expenses", module: "money", roles: OFFICE },
++    { to: "/cash-books", label: "nav.cashBooks", about: "about.cashBooks", module: "money", roles: OFFICE },
++    { to: "/adjustments", label: "nav.adjustments", about: "about.adjustments", module: "money", roles: FINANCE },
++    { to: "/cards", label: "nav.cards", about: "about.cards", module: "banking", roles: OFFICE },
++    { to: "/loans", label: "nav.loans", about: "about.loans", module: "banking", roles: OFFICE },
++    { to: "/bank", label: "nav.bank", about: "about.bank", module: "banking", roles: FINANCE },
++    { to: "/lists/cash-books", label: "nav.cashBookSetup", about: "about.cashBookSetup", roles: FINANCE },
++  ] },
++  { id: "accounting", label: "nav.g.accounting", icon: "accounting", items: [
++    { to: "/reports/pl", label: "nav.pl", about: "about.pl", module: "reports", roles: FINANCE },
++    { to: "/vat", label: "nav.vat", about: "about.vat", module: "vat", roles: FINANCE },
++    { to: "/reports/agents", label: "nav.agents", about: "about.agents", module: "reports", roles: OFFICE },
++    { to: "/reports/staff", label: "nav.staffReport", about: "about.staffReport", module: "reports", roles: OFFICE },
++    { to: "/reports/commission", label: "nav.commission", about: "about.commission", module: "reports", roles: FINANCE },
++    { to: "/opening", label: "nav.opening", about: "about.opening", roles: APPROVERS },
++  ] },
++  { id: "documents", label: "nav.g.documents", icon: "documents", items: [
++    { to: "/companies", label: "nav.companies", about: "about.companies", module: "documents" },
++    { to: "/employees", label: "nav.employees", about: "about.employees", module: "documents" },
++    { to: "/tracker", label: "nav.tracker", about: "about.tracker", module: "documents" },
++    { to: "/expiry", label: "nav.expiry", about: "about.expiry", module: "reports" },
++  ] },
++  { id: "hr", label: "nav.g.hr", icon: "hr", items: [
++    { to: "/hr", label: "nav.hrPayroll", about: "about.hrPayroll", module: "hr" },
++    { to: "/lists/departments", label: "nav.departments", about: "about.departments", module: "hr", roles: MANAGERS },
++    { to: "/office", label: "nav.officeAdmin", about: "about.officeAdmin", module: "office", roles: OFFICE },
++    { to: "/lists/reminders", label: "nav.reminders", about: "about.reminders" },
++    { to: "/lists/staff-reminders", label: "nav.staffReminders", about: "about.staffReminders", roles: MANAGERS },
++  ] },
++  { id: "customer", label: "nav.g.customer", icon: "customer", items: [
++    { to: "/lists/enquiries", label: "nav.enquiries", about: "about.enquiries", module: "sales", roles: OFFICE },
++    { to: "/lists/hub-services", label: "nav.hub", about: "about.hub", module: "hub" },
++    { to: "/lists/hub-contacts", label: "nav.contacts", about: "about.contacts", module: "hub" },
++  ] },
++  { id: "business", label: "nav.g.business", icon: "business", items: [
++    { to: "/partners", label: "nav.partners", about: "about.partners", module: "partners", roles: APPROVERS },
++    { to: "/lists/owners", label: "nav.partnerSetup", about: "about.partnerSetup", module: "partners", roles: ["owner"] },
++    { to: "/lists/agents", label: "nav.agentSetup", about: "about.agentSetup", roles: OFFICE },
++    { to: "/lists/referral-groups", label: "nav.commissionGroups", about: "about.commissionGroups", module: "reports", roles: MANAGERS },
++    { to: "/settings", label: "nav.settings", about: "about.settings", roles: MANAGERS },
++    { to: "/team", label: "nav.team", about: "about.team", roles: MANAGERS },
++    { to: "/audit", label: "nav.audit", about: "about.audit", roles: APPROVERS },
++    { to: "/backup", label: "nav.backup", about: "about.backup", roles: APPROVERS },
++  ] },
++];
+ 
+-/** Same groups for everyone; the first ones follow the person's main job. */
+-const DEFAULT_ORDER = ["home", "daily", "sales", "money", "reports", "documents", "office", "hr", "setup"];
+-const ORDER: Partial<Record<Role, string[]>> = {
+-  accountant: ["home", "money", "reports", "sales", "daily", "documents", "office", "hr", "setup"],
+-  cfo: ["home", "reports", "money", "daily", "sales", "documents", "office", "hr", "setup"],
++/** What a role does most: the group that is open at the start and the tasks on the dashboard. It orders pages and gives no right to any of them. */
++export const FOCUS: Record<Role, { open: string[]; tasks: string[] }> = {
++  owner: { open: ["sales"], tasks: ["/data-pool", "/invoices", "/receivables", "/payments", "/reports/pl", "/team"] },
++  manager: { open: ["service"], tasks: ["/quick", "/bulk", "/work", "/data-pool", "/invoices", "/customers"] },
++  cfo: { open: ["finance"], tasks: ["/data-pool", "/receivables", "/reports/pl", "/vat", "/cash-books", "/bank"] },
++  accountant: { open: ["finance"], tasks: ["/payments", "/expenses", "/receivables", "/bank", "/vat", "/data-pool"] },
++  staff: { open: ["service"], tasks: ["/quick", "/bulk", "/work", "/invoices", "/customers", "/payments"] },
++  pro: { open: ["service"], tasks: ["/work", "/companies", "/employees", "/tracker", "/expiry", "/lists/reminders"] },
+ };
+-export const menuFor = (role: Role): Group[] => (ORDER[role] ?? DEFAULT_ORDER).map((k) => GROUPS[k]);
+ 
+ export const NEW_ITEMS: NavItem[] = [
+   { to: "/quick", label: "new.quick", module: "daily", roles: OFFICE },
+@@ -110,5 +114,16 @@ const OTHER: Record<string, Rule> = {
+ /** The rule for a page address, or null when everybody may open it. */
+ export function ruleFor(parts: string[]): Rule | null {
+   const path = "/" + parts.slice(0, parts[0] === "lists" || parts[0] === "reports" ? 2 : 1).join("/");
+-  return OTHER[path] ?? Object.values(GROUPS).flatMap((g) => g[1]).find((i) => i.to === path) ?? null;
++  return OTHER[path] ?? itemAt(path) ?? null;
++}
++export const itemAt = (to: string) => MENU.flatMap((g) => g.items).find((i) => i.to === to);
++
++/** Pages that belong to a page of the menu. */
++const UNDER: Record<string, string> = { "/receipt": "/payments", "/payroll": "/hr", "/lists/customers": "/customers", "/lists/staff": "/hr" };
++/** Where a page lives in the menu; `top` when it is the menu page itself and not a detail of it. */
++export function placeOf(parts: string[], query: URLSearchParams): { group: Group; item: NavItem; top: boolean } | null {
++  const path = "/" + parts.slice(0, parts[0] === "lists" || parts[0] === "reports" ? 2 : 1).join("/");
++  const to = UNDER[path] ?? (path === "/invoices" && query.get("kind") === "quotation" ? "/invoices?kind=quotation" : path);
++  for (const group of MENU) for (const item of group.items) if (item.to === to) return { group, item, top: !UNDER[path] && "/" + parts.join("/") === path && !query.get("id") };
++  return null;
+ }
+diff --git a/web/src/pages/Admin.tsx b/web/src/pages/Admin.tsx
+index 366e0bd..f8b0337 100644
+--- a/web/src/pages/Admin.tsx
++++ b/web/src/pages/Admin.tsx
+@@ -156,7 +156,7 @@ export function Team() {
+         {reset && <ShareLink text={`Password reset link for ${reset.name} (valid 24 hours, works once):`} link={reset.link} message={`Your ProBookz password reset link (valid 24 hours): ${reset.link}`} />}
+         <Table rows={data?.members} rowKey={(m) => m.id} cols={[
+           { h: "Name", c: (m) => <><b>{m.name}</b><div className="small muted">{m.email}</div></> },
+-          { h: "Role", c: (m) => m.userId === session?.user.id ? m.role : <select value={m.role} onChange={(e) => act(() => api.put(`/team/members/${m.id}`, { role: e.target.value, staffId: m.staffId, active: m.active }), "Role changed.").then(reload)}>{ROLES.map(([k]) => <option key={k} value={k}>{k}</option>)}</select> },
++          { h: "Role", c: (m) => m.userId === session?.user.id ? m.role : <select aria-label={`${t("ui.role")}: ${m.name}`} value={m.role} onChange={(e) => act(() => api.put(`/team/members/${m.id}`, { role: e.target.value, staffId: m.staffId, active: m.active }), "Role changed.").then(reload)}>{ROLES.map(([k]) => <option key={k} value={k}>{k}</option>)}</select> },
+           { h: "Staff file", c: (m) => nameIn(lk.staff, m.staffId) },
+           { h: "Last sign-in", c: (m) => fmtDT(m.lastLoginAt) },
+           { h: "Password", c: (m) => m.userId !== session?.user.id && can("owner") && <button className="lnk" onClick={async () => { try { const r = await api.post<{ link: string }>(`/team/members/${m.id}/reset-link`); setReset({ name: m.name, link: r.link }); } catch (e) { toastErr(e); } }}>Reset link</button> },
+@@ -211,7 +211,7 @@ export function Backup() {
+       </Card>
+       {can("owner") && <Card title="Import">
+         <p>Bring in data from the <b>ProBookz offline app</b> (its backup file) or from another ProBookz backup. Only for a new business with no entries yet.</p>
+-        <input type="file" accept=".json,application/json" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ""; }} />
++        <input type="file" aria-label={t("ui.file")} accept=".json,application/json" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ""; }} />
+         {busy && <p className="muted">Importing…</p>}
+       </Card>}
+     </Page>
+diff --git a/web/src/pages/Bulk.tsx b/web/src/pages/Bulk.tsx
+index f94243b..f7c18fa 100644
+--- a/web/src/pages/Bulk.tsx
++++ b/web/src/pages/Bulk.tsx
+@@ -5,7 +5,7 @@ import { ask, mayPass } from "../ask";
+ import { t } from "../i18n";
+ import type { Key } from "../locales/en";
+ import { MANAGERS, act, fmtDT, live, money, num, serviceNames, setQuery, toastErr, toastOk, todayStr, useApi, useAuth, useLookups, useRoute, type Lookups } from "../lib";
+-import { Badge, Card, ErrorBox, Loading, Page, Table, Tabs } from "../ui";
++import { Badge, Card, ErrorBox, Facts, Loading, Page, Table, Tabs } from "../ui";
+ import { parseTable } from "./Opening";
+ import { useRuleAnswer } from "./Rules";
+ import { differs, ruled, useEmployees, type Employee } from "./Sales";
+@@ -87,7 +87,7 @@ function Entry() {
+   /** results by row key, so they stay with their row when others are removed */
+   const [found, setFound] = useState<Map<number, Result>>(new Map());
+   const [busy, setBusy] = useState(false);
+-  const table = useRef<HTMLTableElement>(null);
++  const table = useRef<HTMLTableElement>(null), lastBad = useRef(-1);
+   useEffect(() => { kept = { tenant, rows, file }; }, [tenant, rows, file]);
+   const rowsNow = useRef(rows); rowsNow.current = rows;
+ 
+@@ -203,7 +203,15 @@ function Entry() {
+   };
+ 
+   const typed = rows.filter(filled).length;
++  const bad = rows.flatMap((r, i) => (["error", "repeat"].includes(found.get(r.key)?.state ?? "") || Object.keys(r.unknown).length ? [i] : []));
++  /** Goes to the next row with a problem, and starts again at the first one. */
++  const nextBad = () => {
++    const at = Number(document.activeElement?.closest("tr[data-i]")?.getAttribute("data-i") ?? lastBad.current), i = bad.find((x) => x > at) ?? bad[0];
++    lastBad.current = i; focus(i, "customerId");
++  };
+   return (
++    <>
++    <Facts items={[[t("bulk.factRows"), typed], [t("bulk.factCheck"), preview ? t("bulk.factChecked", { good: preview.totals.good, wrong: preview.totals.errors + preview.totals.repeats }) : t("bulk.factNotChecked")], [t("bulk.factSource"), file?.name ?? t("bulk.factTyped")]]} />
+     <Card title={t("bulk.title")} actions={<>
+       <button className="btn2" onClick={template}>{t("bulk.template")}</button>
+       <label className="btn2 file">{t("bulk.import")}<input type="file" accept=".csv,.txt,text/csv" onChange={(e) => { const f = e.target.files?.[0]; if (f) void importFile(f).catch(toastErr); e.target.value = ""; }} /></label>
+@@ -214,7 +222,7 @@ function Entry() {
+       {file && <p className="note">{t("bulk.fromFile", { name: file.name })} <button className="lnk red" onClick={() => setFile(null)}>{t("bulk.forgetFile")}</button></p>}
+       {auto && !locked && <label>{t("rule.bulkReason")}<input value={reason} onChange={(e) => setReason(e.target.value)} /></label>}
+       {preview && <Summary p={preview} busy={busy} saveGood={() => save(true)} />}
+-      <div className="table-wrap" onPaste={paste} onKeyDown={keys}>
++      <div className="table-wrap sheet" onPaste={paste} onKeyDown={keys}>
+         <table className="lines bulk" ref={table}>
+           <thead><tr><th>#</th>{FIELDS.filter(([f]) => f !== "beneficiaryId" || withEmployee).map(([f]) => <th key={f}>{label(f)}</th>)}{auto && <th>{t("rule.byRule")}</th>}<th>{t("bulk.result")}</th><th></th></tr></thead>
+           <tbody>{rows.map((r, i) => <Row key={r.key} i={i} r={r} lk={lk} employees={employees} withEmployee={withEmployee} locked={locked} auto={auto} result={found.get(r.key)} edit={edit} remove={remove} />)}</tbody>
+@@ -225,9 +233,11 @@ function Entry() {
+         <button className="btn2 sm" onClick={() => setAll([...rows, ...blanks(5, rows[0]?.date)])}>{t("bulk.add5")}</button>
+         <button className="btn2 sm" onClick={() => setAll([...rows, ...blanks(50, rows[0]?.date)])}>{t("bulk.add50")}</button>
+         <button className="lnk red" onClick={async () => { if (!typed || (await ask({ title: t("bulk.clear"), text: t("bulk.clearAsk", { n: typed }), ok: t("bulk.clear") })) !== null) { replace(blanks(8)); setFile(null); } }}>{t("bulk.clear")}</button>
++        {bad.length > 0 && <button className="btn2 sm" onClick={nextBad}>{t("bulk.nextBad", { n: bad.length })}</button>}
+         <span className="muted small">{t("bulk.typed", { n: typed })} {t("bulk.keys")}</span>
+       </div>
+     </Card>
++    </>
+   );
+ }
+ 
+diff --git a/web/src/pages/Dashboard.tsx b/web/src/pages/Dashboard.tsx
+index c980d47..b6eb1e8 100644
+--- a/web/src/pages/Dashboard.tsx
++++ b/web/src/pages/Dashboard.tsx
+@@ -1,6 +1,7 @@
+ import { t } from "../i18n";
+ import { fmtDate, money, useApi, useAuth } from "../lib";
+-import { OFFICE } from "../nav";
++import { Icon } from "../icons";
++import { FINANCE, FOCUS, MENU, OFFICE } from "../nav";
+ import { Badge, Card, ErrorBox, Loading, Money, Page, Stat, Table } from "../ui";
+ 
+ /** null = the API does not give this figure to this role; the block is then not shown at all. */
+@@ -21,23 +22,24 @@ export function Dashboard() {
+   if (error && !d) return <Page title={t("dash.title")}><ErrorBox error={error} /><button className="btn2" onClick={reload}>{t("app.retry")}</button></Page>;
+   if (!d) return <Page title={t("dash.title")}><Loading /></Page>;
+   const max = Math.max(1, ...d.last7.map((x) => x.sales));
+-  const office = allows({ roles: OFFICE });
++  const office = allows({ roles: OFFICE }), seesMoney = allows({ module: "money", roles: OFFICE }), daily = allows({ module: "daily", roles: OFFICE });
++  const tasks = (biz ? FOCUS[biz.role].tasks : []).flatMap((to) => MENU.flatMap((g) => g.items.filter((i) => i.to === to && allows(i)).map((i) => ({ ...i, icon: g.icon }))));
+   return (
+-    <Page title={t("dash.hello", { business: biz?.name ?? "" })} actions={office && !session?.readOnly && <>
+-      {allows({ module: "daily" }) && <a className="btn" href="#/quick">{t("dash.quick")}</a>}
++    <Page title={t("dash.title")} sub={t("dash.overview", { date: fmtDate(d.today) })} actions={office && !session?.readOnly && <>
+       {allows({ module: "sales" }) && <a className="btn2" href="#/invoices/new">{t("dash.newInvoice")}</a>}
++      {allows({ module: "daily" }) && <a className="btn" href="#/quick">{t("dash.quick")}</a>}
+     </>}>
+       <div className="grid">
+-        {d.todaySales !== null && <Stat label={t("dash.sales")} value={money(d.todaySales)} sub={t("dash.entries", { n: d.todayCount ?? 0 })} />}
++        {d.todaySales !== null && <Stat label={t("dash.sales")} value={money(d.todaySales)} sub={t("dash.entries", { n: d.todayCount ?? 0 })} to={daily ? `/data-pool?from=${d.today}&to=${d.today}` : undefined} />}
+         {d.todayProfit !== null && <Stat label={t("dash.profit")} value={money(d.todayProfit)} tone="green" />}
+-        {d.collectedToday !== null && <Stat label={t("dash.collected")} value={money(d.collectedToday)} />}
++        {d.collectedToday !== null && <Stat label={t("dash.collected")} value={money(d.collectedToday)} to={seesMoney ? "/payments" : undefined} />}
+         {d.receivable !== null && <Stat label={t("dash.owe")} value={money(d.receivable)} tone="amber" sub={<a href="#/receivables">{t("nav.receivables")}</a>} />}
+-        {d.monthNet !== null && <Stat label={t("dash.monthNet")} value={money(d.monthNet)} tone={d.monthNet < 0 ? "red" : "green"} sub={t("dash.monthSub", { profit: money(d.monthProfit), expenses: money(d.monthExpenses) })} />}
++        {d.monthNet !== null && <Stat label={t("dash.monthNet")} value={money(d.monthNet)} tone={d.monthNet < 0 ? "red" : "green"} sub={t("dash.monthSub", { profit: money(d.monthProfit), expenses: money(d.monthExpenses) })} to={allows({ module: "reports", roles: FINANCE }) ? "/reports/pl" : undefined} />}
+         <Stat label={t("dash.pending")} value={d.pendingWork} sub={d.overdueWork ? <a className="neg" href="#/work?show=overdue">{t("dash.overdue", { n: d.overdueWork })}</a> : <a href="#/work">{t("dash.noneOverdue")}</a>} />
+         {d.waitingApproval > 0 && <Stat label={t("dash.waiting")} value={d.waitingApproval} tone="amber" sub={<a href="#/data-pool?status=waiting">{t("dash.review")}</a>} />}
+       </div>
+ 
+-      <div className={d.last7.length ? "cols2" : ""}>
++      <div className="cols2 lead">
+         <Card title={t("dash.alerts")}>
+           {d.alerts.length === 0 ? <div className="muted">{t("dash.clear")}</div> : (
+             <ul className="alerts">{d.alerts.map((a, i) => {
+@@ -46,21 +48,26 @@ export function Dashboard() {
+             })}</ul>
+           )}
+         </Card>
+-        {d.last7.length > 0 && <Card title={t("dash.week")}>
+-          <div className="bars">
+-            {d.last7.map((x) => {
+-              const label = x.profit === null ? t("dash.bar", { date: fmtDate(x.date), sales: money(x.sales) }) : t("dash.barProfit", { date: fmtDate(x.date), sales: money(x.sales), profit: money(x.profit) });
+-              return (
+-                <div key={x.date} className="bar-col" title={label} role="img" aria-label={label}>
+-                  <div className="bar" style={{ height: `${(x.sales / max) * 120}px` }} />
+-                  <div className="small muted">{x.date.slice(8)}</div>
+-                </div>
+-              );
+-            })}
+-          </div>
++        {tasks.length > 0 && <Card title={t("dash.tasks")} actions={biz && <span className="muted small">{t("dash.tasksFor", { role: t(`role.${biz.role}`) })}</span>}>
++          <div className="tasks">{tasks.map((i) => <a key={i.to} href={"#" + i.to}><Icon name={i.icon} />{t(i.label)}</a>)}</div>
+         </Card>}
+       </div>
+ 
++      {d.last7.length > 0 && <Card title={t("dash.week")}>
++        <div className="bars">
++          {d.last7.map((x) => {
++            const label = x.profit === null ? t("dash.bar", { date: fmtDate(x.date), sales: money(x.sales) }) : t("dash.barProfit", { date: fmtDate(x.date), sales: money(x.sales), profit: money(x.profit) });
++            return (
++              <div key={x.date} className="bar-col" title={label} role="img" aria-label={label}>
++                <div className="bar-value num">{x.sales ? money(x.sales) : ""}</div>
++                <div className="bar" style={{ height: `${(x.sales / max) * 120}px` }} />
++                <div className="small muted">{x.date.slice(8)}</div>
++              </div>
++            );
++          })}
++        </div>
++      </Card>}
++
+       <div className="cols2">
+         {d.cash.length > 0 && allows({ module: "money", roles: OFFICE }) && <Card title={t("nav.cashBooks")} actions={<a href="#/cash-books">{t("dash.all")}</a>}>
+           <Table rows={d.cash} cols={[{ h: t("dash.account"), c: (r) => <a href={`#/cash-books/${r.id}`}>{r.name}</a> }, { h: t("dash.balance"), r: true, c: (r) => <Money v={r.balance} />, total: (rs) => rs.reduce((a, r) => a + r.balance, 0) }]} />
+diff --git a/web/src/pages/DataPool.tsx b/web/src/pages/DataPool.tsx
+index 39d12b2..3de4039 100644
+--- a/web/src/pages/DataPool.tsx
++++ b/web/src/pages/DataPool.tsx
+@@ -6,7 +6,7 @@ import { t } from "../i18n";
+ import type { Key } from "../locales/en";
+ import { FINANCE, MANAGERS, act, fmtDT, live, money, nameIn, num, r2, setQuery, toastErr, toastOk, todayStr, useApi, useAuth, useLookups, useRoute, type Lookups } from "../lib";
+ import { APPROVERS } from "../nav";
+-import { Badge, Card, D, ErrorBox, Money, Page, RangeFilter, Table, useRange } from "../ui";
++import { Badge, Card, ClearFilters, D, ErrorBox, Money, Page, RangeFilter, Table, useRange } from "../ui";
+ import { RuleNote, useRuleAnswer } from "./Rules";
+ import { differs, ruled, useEmployees, type RecordRow } from "./Sales";
+ 
+@@ -97,7 +97,8 @@ export function DataPool() {
+               <option value="">{t("pool.anyStatus")}</option><option value="waiting">{t("pool.waiting")}</option><option value="pending">{t("pool.pending")}</option><option value="manager_approved">{t("pool.managerOk")}</option><option value="cfo_approved">{t("pool.approved")}</option><option value="rejected">{t("pool.rejected")}</option>
+             </select>
+             <select aria-label={t("pool.anyKind")} value={f.kind ?? ""} onChange={(e) => change({ kind: e.target.value })}><option value="">{t("pool.anyKind")}</option><option value="entry">{t("pool.kindEntry")}</option><option value="invoice_line">{t("pool.kindInvoice")}</option></select>
+-            <input placeholder={t("search.button")} aria-label={t("search.button")} defaultValue={f.q ?? ""} key={f.q ?? ""} onKeyDown={(e) => e.key === "Enter" && change({ q: (e.target as HTMLInputElement).value })} />
++            <input type="search" title={t("ui.enterSearch")} placeholder={t("search.button")} aria-label={t("search.button")} defaultValue={f.q ?? ""} key={f.q ?? ""} onKeyDown={(e) => e.key === "Enter" && change({ q: (e.target as HTMLInputElement).value })} />
++            <ClearFilters keys={["customer", "agent", "staff", "cashBook", "status", "kind", "q", "page"]} />
+           </RangeFilter>
+         </div>
+         {f.batch && <p className="note">{t("pool.batch")} <button className="lnk" onClick={() => change({ batch: null })}>{t("pool.noBatch")}</button></p>}
+@@ -121,7 +122,7 @@ export function DataPool() {
+           ...(can(...FINANCE) ? [{ h: t("pool.profit"), r: true, c: (r: RecordRow) => <Money v={r.profit ?? 0} /> }] : []),
+           { h: t("pool.status"), c: (r) => <><Badge text={t(r.status === "cfo_approved" ? "pool.approved" : r.status === "manager_approved" ? "pool.managerOk" : r.status === "rejected" ? "pool.rejected" : "pool.pending")} tone={r.status === "cfo_approved" ? "green" : r.status === "rejected" ? "red" : "amber"} />{r.status === "rejected" && r.rejectReason && <div className="small muted">{r.rejectReason}</div>}</> },
+           { h: "", c: (r) => (
+-            <span className="row">
++            <span className="row actions">
+               {mayChange(r) && <button className="lnk" onClick={() => { setEdit(r); window.scrollTo(0, 0); }}>{t("pool.edit")}</button>}
+               {mgr && (r.status === "pending" || (r.status === "manager_approved" && approver)) && <button className="lnk" onClick={() => approve(r)}>{t("pool.approve")}</button>}
+               {approvals && (r.status === "cfo_approved" ? approver : r.status === "manager_approved" && mgr) && <button className="lnk" onClick={() => one(r, "reopen")}>{t("pool.reopen")}</button>}
+diff --git a/web/src/pages/Hr.tsx b/web/src/pages/Hr.tsx
+index 083ff67..601db5c 100644
+--- a/web/src/pages/Hr.tsx
++++ b/web/src/pages/Hr.tsx
+@@ -1,5 +1,6 @@
+ import { useEffect, useMemo, useState } from "react";
+ import { api, download } from "../api";
++import { t } from "../i18n";
+ import { FINANCE, MANAGERS, act, daysUntil, fmtDate, go, monthLabel, money, nameIn, num, setQuery, thisMonth, todayStr, toastErr, useApi, useAuth, useLookups, useRoute } from "../lib";
+ import { Badge, Card, ConfirmButton, D, ErrorBox, Loading, Money, Page, Stat, Table, Tabs, sum } from "../ui";
+ 
+@@ -225,7 +226,7 @@ export function PayrollRunPage({ id }: { id: string }) {
+           </span> },
+         ]} />
+         {!draft && <div className="row noprint" style={{ marginTop: 10 }}>
+-          <select value={from} onChange={(e) => setFrom(e.target.value)}><option value="">Pay from…</option>{banks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
++          <select aria-label={t("ui.payFrom")} value={from} onChange={(e) => setFrom(e.target.value)}><option value="">Pay from…</option>{banks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+           <button className="btn sm" disabled={!from} onClick={() => act(async () => { const r = await api.post<{ paid: number }>(`/payroll/${id}/pay-all`, { from }); alert(`${r.paid} salaries paid.`); }).then(reload)}>Pay all unpaid</button>
+           <span className="muted small">Each salary is saved as an expense (advance recovery reduces the staff advance).</span>
+         </div>}
+diff --git a/web/src/pages/Money.tsx b/web/src/pages/Money.tsx
+index 897a0f3..d943a92 100644
+--- a/web/src/pages/Money.tsx
++++ b/web/src/pages/Money.tsx
+@@ -1,5 +1,6 @@
+ import { useState, type FormEvent } from "react";
+ import { api, qs } from "../api";
++import { t } from "../i18n";
+ import { FINANCE, act, fmtDate, live, money, nameIn, num, setQuery, todayStr, useApi, useAuth, useLookups, useRoute, waLink, type Lookups } from "../lib";
+ import { Badge, Card, ConfirmButton, D, ErrorBox, Loading, Money, Page, RangeFilter, Stat, Table, Tabs, sum, useRange } from "../ui";
+ import { Scans } from "../files";
+@@ -135,7 +136,7 @@ export function Expenses() {
+       </Card>
+       <Card>
+         <RangeFilter from={from} to={to}>
+-          <select value={type} onChange={(e) => setQuery({ type: e.target.value })}><option value="">All types</option><option value="expense">Expenses</option><option value="staff_advance">Staff advances</option><option value="owner_withdrawal">Partner withdrawals</option><option value="vat_payment">VAT payments</option></select>
++          <select aria-label={t("ui.type")} value={type} onChange={(e) => setQuery({ type: e.target.value })}><option value="">All types</option><option value="expense">Expenses</option><option value="staff_advance">Staff advances</option><option value="owner_withdrawal">Partner withdrawals</option><option value="vat_payment">VAT payments</option></select>
+         </RangeFilter>
+         {error && <ErrorBox error={error} />}
+         {scanFor && <Scans ownerType="expense" ownerId={scanFor} title="Receipts / bills" onClose={() => setScanFor(null)} />}
+@@ -289,7 +290,7 @@ export function Cards() {
+           <form className="row" style={{ marginTop: 10 }} onSubmit={async (e) => { e.preventDefault(); if (await act(() => api.post(`/cards/${pay.id}/pay`, { date: todayStr(), fromCashBookId: pay.from, amount: pay.amount }), "Card payment saved.")) { setPay(null); reload(); } }}>
+             <b>Pay {nameIn(lk.cashBooks, pay.id)}</b>
+             <input type="number" step="0.01" min="0.01" value={pay.amount} onChange={(e) => setPay({ ...pay, amount: num(e.target.value) })} style={{ width: 130 }} />
+-            <select required value={pay.from} onChange={(e) => setPay({ ...pay, from: e.target.value })}><option value="">From bank…</option>{lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
++            <select aria-label={t("ui.payFrom")} required value={pay.from} onChange={(e) => setPay({ ...pay, from: e.target.value })}><option value="">From bank…</option>{lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+             <button className="btn sm">Save</button><button type="button" className="lnk" onClick={() => setPay(null)}>Cancel</button>
+           </form>
+         )}
+@@ -358,7 +359,7 @@ function LoanDetail({ l, lk, onSaved }: { l: LoanView; lk: Lookups; onSaved: ()
+       <form className="row" onSubmit={async (e) => { e.preventDefault(); if (await act(async () => { const r = await api.post<{ principal: number; interest: number }>(`/loans/${l.cashBook.id}/pay`, p); return r; }, "Instalment saved — interest booked as an expense.")) { onSaved(); sched.reload(); } }}>
+         <input type="date" value={p.date} onChange={(e) => setP({ ...p, date: e.target.value })} />
+         <input type="number" step="0.01" min="0.01" value={p.amount} onChange={(e) => setP({ ...p, amount: num(e.target.value) })} style={{ width: 130 }} />
+-        <select required value={p.fromCashBookId} onChange={(e) => setP({ ...p, fromCashBookId: e.target.value })}><option value="">From…</option>{banks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
++        <select aria-label={t("ui.payFrom")} required value={p.fromCashBookId} onChange={(e) => setP({ ...p, fromCashBookId: e.target.value })}><option value="">From…</option>{banks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+         <button className="btn sm">Pay</button>
+       </form>
+       <h3>Repayment plan</h3>
+@@ -393,7 +394,7 @@ export function BankImport() {
+     <Page title="Bank statement">
+       <Card>
+         <div className="row"><label>Bank account
+-          <select value={book} onChange={(e) => setQuery({ book: e.target.value })}><option value="">Choose…</option>{lk.cashBooks.filter((c) => !c.archived && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
++          <select aria-label={t("ui.account")} value={book} onChange={(e) => setQuery({ book: e.target.value })}><option value="">Choose…</option>{lk.cashBooks.filter((c) => !c.archived && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+         </label></div>
+       </Card>
+       {book && <>
+@@ -401,7 +402,7 @@ export function BankImport() {
+           <p className="muted small">Paste the statement as CSV (from Excel or your bank): <b>date, description, amount</b> (− for money out) or <b>date, description, debit, credit</b>. Lines that match a payment, expense or govt fee within 3 days are matched automatically.</p>
+           <textarea rows={6} style={{ width: "100%" }} value={csv} onChange={(e) => setCsv(e.target.value)} placeholder={"2026-12-01,Card payment,-250.00\n02/12/2026,Customer transfer,1500"} />
+           <div className="row" style={{ marginTop: 8 }}>
+-            <input type="file" accept=".csv,.txt" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setCsv(await f.text()); }} />
++            <input type="file" aria-label={t("ui.file")} accept=".csv,.txt" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setCsv(await f.text()); }} />
+             <button className="btn" onClick={async () => {
+               await act(async () => { const r = await api.post<{ added: number; matched: number; skipped: number }>("/bank-lines/import", { cashBookId: book, csv }); alert(`${r.added} lines added, ${r.matched} matched, ${r.skipped} already imported.`); setCsv(""); }); lines.reload();
+             }}>Import</button>
+diff --git a/web/src/pages/Reports.tsx b/web/src/pages/Reports.tsx
+index 97dfcbb..2b86e82 100644
+--- a/web/src/pages/Reports.tsx
++++ b/web/src/pages/Reports.tsx
+@@ -1,16 +1,20 @@
+ import { useState } from "react";
+ import { api, qs } from "../api";
+-import { FINANCE, act, fmtDate, money, setQuery, todayStr, useApi, useAuth, useLookups, useRoute, waLink, type Settings } from "../lib";
+-import { Badge, Card, D, ErrorBox, Loading, LookBack, Money, Page, RangeFilter, Stat, Table, sum, useRange } from "../ui";
++import { t } from "../i18n";
++import { OFFICE } from "../nav";
++import { FINANCE, act, fmtDate, money, nameIn, setQuery, todayStr, useApi, useAuth, useLookups, useRoute, waLink, type Settings } from "../lib";
++import { Badge, Card, D, ErrorBox, Facts, Loading, LookBack, Money, Page, RangeFilter, Stat, Table, sum, useRange } from "../ui";
+ 
+ // ---------------- customers ----------------
+ interface CustRow { id: string; name: string; phone: string; tier: string; creditLimit: number | null; onHold: boolean; balance: number; entries: number; lastDate: string | null; billed: number }
+ export function Customers() {
+   const { data, error } = useApi<CustRow[]>("/reports/customers");
+   const [q, setQ] = useState("");
++  const lk = useLookups(), { session } = useAuth();
++  const group = new Map(lk?.customers.map((c) => [c.id, nameIn(lk.customerGroups, c.groupId)]));
+   const rows = data?.filter((c) => (c.name + " " + c.phone).toLowerCase().includes(q.toLowerCase()));
+   return (
+-    <Page title="Customers" actions={<a className="btn" href="#/lists/customers">Add / edit customers</a>}>
++    <Page title="Customers" actions={<><a className="btn2" href="#/lists/customers">Add / edit customers</a>{!session?.readOnly && <a className="btn" href="#/lists/customers?new=1">+ {t("cust.new")}</a>}</>}>
+       {error && <ErrorBox error={error} />}
+       <div className="grid">
+         <Stat label="Customers" value={data?.length ?? "…"} />
+@@ -18,10 +22,10 @@ export function Customers() {
+         <Stat label="Advances held" value={money(-sum((data ?? []).filter((c) => c.balance < 0), (c) => c.balance))} />
+       </div>
+       <Card>
+-        <div className="row filters"><input placeholder="Search name or phone" value={q} onChange={(e) => setQ(e.target.value)} /></div>
++        <div className="row filters"><input type="search" aria-label={t("search.button")} placeholder="Search name or phone" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+         <Table rows={rows} onRow={(c) => (location.hash = `/customers/${c.id}`)} cols={[
+           { h: "Customer", c: (c) => <><b>{c.name}</b>{c.onHold && <> <Badge text="On hold" tone="red" /></>}</> },
+-          { h: "Phone", c: (c) => c.phone }, { h: "Type", c: (c) => c.tier },
++          { h: "Phone", c: (c) => c.phone }, { h: t("cust.group"), c: (c) => group.get(c.id) ?? "" }, { h: "Type", c: (c) => <span className="first-big">{c.tier}</span> },
+           { h: "Entries", r: true, c: (c) => c.entries }, { h: "Last", c: (c) => <D v={c.lastDate} /> },
+           { h: "Credit limit", r: true, c: (c) => c.creditLimit !== null ? <Money v={c.creditLimit} /> : "" },
+           { h: "Balance", r: true, c: (c) => <Money v={c.balance} />, total: (rs) => sum(rs, (x) => x.balance) },
+@@ -37,18 +41,22 @@ interface Statement {
+   openItems: { id: string; kind: string; number: string; date: string; total: number; outstanding: number; days: number }[]; settings: Settings;
+ }
+ export function CustomerStatement({ id }: { id: string }) {
++  const { allows } = useAuth();
+   const { from, to } = useRange(todayStr().slice(0, 5) + "01-01");
+   const { data, error } = useApi<Statement>(`/reports/customers/${id}/statement${qs({ from, to })}`);
+   if (error) return <Page title="Statement"><ErrorBox error={error} /></Page>;
+   if (!data) return <Page title="Statement"><Loading /></Page>;
+   const s = data.settings;
++  const see = (to: string, key: "cust.invoices" | "cust.work" | "cust.entries", module: string) => allows({ module, roles: OFFICE }) && <a className="btn2" href={"#" + to}>{t(key)}</a>;
+   const wa = data.customer.phone ? waLink(data.customer.phone, `Dear ${data.customer.name}, your balance with ${s.businessName} is ${s.currency} ${money(data.balance)}. Thank you.`) : null;
+   return (
+     <Page title={`Statement — ${data.customer.name}`} actions={<>
++      {see(`/invoices?customer=${id}`, "cust.invoices", "sales")}{see(`/work?show=all&customer=${id}`, "cust.work", "daily")}{see(`/data-pool?period=all&customer=${id}`, "cust.entries", "daily")}
+       <a className="btn2" href={`#/invoices/new?customer=${id}`}>New invoice</a>
+       {wa && <a className="btn2" href={wa} target="_blank" rel="noreferrer">WhatsApp balance</a>}
+       <button className="btn2" onClick={() => window.print()}>Print / PDF</button>
+     </>}>
++      <Facts className="noprint" items={[[t("cust.dueNow"), <Money v={data.balance} />], [t("cust.opening"), <Money v={data.opening} />], [t("cust.closing"), <Money v={data.closing} />], [t("cust.openBills"), data.openItems.length]]} />
+       <div className="noprint"><RangeFilter from={from} to={to} /></div>
+       <div className="doc">
+         <div className="doc-head">
+@@ -221,7 +229,7 @@ export function Commission() {
+       {error && <ErrorBox error={error} />}
+       <Card>
+         <RangeFilter from={from} to={to}>
+-          {lk && <select value={payFrom} onChange={(e) => setPayFrom(e.target.value)}><option value="">Pay from…</option>{lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}
++          {lk && <select aria-label={t("ui.payFrom")} value={payFrom} onChange={(e) => setPayFrom(e.target.value)}><option value="">Pay from…</option>{lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}
+         </RangeFilter>
+         <Table rows={data} rowKey={(r) => r.group.id} cols={[
+           { h: "Group", c: (r) => <button className="lnk" onClick={() => setOpen(open === r.group.id ? null : r.group.id)}>{r.group.name}</button> },
+@@ -250,7 +258,7 @@ export function Expiry() {
+       {error && <ErrorBox error={error} />}
+       <Card>
+         <div className="row filters noprint">Show documents expiring within
+-          <select value={days} onChange={(e) => setQuery({ days: e.target.value })}>{["7", "15", "30", "60", "90", "180", "365"].map((d) => <option key={d} value={d}>{d} days</option>)}</select>
++          <select aria-label={t("ui.days")} value={days} onChange={(e) => setQuery({ days: e.target.value })}>{["7", "15", "30", "60", "90", "180", "365"].map((d) => <option key={d} value={d}>{d} days</option>)}</select>
+           (expired ones are always shown)
+         </div>
+         <Table rows={data} cols={[
+diff --git a/web/src/pages/Sales.tsx b/web/src/pages/Sales.tsx
+index 2b876e3..46e9228 100644
+--- a/web/src/pages/Sales.tsx
++++ b/web/src/pages/Sales.tsx
+@@ -3,7 +3,7 @@ import { ApiError, api, download, qs } from "../api";
+ import { CreditNote, ask, saveWithCredit } from "../ask";
+ import { t } from "../i18n";
+ import { FINANCE, MANAGERS, act, daysUntil, fmtDT, fmtDate, go, invalidateLookups, live, lossText, money, nameIn, num, r2, serviceNames, setQuery, todayStr, toastErr, toastOk, useApi, useAuth, useLookups, useRoute, waLink, type Settings } from "../lib";
+-import { Badge, Card, D, ErrorBox, Loading, Money, Page, RangeFilter, Table, Tabs, sum, useRange } from "../ui";
++import { Badge, Card, ClearFilters, D, ErrorBox, Loading, Money, Must, Page, Part, RangeFilter, Table, Tabs, sum, useRange } from "../ui";
+ import { APPROVERS, OFFICE } from "../nav";
+ import { EmployeeSelect } from "./Bulk";
+ import { RuleNote, askRules, useRuleAnswer, type RuleAnswer } from "./Rules";
+@@ -54,12 +54,13 @@ export function InvoiceList({ kind }: { kind: string }) {
+     </>}>
+       <Card>
+         <RangeFilter from={from} to={to}>
+-          <select value={status} onChange={(e) => setQuery({ status: e.target.value })}>
+-            <option value="">All</option>
++          <select aria-label={t("inv.status")} value={status} onChange={(e) => setQuery({ status: e.target.value })}>
++            <option value="">{t("inv.anyStatus")}</option>
+             {(quote ? ["Draft", "Converted", "Closed", "Cancelled"] : ["Unpaid", "Part paid", "Paid", "Cancelled"]).map((s) => <option key={s}>{s}</option>)}
+           </select>
+           <select aria-label={t("pool.customers")} value={customer} onChange={(e) => setQuery({ customer: e.target.value })}><option value="">{t("pool.customers")}</option>{lk?.customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+-          <input placeholder="Search no. or customer" defaultValue={q} onKeyDown={(e) => e.key === "Enter" && setQuery({ q: (e.target as HTMLInputElement).value })} />
++          <input key={q} type="search" aria-label={t("search.button")} title={t("ui.enterSearch")} placeholder="Search no. or customer" defaultValue={q} onKeyDown={(e) => e.key === "Enter" && setQuery({ q: (e.target as HTMLInputElement).value })} />
++          <ClearFilters keys={["status", "customer", "q", "from", "to"]} />
+         </RangeFilter>
+         {error && <ErrorBox error={error} />}
+         <Table rows={data} onRow={(r) => go(`/invoices/${r.id}`)} empty="No documents in this period." cols={[
+@@ -152,11 +153,11 @@ export function InvoiceForm({ id, kind: kindProp }: { id?: string; kind: string
+   if (!lk || (id && !existing.data)) return <Page title="Invoice">{existing.error ? <ErrorBox error={existing.error} /> : <Loading />}</Page>;
+   const debitBooks = lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard);
+   return (
+-    <Page title={id ? `Edit ${existing.data?.invoice.no}` : kind === "quotation" ? "New quotation" : "New invoice"}>
++    <Page at={kind === "quotation" ? "/invoices?kind=quotation" : "/invoices"} title={id ? `Edit ${existing.data?.invoice.no}` : kind === "quotation" ? "New quotation" : "New invoice"}>
+       <form onSubmit={submit}>
+-        <Card>
++        <Card title={t("inv.partHead")}>
+           <div className="form g4">
+-            <label>Date<input type="date" required value={head.date} onChange={(e) => setHead({ ...head, date: e.target.value })} /></label>
++            <label><Must>Date</Must><input type="date" required value={head.date} onChange={(e) => setHead({ ...head, date: e.target.value })} /></label>
+             <label>Customer
+               <select value={head.customerId} onChange={(e) => { setHead({ ...head, customerId: e.target.value }); setLines((ls) => ls.map((l) => ({ ...l, beneficiaryId: null }))); }}>
+                 <option value="">Walk-in customer</option>
+@@ -177,24 +178,24 @@ export function InvoiceForm({ id, kind: kindProp }: { id?: string; kind: string
+           </div>
+         </Card>
+         <Card title="Services" actions={lk.packages.length > 0 && (
+-          <select value="" onChange={(e) => addPackage(e.target.value)}><option value="">+ Add a package…</option>{lk.packages.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
++          <select aria-label={t("nav.packages")} value="" onChange={(e) => addPackage(e.target.value)}><option value="">+ Add a package…</option>{lk.packages.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+         )}>
+           <div className="table-wrap">
+             <table className="lines">
+-              <thead><tr><th>Service</th><th>Application no</th><th>Qty</th><th className="r">Govt fee</th><th className="r">Service charge</th><th className="r">Discount</th><th>{t("inv.lineDue")}</th><th>{t("inv.lineExpiry")}</th>{has("documents") && <th>{t("people.employee")}</th>}<th></th></tr></thead>
++              <thead><tr><th>Service</th><th>Application no</th><th className="r">Qty</th><th className="r">Govt fee</th><th className="r">Service charge</th><th className="r">Discount</th><th>{t("inv.lineDue")}</th><th>{t("inv.lineExpiry")}</th>{has("documents") && <th>{t("people.employee")}</th>}<th></th></tr></thead>
+               <tbody>
+                 {lines.map((l, i) => (
+                   <tr key={i}>
+-                    <td className="w-desc"><input list="services" value={l.description} onChange={(e) => setLine(i, { description: e.target.value })} onBlur={() => { if (l.description !== existing.data?.invoice.lines.find((x) => x.id === l.id)?.description) void byRule(i); }} placeholder="e.g. Visa renewal" /></td>
+-                    <td><input value={l.applicationNo} onChange={(e) => setLine(i, { applicationNo: e.target.value })} /></td>
+-                    <td style={{ width: 70 }}><input type="number" min="1" step="1" value={l.qty} onChange={(e) => setLine(i, { qty: num(e.target.value) })} /></td>
+-                    <td className="w-num"><input type="number" step="0.01" value={l.govFee} onChange={(e) => setLine(i, { govFee: num(e.target.value) })} /></td>
+-                    <td className="w-num"><input type="number" step="0.01" value={l.serviceFee} onChange={(e) => setLine(i, { serviceFee: num(e.target.value) })} /></td>
+-                    <td className="w-num"><input type="number" step="0.01" value={l.discount} onChange={(e) => setLine(i, { discount: num(e.target.value) })} /></td>
++                    <td className="w-desc"><input list="services" aria-label={`${t("pool.service")} ${i + 1}`} value={l.description} onChange={(e) => setLine(i, { description: e.target.value })} onBlur={() => { if (l.description !== existing.data?.invoice.lines.find((x) => x.id === l.id)?.description) void byRule(i); }} placeholder="e.g. Visa renewal" /></td>
++                    <td><input aria-label={`${t("bulk.applicationNo")} ${i + 1}`} value={l.applicationNo} onChange={(e) => setLine(i, { applicationNo: e.target.value })} /></td>
++                    <td style={{ width: 70 }}><input type="number" min="1" step="1" aria-label={`${t("inv.qty")} ${i + 1}`} value={l.qty} onChange={(e) => setLine(i, { qty: num(e.target.value) })} /></td>
++                    <td className="w-num"><input type="number" step="0.01" aria-label={`${t("bulk.amount")} ${i + 1}`} value={l.govFee} onChange={(e) => setLine(i, { govFee: num(e.target.value) })} /></td>
++                    <td className="w-num"><input type="number" step="0.01" aria-label={`${t("bulk.serviceCharge")} ${i + 1}`} value={l.serviceFee} onChange={(e) => setLine(i, { serviceFee: num(e.target.value) })} /></td>
++                    <td className="w-num"><input type="number" step="0.01" aria-label={`${t("bulk.cusDiscount")} ${i + 1}`} value={l.discount} onChange={(e) => setLine(i, { discount: num(e.target.value) })} /></td>
+                     <td style={{ width: 150 }}><input type="date" aria-label={`${t("inv.lineDue")} ${i + 1}`} value={l.dueDate ?? ""} onChange={(e) => setLine(i, { dueDate: e.target.value || null })} /></td>
+                     <td style={{ width: 150 }}><input type="date" aria-label={`${t("inv.lineExpiry")} ${i + 1}`} value={l.expiryDate ?? ""} onChange={(e) => setLine(i, { expiryDate: e.target.value || null })} /></td>
+                     {has("documents") && <td><EmployeeSelect label={`${t("people.employee")} ${i + 1}`} employees={employees} lk={lk} customerId={head.customerId} value={l.beneficiaryId ?? ""} onChange={(x) => setLine(i, { beneficiaryId: x || null })} /></td>}
+-                    <td><button type="button" className="lnk red" onClick={() => setLines(lines.length > 1 ? lines.filter((_, j) => j !== i) : [blankLine()])}>✕</button></td>
++                    <td><button type="button" className="lnk red" aria-label={t("bulk.remove", { n: i + 1 })} onClick={() => setLines(lines.length > 1 ? lines.filter((_, j) => j !== i) : [blankLine()])}>✕</button></td>
+                   </tr>
+                 ))}
+               </tbody>
+@@ -212,21 +213,22 @@ export function InvoiceForm({ id, kind: kindProp }: { id?: string; kind: string
+             </tbody>
+           </table>
+         </Card>
+-        <Card>
++        <Card title={t(!id && kind === "invoice" ? "inv.partPay" : "inv.partNote")}>
+           <div className="form g3">
+             <label className="wide">Note<textarea rows={2} value={head.note} onChange={(e) => setHead({ ...head, note: e.target.value })} /></label>
+             {!id && kind === "invoice" && <>
+               <label>Paid now<input type="number" step="0.01" min="0" value={paid} onChange={(e) => setPaid(num(e.target.value))} /></label>
+-              {paid > 0 && <label>Paid into<select required value={paidInto} onChange={(e) => setPaidInto(e.target.value)}><option value="">Choose…</option>{debitBooks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
++              {paid > 0 && <label><Must>Paid into</Must><select required value={paidInto} onChange={(e) => setPaidInto(e.target.value)}><option value="">Choose…</option>{debitBooks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
+             </>}
+             {id && <label className="wide">{t("inv.why")}<input maxLength={300} value={why.reason} onChange={(e) => setWhy({ ...why, reason: e.target.value })} /></label>}
+             {lk.settings.autoRules && can(...MANAGERS) && <label className="wide">{t("rule.invoiceReason")}<input maxLength={300} value={why.overrideReason} onChange={(e) => setWhy({ ...why, overrideReason: e.target.value })} /></label>}
+-            <div className="wide row">
+-              <button className="btn" disabled={busy}>{busy ? "Saving…" : id ? "Save changes" : kind === "quotation" ? "Save quotation" : "Save invoice"}</button>
+-              <button type="button" className="btn2" onClick={() => history.back()}>Cancel</button>
+-            </div>
+           </div>
+         </Card>
++        <div className="bar-foot">
++          <span className="total">Total<b><Money v={totals.total} /></b></span>
++          <button type="button" className="btn2" onClick={() => history.back()}>Cancel</button>
++          <button className="btn" disabled={busy}>{busy ? "Saving…" : id ? "Save changes" : kind === "quotation" ? "Save quotation" : "Save invoice"}</button>
++        </div>
+       </form>
+     </Page>
+   );
+@@ -291,7 +293,7 @@ export function InvoiceView({ id }: { id: string }) {
+   const debitBooks = lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard);
+ 
+   return (
+-    <Page title={`${quote ? "Quotation" : "Invoice"} ${inv.no}`} actions={<>
++    <Page at={quote ? "/invoices?kind=quotation" : "/invoices"} title={`${quote ? "Quotation" : "Invoice"} ${inv.no}`} actions={<>
+       {old && <a className="btn2" href={`#/invoices/${id}`}>{t("inv.present")}</a>}
+       {!old && !voided && !closed && inv.status !== "converted" && !locked && (!first || can(...MANAGERS)) && <a className="btn2" href={`#/invoices/${id}/edit`}>Edit</a>}
+       {locked && can(...APPROVERS) && <button className="btn2" onClick={unlock}>{t("inv.unlock")}</button>}
+@@ -379,7 +381,7 @@ export function InvoiceView({ id }: { id: string }) {
+             {state && state.outstanding > 0.005 && inv.customerId && (
+               <form className="row" style={{ marginTop: 10 }} onSubmit={async (e) => { e.preventDefault(); if (await act(() => api.post(`/invoices/${id}/payments`, { amount: payAmt, into: payInto }), "Payment saved.")) { setPayAmt(0); reload(); } }}>
+                 <input type="number" step="0.01" min="0.01" required placeholder={money(state.outstanding)} value={payAmt || ""} onChange={(e) => setPayAmt(num(e.target.value))} style={{ width: 130 }} />
+-                <select required value={payInto} onChange={(e) => setPayInto(e.target.value)}><option value="">Into…</option>{debitBooks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
++                <select aria-label={t("ui.payInto")} required value={payInto} onChange={(e) => setPayInto(e.target.value)}><option value="">Into…</option>{debitBooks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+                 <button className="btn sm">Take payment</button>
+                 <button type="button" className="lnk" onClick={() => setPayAmt(state.outstanding)}>Full</button>
+               </form>
+@@ -466,11 +468,12 @@ export function QuickEntry() {
+   };
+ 
+   return (
+-    <Page title="Quick entry">
+-      <form onSubmit={submit}>
++    <Page title="Quick entry" actions={<a className="btn2" href="#/bulk">{t("quick.toBulk")}</a>}>
++      <form onSubmit={submit} className="entry">
+         <Card>
+-          <div className="form g4">
+-            <label>Date<input type="date" required value={v.date} onChange={(e) => set({ date: e.target.value })} /></label>
++          <div className="form g3">
++            <Part>{t("quick.partWho")}</Part>
++            <label><Must>Date</Must><input type="date" required value={v.date} onChange={(e) => set({ date: e.target.value })} /></label>
+             <label>Customer
+               <select value={v.customerId} onChange={(e) => set({ customerId: e.target.value, newCustomer: "", beneficiaryId: "" })}>
+                 <option value="">Walk-in / new customer</option>{live(lk.customers).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+@@ -478,9 +481,11 @@ export function QuickEntry() {
+             </label>
+             {!v.customerId && <label>New customer name<input value={v.newCustomer} onChange={(e) => set({ newCustomer: e.target.value })} placeholder="Leave empty for walk-in" /></label>}
+             <label>Staff<select value={v.staffId} onChange={(e) => set({ staffId: e.target.value })}><option value="">—</option>{lk.staff.filter((s) => s.status === "active").map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+-            <label>Service<input required list="qe-services" value={v.application} onChange={(e) => set({ application: e.target.value })} /></label>
++            <label><Must>Service</Must><input required list="qe-services" value={v.application} onChange={(e) => set({ application: e.target.value })} /></label>
+             <datalist id="qe-services">{serviceNames(lk, true).map((s) => <option key={s} value={s} />)}</datalist>
+             <label>Application no<input value={v.applicationNo} onChange={(e) => set({ applicationNo: e.target.value })} /></label>
++
++            <Part>{t("quick.partAmounts")}</Part>
+             {!pkg && <>
+               <label>Govt fee<input type="number" step="0.01" value={v.amount} onChange={(e) => set({ amount: num(e.target.value) })} /></label>
+               <label>Service charge<input type="number" step="0.01" disabled={locked && !!answer && answer.serviceCharge !== null} value={v.serviceCharge} onChange={(e) => set({ serviceCharge: num(e.target.value) })} /></label>
+@@ -492,14 +497,16 @@ export function QuickEntry() {
+                 <option value="">—</option>{live(lk.cashBooks).map((c) => <option key={c.id} value={c.id}>{c.name}{c.isCustomerCard ? " (customer's card)" : c.isServiceAgentCard ? " (agent card)" : ""}</option>)}
+               </select>
+             </label>
++            <label className="check"><input type="checkbox" checked={v.vatApplicable} onChange={(e) => set({ vatApplicable: e.target.checked })} /> VAT on service charge</label>
++            {v.vatApplicable && <label className="check"><input type="checkbox" checked={v.vatInclusive} onChange={(e) => set({ vatInclusive: e.target.checked })} /> Amount includes VAT</label>}
++
++            <Part>{t("quick.partWork")}</Part>
+             {has("documents") && v.customerId && <label>{t("people.employee")}<EmployeeSelect label={t("people.employee")} employees={employees} lk={lk} customerId={v.customerId} value={v.beneficiaryId} onChange={(beneficiaryId) => set({ beneficiaryId })} /></label>}
+             <label>Due date<input type="date" value={v.dueDate} onChange={(e) => set({ dueDate: e.target.value })} /></label>
+             <label>Expiry date<input type="date" value={v.expiryDate} onChange={(e) => set({ expiryDate: e.target.value })} /></label>
+-            <label className="check"><input type="checkbox" checked={v.vatApplicable} onChange={(e) => set({ vatApplicable: e.target.checked })} /> VAT on service charge</label>
+-            {v.vatApplicable && <label className="check"><input type="checkbox" checked={v.vatInclusive} onChange={(e) => set({ vatInclusive: e.target.checked })} /> Amount includes VAT</label>}
+             <label className="check"><input type="checkbox" checked={v.byAgent} onChange={(e) => set({ byAgent: e.target.checked })} /> Done through a service agent</label>
+             {v.byAgent && <>
+-              <label>Agent<select required value={v.agentId} onChange={(e) => set({ agentId: e.target.value })}><option value="">Choose…</option>{live(lk.agents, v.agentId).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
++              <label><Must>Agent</Must><select required value={v.agentId} onChange={(e) => set({ agentId: e.target.value })}><option value="">Choose…</option>{live(lk.agents, v.agentId).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+               <label>Agent commission (to us)<input type="number" step="0.01" disabled={locked} value={v.agentCommission} onChange={(e) => set({ agentCommission: num(e.target.value) })} /></label>
+               <label>Agent fee (we pay)<input type="number" step="0.01" disabled={locked} value={v.agentFee} onChange={(e) => set({ agentFee: num(e.target.value) })} /></label>
+             </>}
+@@ -508,17 +515,27 @@ export function QuickEntry() {
+             {auto && pkg && <div className="wide small muted">{t("rule.package")}{can(...MANAGERS) && <label>{t("rule.packageReason")}<input value={v.overrideReason} onChange={(e) => set({ overrideReason: e.target.value })} /></label>}</div>}
+           </div>
+         </Card>
+-        <Card>
+-          <div className="form g4">
+-            {!pkg && <div><div className="muted small">Customer total</div><div className="stat-value">{money(total)}</div>{book?.isCustomerCard && <div className="small muted">Govt fee paid with customer's card</div>}</div>}
+-            {!pkg && <div>{can(...FINANCE) && <><div className="muted small">Our profit</div><div className="stat-value">{money(profit)}</div></>}{loss && <div className="small" style={{ color: "var(--red)" }}>⚠ This job {loss}</div>}</div>}
+-            <label>Paid now<input type="number" step="0.01" min="0" value={v.paid} onChange={(e) => set({ paid: num(e.target.value) })} /></label>
+-            {v.paid > 0 && <label>Paid into<select required value={v.paidInto} onChange={(e) => set({ paidInto: e.target.value })}><option value="">Choose…</option>{lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
+-            <CreditNote customerId={v.customerId} extra={pkg ? sum(pkg.steps, (x) => (book?.isCustomerCard ? 0 : x.govFee) + x.serviceCharge * (1 + (vatOn ? rate / 100 : 0))) : total} />
+-            {refused && <div className="wide err-box" role="alert">{refused}</div>}
+-            <div className="wide row"><button className="btn" disabled={busy || !!refused}>{busy ? "Saving…" : "Save"}</button>{!pkg && <button type="button" className="lnk" onClick={() => set({ paid: total })}>Paid in full</button>}</div>
+-          </div>
+-        </Card>
++        <aside>
++          <Card title={t("quick.partTotal")}>
++            {!pkg && <table className="sums"><tbody>
++              {!book?.isCustomerCard && <tr><td>{t("bulk.amount")}</td><td className="r"><Money v={v.amount} /></td></tr>}
++              <tr><td>{t("pool.serviceCharge")}</td><td className="r"><Money v={sc} /></td></tr>
++              {disc !== 0 && <tr><td>{t("bulk.cusDiscount")}</td><td className="r">−<Money v={disc} /></td></tr>}
++              {vatOn && <tr><td>VAT {rate}%</td><td className="r"><Money v={vat} /></td></tr>}
++              <tr className="grand"><td>Customer total</td><td className="r"><Money v={total} /></td></tr>
++              {book?.isCustomerCard && <tr><td colSpan={2} className="small muted">Govt fee paid with customer's card</td></tr>}
++              {can(...FINANCE) && <tr><td>Our profit</td><td className="r"><Money v={profit} /></td></tr>}
++            </tbody></table>}
++            <div className="form g1">
++              {loss && !pkg && <div className="note neg">⚠ This job {loss}</div>}
++              <label>Paid now<input type="number" step="0.01" min="0" value={v.paid} onChange={(e) => set({ paid: num(e.target.value) })} /></label>
++              {v.paid > 0 && <label><Must>Paid into</Must><select required value={v.paidInto} onChange={(e) => set({ paidInto: e.target.value })}><option value="">Choose…</option>{lk.cashBooks.filter((c) => !c.archived && c.type === "debit" && !c.isCustomerCard && !c.isServiceAgentCard).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
++              <CreditNote customerId={v.customerId} extra={pkg ? sum(pkg.steps, (x) => (book?.isCustomerCard ? 0 : x.govFee) + x.serviceCharge * (1 + (vatOn ? rate / 100 : 0))) : total} />
++              {refused && <div className="wide err-box" role="alert">{refused}</div>}
++              <div className="wide row"><button className="btn" disabled={busy || !!refused}>{busy ? "Saving…" : "Save"}</button>{!pkg && <button type="button" className="lnk" onClick={() => set({ paid: total })}>Paid in full</button>}</div>
++            </div>
++          </Card>
++        </aside>
+       </form>
+     </Page>
+   );
+@@ -539,20 +556,23 @@ export function WorkItems() {
+     <Page title="Work items">
+       <Tabs value={show} onChange={(v) => setQuery({ show: v })} tabs={[["pending", "Pending"], ["overdue", "Overdue"], ["completed", "Completed"], ["all", "All"]]} />
+       <Card>
+-        <div className="row filters"><input key={q} placeholder="Search service, app. no, customer" defaultValue={q} onKeyDown={(e) => e.key === "Enter" && setQuery({ q: (e.target as HTMLInputElement).value })} />
++        <div className="row filters"><input key={q} type="search" aria-label={t("search.button")} title={t("ui.enterSearch")} placeholder="Search service, app. no, customer" defaultValue={q} onKeyDown={(e) => e.key === "Enter" && setQuery({ q: (e.target as HTMLInputElement).value })} />
+           <select aria-label={t("pool.customers")} value={customer} onChange={(e) => setQuery({ customer: e.target.value })}><option value="">{t("pool.customers")}</option>{lk?.customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+           <select aria-label={t("work.expiry")} value={expiry} onChange={(e) => setQuery({ expiry: e.target.value })}><option value="">{t("work.anyExpiry")}</option><option value="expired">{t("work.expired")}</option><option value="soon">{t("work.soon")}</option><option value="none">{t("work.noExpiry")}</option></select>
+           {expiry === "soon" && <label>{t("work.days")}<input key={days} type="number" min="0" max="3650" style={{ width: 80 }} defaultValue={days || lk?.settings.expiryWarningDays} onKeyDown={(e) => e.key === "Enter" && setQuery({ days: (e.target as HTMLInputElement).value })} onBlur={(e) => e.target.value !== (days || String(lk?.settings.expiryWarningDays)) && setQuery({ days: e.target.value })} /></label>}
++          <ClearFilters keys={["q", "customer", "expiry", "days", "invoice"]} />
+         </div>
+         {data && data.length >= 500 && <p className="note">{t("work.first500")}</p>}
+         {error && <ErrorBox error={error} />}
+         {lk && <Table rows={rows} rowKey={(r) => r.id} cols={[
+-          { h: "Invoice", c: (r) => can(...OFFICE) ? <a href={`#/invoices/${r.invoiceId}`}>{r.txnNo}</a> : r.txnNo },
++          { h: "Invoice", c: (r) => can(...OFFICE) ? <a className="nowrap" href={`#/invoices/${r.invoiceId}`}>{r.txnNo}</a> : r.txnNo },
+           { h: "Date", c: (r) => <D v={r.date} /> },
+           { h: "Customer", c: (r) => nameIn(lk.customers, r.customerId) },
+           { h: "Service", c: (r) => <>{r.application}{r.applicationNo && <div className="small muted">{r.applicationNo}</div>}</> },
+           { h: "Due", c: (r) => r.dueDate ? <span className={r.workStatus !== "completed" && r.dueDate < todayStr() ? "neg" : ""}>{fmtDate(r.dueDate)}</span> : "" },
+           { h: t("work.expiry"), c: (r) => { const n = daysUntil(r.expiryDate); return n === null ? "" : <>{fmtDate(r.expiryDate)}<div className={"small " + (n < 0 ? "neg" : "muted")}>{t(n < 0 ? "work.expiredAgo" : "work.left", { n: Math.abs(n) })}</div></>; } },
++          ...(rows?.some((r) => r.staffId) ? [{ h: t("work.assigned"), c: (r: RecordRow) => nameIn(lk.staff, r.staffId) }] : []),
++          { h: t("work.state"), c: (r) => r.workStatus === "completed" ? <Badge text={t("work.finished")} tone="green" /> : r.dueDate && r.dueDate < todayStr() ? <Badge text={t("work.overdue")} tone="red" /> : <Badge text={t("work.open")} tone="amber" /> },
+           { h: "Done by / paid from", c: (r) => <WorkRow r={r} onSaved={reload} /> },
+         ]} />}
+       </Card>
+@@ -579,12 +599,12 @@ function WorkRow({ r, onSaved }: { r: RecordRow; onSaved: () => void }) {
+     onSaved();
+   };
+   return (
+-    <div className="row">
+-      <select value={v.agentId} onChange={(e) => pick(e.target.value)}><option value="">In-house</option>{live(lk.agents, v.agentId).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
+-      <select value={v.cashBookId} onChange={(e) => setV({ ...v, cashBookId: e.target.value })}><option value="">Paid from…</option>{live(lk.cashBooks, v.cashBookId).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
++    <div className="work-do">
++      <select aria-label={t("pool.agent")} value={v.agentId} onChange={(e) => pick(e.target.value)}><option value="">In-house</option>{live(lk.agents, v.agentId).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
++      <select aria-label={t("bulk.cashBookId")} value={v.cashBookId} onChange={(e) => setV({ ...v, cashBookId: e.target.value })}><option value="">Paid from…</option>{live(lk.cashBooks, v.cashBookId).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+       {v.agentId && <>
+-        <input type="number" step="0.01" title="Agent commission" disabled={locked} style={{ width: 90 }} value={v.agentCommission} onChange={(e) => setV({ ...v, agentCommission: num(e.target.value) })} />
+-        <input type="number" step="0.01" title="Agent fee" disabled={locked} style={{ width: 90 }} value={v.agentFee} onChange={(e) => setV({ ...v, agentFee: num(e.target.value) })} />
++        <input type="number" step="0.01" title="Agent commission" aria-label={t("pool.commission")} disabled={locked} value={v.agentCommission} onChange={(e) => setV({ ...v, agentCommission: num(e.target.value) })} />
++        <input type="number" step="0.01" title="Agent fee" aria-label={t("bulk.agentFee")} disabled={locked} value={v.agentFee} onChange={(e) => setV({ ...v, agentFee: num(e.target.value) })} />
+       </>}
+       <button className="btn2 sm" onClick={() => save("save")}>Save</button>
+       {r.workStatus === "completed"
+diff --git a/web/src/styles.css b/web/src/styles.css
+index da9eac8..c42be6a 100644
+--- a/web/src/styles.css
++++ b/web/src/styles.css
+@@ -1,154 +1,202 @@
++/* Colours and sizes used everywhere. Only logical sides (inline-start, inline-end), so that a right-to-left language needs no second set. */
+ :root {
+-  --brand: #1f4e79; --brand2: #2f6fa8; --ink: #1d2733; --mut: #6b7785; --line: #e2e7ee; --bg: #f4f6f9; --card: #fff;
+-  --green: #1f7a4d; --red: #b42318; --amber: #b7791f; --blue: #1f5fa8;
+-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size: 14px; color: var(--ink); background: var(--bg);
++  --nav: #172b43; --nav-on: #2c5585; --nav-text: #d6e0eb; --nav-mut: #9fb3c8;
++  --brand: #245cc2; --brand2: #174aab; --soft: #eaf1fd; --ink: #182d42; --mut: #5a6c7e; --line: #dfe6ed; --field: #b9c6d3; --bg: #f3f6f9; --card: #fff; --head: #f6f8fb;
++  --green: #07694f; --red: #ad3040; --amber: #87560f; --blue: #2453ad;
++  --pad: 18px;
++  font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.45; color: var(--ink); background: var(--bg);
+ }
+ * { box-sizing: border-box; }
++[hidden] { display: none !important; }
+ body { margin: 0; }
+-a { color: var(--brand2); text-decoration: none; }
++a { color: var(--brand); text-decoration: none; }
+ a:hover { text-decoration: underline; }
+-h1 { font-size: 22px; margin: 0; }
+-h2 { font-size: 16px; margin: 0; }
++h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.5px; margin: 0; overflow-wrap: anywhere; }
++h2 { font-size: 15px; margin: 0; }
++h3 { font-size: 14px; margin: 16px 0 8px; }
++.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+ 
+-/* layout */
+-.shell { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+-.side { background: var(--brand); color: #fff; padding: 14px 10px; overflow-y: auto; position: sticky; top: 0; height: 100vh; }
+-.side .brand { font-weight: 700; font-size: 18px; padding: 4px 8px 12px; }
+-.side .biz { font-size: 12px; opacity: .85; padding: 0 8px 10px; }
+-.side .grp { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .6; margin: 12px 8px 4px; }
+-.side a { display: block; color: #fff; padding: 6px 8px; border-radius: 6px; opacity: .92; }
+-.side a:hover { background: rgba(255,255,255,.12); text-decoration: none; }
+-.side a.on { background: rgba(255,255,255,.22); opacity: 1; font-weight: 600; }
++/* frame: menu, header, page */
++.shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
++.side { background: var(--nav); color: var(--nav-text); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
++.brand { display: flex; align-items: center; gap: 11px; padding: 17px 18px 15px; color: #fff; border-bottom: 1px solid #ffffff1c; }
++.brand strong { display: block; font-size: 18px; line-height: 1.1; letter-spacing: -.4px; }
++.brand small { color: var(--nav-mut); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
++.mark { width: 34px; height: 34px; border-radius: 9px; background: #2f69d2; display: grid; place-items: center; font-size: 20px; font-weight: 800; letter-spacing: -2px; }
++.side-in { flex: 1; overflow-y: auto; padding: 10px 9px 18px; scrollbar-width: thin; scrollbar-color: #4b6481 transparent; }
++.side .grp { padding: 9px 11px 5px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--nav-mut); }
++.nav1, .nav2 { display: flex; align-items: center; width: 100%; font: inherit; color: var(--nav-text); background: none; border: none; text-align: start; cursor: pointer; border-radius: 7px; }
++.nav1 { gap: 9px; padding: 9px 10px; min-height: 40px; font-size: 13.5px; font-weight: 550; letter-spacing: -.1px; }
++.nav1 .ico { color: #a9c6e4; } .nav1.in { color: #fff; font-weight: 650; }
++.nav2 { padding: 6px 11px; font-size: 13px; color: #c3d1e0; }
++.nav1:hover, .nav2:hover { background: #ffffff14; color: #fff; text-decoration: none; }
++.nav1.on, .nav2.on { background: var(--nav-on); color: #fff; font-weight: 650; }
++.nav1 .chev { width: 14px; height: 14px; margin-inline-start: auto; transition: transform .15s; }
++[dir="rtl"] .nav1 .chev { transform: scaleX(-1); } .nav1[aria-expanded="true"] .chev { transform: rotate(90deg); }
++.sub { margin: 1px 0 6px; margin-inline-start: 19px; padding-inline-start: 8px; border-inline-start: 1px solid #ffffff2b; }
++.side-foot { border-top: 1px solid #ffffff1c; padding: 11px 18px; font-size: 12px; color: var(--nav-mut); } .side-foot b { display: block; color: #e3ebf4; overflow-wrap: anywhere; }
+ .main { min-width: 0; }
+-.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 18px; position: sticky; top: 0; z-index: 5; }
+-.top .menu-btn { display: none; }
+-.page { padding: 18px; max-width: 1400px; }
+-.page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+-.banner { background: #fff4e5; border-bottom: 1px solid #f3d19e; padding: 8px 18px; color: #7a4b00; }
++.top { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 9px 24px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 8; }
++.top .menu-btn { display: none; } .push { flex: 1; }
++.mono { width: 34px; height: 34px; flex: none; border-radius: 8px; display: grid; place-items: center; background: #e7eef8; color: #2b4f7e; font-size: 12px; font-weight: 750; } .mono.round { border-radius: 50%; width: 32px; height: 32px; }
++.company { min-width: 0; max-width: 260px; } .company b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .company select { width: 100%; font-weight: 650; } .role-m { display: none; font-size: 12px; line-height: 1.25; color: var(--mut); }
++.find { display: flex; align-items: center; gap: 9px; flex: 0 1 300px; min-width: 120px; font: inherit; color: var(--mut); text-align: start; cursor: pointer; background: #f7f9fb; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; }
++.find span { flex: 1; } .find:hover { border-color: #a9c3e6; background: #fff; }
++.who { display: flex; align-items: center; gap: 9px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px 4px 6px; min-width: 0; } [dir="rtl"] .who { padding: 4px 6px 4px 10px; }
++.who { flex: none; } .top .btn { white-space: nowrap; flex: none; }
++.who:hover { text-decoration: none; border-color: #a9c3e6; } .who b, .who small { display: block; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; } .who b { font-size: 13px; } .who small { font-size: 12px; color: var(--mut); }
++.out { display: inline-flex; align-items: center; gap: 7px; } [dir="rtl"] .out .ico { transform: scaleX(-1); }
++.page { padding: 20px 24px 40px; max-width: 1600px; margin: 0 auto; }
++.crumb { display: flex; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--mut); margin-bottom: 8px; } .crumb a { color: var(--mut); text-decoration: underline transparent; } .crumb a:hover { color: var(--brand); text-decoration-color: currentColor; }
++.crumb > * + *::before { content: "›"; margin: 0 8px; display: inline-block; color: #8696a6; } [dir="rtl"] .crumb > * + *::before { content: "‹"; }
++.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 16px; margin-bottom: 18px; flex-wrap: wrap; } .page-head p { margin: 4px 0 0; color: var(--mut); }
++.banner { background: #fff4e0; border-bottom: 1px solid #f0d3a2; padding: 8px 24px; color: #6f4605; }
+ 
+ /* blocks */
+-.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+-.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
++.card { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 16px var(--pad); margin-bottom: 16px; box-shadow: 0 2px 5px #203d5106; min-width: 0; }
++.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: -16px calc(var(--pad) * -1) 14px; padding: 11px var(--pad); min-height: 48px; border-bottom: 1px solid var(--line); border-radius: 9px 9px 0 0; background: #fff; }
+ .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+-.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 14px; }
+-.cols2 { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+-.stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+-.stat-label { color: var(--mut); font-size: 12px; }
+-.stat-value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+-.stat-sub { color: var(--mut); font-size: 12px; margin-top: 2px; }
++.grid { display: grid; gap: 13px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin-bottom: 16px; }
++.cols2 { display: grid; gap: 0 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; } .cols2.lead { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); align-items: stretch; }
++.stat { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
++.stat-label { color: var(--mut); font-size: 13px; font-weight: 550; } .stat-label a { color: inherit; display: flex; justify-content: space-between; gap: 6px; } .stat-label a::after { content: "↗"; color: var(--brand); } [dir="rtl"] .stat-label a::after { content: "↖"; }
++.stat-value { font-size: 23px; font-weight: 700; letter-spacing: -.5px; line-height: 1.2; margin-top: 7px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
++.stat-sub { color: var(--mut); font-size: 12px; margin-top: 5px; }
+ .stat.green .stat-value { color: var(--green); } .stat.red .stat-value { color: var(--red); } .stat.amber .stat-value { color: var(--amber); }
++.facts { display: flex; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 9px; margin-bottom: 16px; overflow: hidden; }
++.facts > div { flex: 1 1 150px; min-width: 0; padding: 11px var(--pad); border-inline-end: 1px solid var(--line); } .facts > div:last-child { border-inline-end: 0; }
++.facts small { display: block; color: var(--mut); font-size: 12px; } .facts b { display: block; margin-top: 2px; font-size: 17px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+ .muted { color: var(--mut); } .pad { padding: 14px 4px; } .small { font-size: 12px; }
+-.err-box { background: #fdecea; color: var(--red); border: 1px solid #f5c2bd; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+-.note { background: #eef5fc; border: 1px solid #cfe2f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+-.badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #eef1f5; color: #4a5562; }
+-.badge.green { background: #e3f4ea; color: var(--green); } .badge.red { background: #fdecea; color: var(--red); }
+-.badge.amber { background: #fff4e0; color: var(--amber); } .badge.blue { background: #e6effa; color: var(--blue); }
++.empty { text-align: center; padding: 30px 12px; }
++.loading::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-inline-end: 9px; vertical-align: -2px; border: 2px solid #c6d4e4; border-top-color: var(--brand); border-radius: 50%; animation: turn .8s linear infinite; }
++@keyframes turn { to { transform: rotate(360deg); } }
++.err-box, .note { border: 1px solid; border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; }
++.err-box ~ .loading, .err-box ~ * .loading { display: none; } /* the error says it; do not go on "loading" next to it */
++.err-box { background: #fdeced; color: #99202f; border-color: #f1c3c8; } .note { background: #eef4fd; border-color: #cbdcf4; }
++.badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 650; background: #eaeff4; color: #4b5e71; white-space: nowrap; }
++td .badge::before, .alerts .badge::before, h2 .badge::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: currentColor; }
++.badge.green { background: #e4f4ed; color: var(--green); } .badge.red { background: #fce9eb; color: var(--red); } .badge.amber { background: #fff1da; color: var(--amber); } .badge.blue { background: #e7efff; color: var(--blue); }
+ 
+-/* tables */
++/* tables: they reach the edge of their card; only a wide table scrolls sideways, never the page */
+ .table-wrap { overflow-x: auto; }
++.card > .table-wrap { margin-inline: calc(var(--pad) * -1); border-top: 1px solid var(--line); } .card > .table-wrap + :not(.sel) { margin-top: 12px; } .card > .card-head + .table-wrap { margin-top: -14px; border-top: none; } .card > .table-wrap:last-child { margin-bottom: -16px; border-radius: 0 0 9px 9px; }
++.card > .table-wrap > table > * > tr > :first-child { padding-inline-start: var(--pad); } .card > .table-wrap > table > * > tr > :last-child { padding-inline-end: var(--pad); }
+ table { width: 100%; border-collapse: collapse; }
+-th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+-th { font-size: 12px; color: var(--mut); font-weight: 600; background: #fafbfc; white-space: nowrap; }
+-tfoot td { font-weight: 700; background: #fafbfc; }
++th, td { padding: 9px 10px; border-bottom: 1px solid #e8edf2; text-align: start; vertical-align: top; }
++th { font-size: 12px; color: var(--mut); font-weight: 650; background: var(--head); white-space: nowrap; border-bottom-color: var(--line); }
++tbody tr:last-child td { border-bottom-color: transparent; } tfoot td { font-weight: 700; background: var(--head); border-top: 1px solid var(--line); border-bottom: none; }
+ .r { text-align: end; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .neg { color: var(--red); }
+-tr.click { cursor: pointer; } tr.click:hover td { background: #f6f9fc; }
++tbody tr:hover td { background: #f8fafd; } tr.click { cursor: pointer; } tr.click:hover td { background: #f0f5fd; }
+ 
+ /* forms */
+-.form { display: grid; gap: 10px 14px; align-items: end; }
+-.form.g1 { grid-template-columns: 1fr; } .form.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-.form.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .form.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+-.form .wide { grid-column: 1 / -1; }
+-label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+-label.check { flex-direction: row; align-items: center; gap: 6px; }
+-.lbl { color: #44505d; } .req { color: var(--red); margin-inline-start: 2px; }
+-input, select, textarea { font: inherit; padding: 7px 9px; border: 1px solid #cdd5df; border-radius: 7px; background: #fff; color: var(--ink); min-width: 0; }
+-input:focus, select:focus, textarea:focus { outline: 2px solid #b9d3ee; border-color: var(--brand2); }
+-:is(a, button, [tabindex="0"]):focus-visible { outline: 3px solid #f0a020; outline-offset: 1px; }
++.form { display: grid; gap: 13px 16px; align-items: start; }
++.form.g1 { grid-template-columns: 1fr; } .form.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .form.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
++.form .wide { grid-column: 1 / -1; } .form > .check { align-self: center; } .form > div:not(.wide):has(> button) { align-self: end; }
++.form-part { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--mut); border-bottom: 1px solid var(--line); padding-bottom: 5px; margin: 6px 0 0; } .form-part:first-child { margin-top: 0; }
++label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 550; min-width: 0; } label > * { font-weight: 400; } label > .lbl { font-weight: 550; }
++label.check { flex-direction: row; align-items: center; gap: 7px; font-weight: 400; }
++.req { color: var(--red); margin-inline-start: 2px; }
++input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--field); border-radius: 6px; background: #fff; color: var(--ink); min-width: 0; max-width: 100%; }
++select { text-overflow: ellipsis; } input::placeholder, textarea::placeholder { color: #66788a; }
++input:focus, select:focus, textarea:focus { outline: 3px solid #a9c5f5; outline-offset: 0; border-color: var(--brand); }
++:is(a, button, summary, [tabindex="0"]):focus-visible { outline: 3px solid #e08c12; outline-offset: 1px; } .side :is(a, button):focus-visible { outline-color: #ffc062; outline-offset: -2px; } tr:focus-visible { outline-offset: -3px; }
++[aria-invalid="true"] { border-color: var(--red); background: #fff5f6; }
+ main:focus { outline: none; }
+-input:disabled, select:disabled { background: #f1f4f8; color: var(--mut); }
+-input[type="checkbox"] { width: 16px; height: 16px; }
+-.filters label { flex-direction: row; align-items: center; }
++input:disabled, select:disabled { background: #eff3f7; color: var(--mut); }
++input[type="checkbox"] { width: 16px; height: 16px; padding: 0; accent-color: var(--brand); flex: none; }
++.filters { margin-bottom: 14px; } .row + div > .filters { margin-top: 10px; } .filters label { flex-direction: row; align-items: center; } .filters select { max-width: 190px; } .filters > input { flex: 0 1 260px; }
+ .multi-box { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 10px; max-height: 220px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+-.btn, .btn2, .lnk { font: inherit; cursor: pointer; border-radius: 7px; }
+-.btn { background: var(--brand); color: #fff; border: 1px solid var(--brand); padding: 7px 14px; font-weight: 600; }
+-.btn:hover { background: var(--brand2); } .btn:disabled { opacity: .6; cursor: default; }
+-.btn2 { background: #fff; color: var(--brand); border: 1px solid #c5d3e3; padding: 6px 12px; }
+-.btn2:hover { background: #f1f6fb; }
+-.btn.sm, .btn2.sm { padding: 4px 9px; font-size: 13px; }
+-.lnk { background: none; border: none; color: var(--brand2); padding: 0 4px; }
+-.lnk.red { color: var(--red); } .lnk:hover { text-decoration: underline; }
+-.file { position: relative; cursor: pointer; } .file input { position: absolute; inset: 0; width: 1px; height: 1px; padding: 0; opacity: 0; } .file:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+-.tabs button { font: inherit; background: none; border: none; padding: 8px 12px; cursor: pointer; color: var(--mut); border-bottom: 2px solid transparent; }
+-.tabs button.on { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
++.btn, .btn2, .lnk { font: inherit; cursor: pointer; border-radius: 6px; } a.btn:hover, a.btn2:hover { text-decoration: none; }
++.btn, .btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 13px; font-weight: 600; }
++.btn { background: var(--brand); color: #fff; border: 1px solid var(--brand); } .btn:hover { background: var(--brand2); }
++.btn2 { background: #fff; color: var(--ink); border: 1px solid #c9d5e1; } .btn2:hover { background: #f2f6fc; border-color: #a9c3e6; }
++.btn:disabled, .btn2:disabled { opacity: .55; cursor: default; } .btn.sm, .btn2.sm { min-height: 30px; padding: 4px 10px; font-size: 13px; }
++.lnk { background: none; border: none; color: var(--brand); padding: 2px 4px; } .lnk.red { color: var(--red); } .lnk:hover { text-decoration: underline; }
++.file { position: relative; cursor: pointer; font-size: inherit; flex-direction: row; } .file input { position: absolute; inset: 0; width: 1px; height: 1px; padding: 0; opacity: 0; } .file:focus-within { outline: 3px solid #e08c12; outline-offset: 1px; }
++.tabs { display: flex; gap: 4px 20px; border-bottom: 1px solid var(--line); margin-bottom: 16px; flex-wrap: wrap; }
++.tabs button { font: inherit; font-weight: 600; background: none; border: none; padding: 9px 2px; cursor: pointer; color: var(--mut); border-bottom: 2px solid transparent; margin-bottom: -1px; } .tabs button:hover { color: var(--ink); } .tabs button.on { color: var(--brand); border-bottom-color: var(--brand); }
+ 
+-/* lines editor (invoice) */
+-.lines td { padding: 4px; } .lines input { width: 100%; }
+-.lines .w-desc { min-width: 220px; } .lines .w-num { width: 110px; min-width: 88px; }
++/* entry with the amounts beside it */
++.entry { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr); gap: 16px; align-items: start; } .entry > aside { position: sticky; top: 78px; }
++.sums { width: 100%; } .sums td { border: none; padding: 5px 0; background: none !important; } .sums .grand td { border-top: 1px solid var(--line); font-size: 18px; font-weight: 700; padding-top: 10px; }
++.sums + .form { margin-top: 12px; }
++.bar-foot { position: sticky; bottom: 0; z-index: 4; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 -4px 14px #162e4412; padding: 10px var(--pad); } .bar-foot .total { margin-inline-end: auto; display: inline-flex; gap: 8px; align-items: baseline; } .bar-foot .total b { font-size: 18px; }
+ 
+-.bulk td { padding: 2px 3px; } .bulk input, .bulk select { padding: 5px 6px; } .bulk select { max-width: 150px; } .bulk tr.bad td { background: #fdf3f2; } .bulk tr.again td { background: #fff9ec; }
+-.bulk tr:has(+ .why) td { border-bottom: none; } .bulk .why td { padding: 0 6px 6px; white-space: normal; } .bulk .why div { position: sticky; inset-inline-start: 34px; width: fit-content; max-width: min(900px, 75vw); }
+-.btn2[aria-pressed="true"] { background: #e6effa; border-color: var(--brand2); font-weight: 600; } .nowrap { white-space: nowrap; }
+-.pager { justify-content: space-between; margin: 10px 0; }
+-.sel { position: sticky; bottom: 0; background: #eef5fc; border: 1px solid #cfe2f5; border-radius: 8px; padding: 8px 12px; margin-top: 10px; }
+-.struck td { text-decoration: line-through; color: var(--mut); } .struck td .badge { text-decoration: none; display: inline-block; }
++/* lines of an invoice, and bulk entry */
++.lines td { padding: 4px; vertical-align: middle; } .lines th { padding: 8px 4px; } .lines input:not([type="checkbox"]), .lines select { width: 100%; } .lines tbody tr:hover td { background: none; }
++.lines .w-desc { min-width: 220px; } .lines .w-num { width: 110px; min-width: 88px; } .lines td:has(> input:not([type])) { min-width: 120px; } .lines td > input[type="number"] { min-width: 62px; } .lines input[type="number"] { text-align: end; font-variant-numeric: tabular-nums; }
++.sheet { max-height: max(340px, calc(100vh - 330px)); overflow: auto; } .sheet thead th { position: sticky; top: 0; z-index: 2; } .sheet :is(td, th):first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--head); min-width: 40px; } .sheet thead th:first-child { z-index: 3; }
++.card > .sheet.table-wrap > table > * > tr > :first-child { padding-inline-start: 12px; } .card > .sheet + .row { margin-top: 12px; }
++.bulk td { padding: 2px 3px; } .bulk td[data-f="applicationNo"] { min-width: 96px; } .bulk input, .bulk select { padding: 6px; border-color: #ccd6e0; } .bulk select { min-width: 110px; max-width: 170px; } .bulk tr.bad td { background: #fdf2f3; } .bulk tr.again td { background: #fff8ea; } .bulk tbody tr.bad:hover td { background: #fdf2f3; }
++.bulk tr:has(+ .why) td { border-bottom: none; } .bulk .why td { padding: 0 6px 7px; white-space: normal; } .bulk .why div { position: sticky; inset-inline-start: 46px; width: fit-content; max-width: min(900px, 75vw); }
++.work-do { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .work-do select { width: 150px; } .work-do input { width: 90px; } .work-do :is(select, input) { padding: 5px 7px; }
++.btn2[aria-pressed="true"] { background: var(--soft); border-color: var(--brand); color: var(--brand2); } .nowrap { white-space: nowrap; } .first-big { text-transform: capitalize; }
++.pager { justify-content: space-between; margin: 12px 0; } .actions .lnk { padding: 1px 3px; } .actions { gap: 2px 6px; min-width: 130px; } .work-do { min-width: 265px; }
++.sel { position: sticky; bottom: 0; z-index: 3; background: var(--soft); border: 1px solid #bcd1f2; border-radius: 8px; padding: 9px 12px; margin-top: 12px; }
++.struck td { text-decoration: line-through; color: var(--mut); } .struck td .badge { text-decoration: none; display: inline-flex; }
+ 
+-/* auth pages */
+-.auth { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+-.auth .card { width: 100%; max-width: 420px; }
+-.auth h1 { margin-bottom: 4px; }
++/* sign-in pages */
++.auth { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(var(--nav) 0 240px, var(--bg) 240px); }
++.auth .card { width: 100%; max-width: 420px; padding: 26px; box-shadow: 0 12px 34px #162e4426; } .auth h1 { margin-bottom: 4px; } .auth > .muted { color: #fff; }
+ 
+-/* toasts */
++/* messages */
+ .toasts { position: fixed; inset-inline-end: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 50; }
+-.toast { padding: 10px 14px; border-radius: 8px; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.15); max-width: 420px; cursor: pointer; }
+-.toast.ok { background: var(--green); } .toast.err { background: var(--red); }
++.toast { padding: 11px 14px; border-radius: 8px; color: #fff; box-shadow: 0 8px 26px #0d213644; max-width: 440px; cursor: pointer; } .toast.ok { background: var(--green); } .toast.err { background: var(--red); }
++.toast button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; margin-inline-start: 10px; }
+ 
+-/* print: invoices, statements, payslips */
+-.doc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px; max-width: 900px; overflow-x: auto; }
+-.doc-head { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid var(--brand); padding-bottom: 12px; margin-bottom: 14px; }
+-.doc-title { font-size: 24px; font-weight: 700; color: var(--brand); text-transform: uppercase; }
+-.totals { margin-inline-start: auto; width: 320px; } .totals td { border: none; padding: 3px 8px; } .totals tr.grand td { font-weight: 700; border-top: 2px solid var(--ink); }
++/* documents: invoice, statement, payslip */
++.doc { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 30px; max-width: 920px; margin-bottom: 16px; overflow-x: auto; }
++.doc-head { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid var(--nav); padding-bottom: 12px; margin-bottom: 14px; }
++.doc-title { font-size: 23px; font-weight: 700; color: var(--nav); text-transform: uppercase; }
++.totals { margin-inline-start: auto; width: 320px; max-width: 100%; } .totals td { border: none; padding: 4px 8px; background: none !important; } .totals tr.grand td { font-weight: 700; border-top: 2px solid var(--ink); }
++
++/* dashboard */
++.alerts { list-style: none; margin: 0; padding: 0; } .alerts li { display: flex; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #e8edf2; } .alerts li:first-child { padding-top: 0; } .alerts li:last-child { border: none; padding-bottom: 0; } .alerts .badge { flex: none; }
++.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .tasks a { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); font-weight: 600; font-size: 13px; } .tasks a:hover { background: var(--soft); border-color: #a9c3e6; text-decoration: none; } .tasks .ico { color: var(--brand); }
++.bars { display: flex; align-items: flex-end; gap: 10px; height: 175px; }
++.bar-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; } .bar { width: 100%; max-width: 54px; background: #3b6ec5; border-radius: 4px 4px 0 0; min-height: 2px; } .bar-value { font-size: 12px; color: var(--mut); }
++/* attendance grid */
++table.att th, table.att td { padding: 4px 3px; font-size: 12px; min-width: 24px; } table.att td:first-child { white-space: nowrap; min-width: 140px; }
++/* scans */
++.scans { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0 12px; background: var(--head); }
++.scan-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; } .scan-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
++/* skip link, search, New and questions */
++.skip { position: fixed; top: -60px; inset-inline-start: 12px; z-index: 60; background: #fff; padding: 10px 14px; border-radius: 0 0 8px 8px; } .skip:focus { top: 0; }
++kbd { font: inherit; font-size: 11px; color: var(--mut); background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
++.palette { width: min(620px, calc(100vw - 24px)); margin-top: 10vh; border: none; border-radius: 12px; padding: 16px; color: var(--ink); box-shadow: 0 18px 60px #0d213655; } .palette::backdrop { background: #14233780; }
++.palette-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; } .palette-head input { flex: 1; font-size: 16px; }
++.palette ul { list-style: none; margin: 0 0 8px; padding: 2px; max-height: 50vh; overflow-y: auto; border-radius: 8px; } .palette li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 7px; cursor: pointer; } .palette li.on { background: var(--soft); }
+ 
++@media (max-width: 1180px) {
++  .who-text b { max-width: 110px; } .out span { display: none; } .find kbd { display: none; } .top { padding-inline: 16px; } .page { padding-inline: 16px; }
++  .entry { grid-template-columns: 1fr; } .entry > aside { position: static; }
++  .form.g4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
++}
++@media screen and (max-width: 1180px) {
++  /* narrow tables scroll sideways instead of breaking dates and numbers over three lines */
++  .table-wrap > table:not(.lines):not(.bulk) td:not(:has(input, select)) { min-width: 116px; }
++}
+ @media (max-width: 900px) {
+-  .shell { grid-template-columns: 1fr; }
+-  .side { position: fixed; z-index: 20; width: 250px; inset-inline-start: 0; visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
++  .shell { grid-template-columns: minmax(0, 1fr); }
++  .side { position: fixed; z-index: 20; width: min(280px, 86vw); inset-inline-start: 0; visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
+   [dir="rtl"] .side { transform: translateX(100%); }
+   .shell .side.open { transform: none; visibility: visible; }
+-  .shade { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 15; }
+-  .top { flex-wrap: wrap; padding: 8px 12px; } .top kbd { display: none; } .page { padding: 12px; }
+-  .top .menu-btn { display: inline-block; }
+-  .form.g3, .form.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-  .cols2 { grid-template-columns: 1fr; }
++  .shade { position: fixed; inset: 0; background: #14233780; z-index: 15; }
++  .top .menu-btn { display: inline-flex; padding: 7px 9px; } .find { flex: none; min-width: 0; padding: 8px; } .find span { display: none; }
++  .form.g3, .form.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols2.lead { grid-template-columns: minmax(0, 1fr); }
++  .lnk { min-height: 28px; }
+ }
++@media (max-width: 560px) {
++  :root { --pad: 13px; }
++  .top { gap: 7px; padding: 8px 10px; } .top > .mono, .who-text { display: none; } .who { border: none; padding: 0 !important; } .company { flex: 1; } .role-m { display: block; } .push { display: none; } .top .out { padding: 7px 9px; }
++  .page { padding: 14px 12px 30px; } h1 { font-size: 22px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } .stat { padding: 11px 12px; } .stat-value { font-size: 18px; } .bar-value { display: none; }
++  .form.g2, .form.g3, .form.g4 { grid-template-columns: minmax(0, 1fr); } .entry .form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 12px; } .doc { padding: 16px; } .filters > *, .filters select { max-width: 100%; flex: 1 1 140px; } .filters label input { flex: 1; }
++}
++@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation-duration: 3s !important; } }
+ @media print {
++  .skip, .side, .top, .noprint, .banner, .toasts, .bar-foot { display: none !important; }
+   .doc thead { display: table-header-group; } .doc tr, .doc p { break-inside: avoid; } .doc .totals { break-inside: avoid; }
+-  .side, .top, .noprint, .banner, .toasts { display: none !important; }
+-  .doc { overflow: visible; max-width: none; } .shell { display: block; } .page { padding: 0; } .card, .doc { border: none; padding: 0; }
++  .shell { display: block; } .page { padding: 0; max-width: none; } .card, .doc { border: none; padding: 0; box-shadow: none; } .doc { overflow: visible; max-width: none; } .card-head { margin: 0 0 8px; padding: 0; border: none; min-height: 0; }
++  .card > .table-wrap { margin: 0 !important; overflow: visible; } .sheet { max-height: none; }
+   body { background: #fff; }
+ }
+-
+-/* dashboard */
+-.alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+-.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 10px; }
+-.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+-.bar { width: 100%; max-width: 46px; background: var(--brand2); border-radius: 5px 5px 0 0; min-height: 2px; }
+-/* attendance grid */
+-table.att th, table.att td { padding: 4px 3px; font-size: 12px; min-width: 24px; }
+-table.att td:first-child { white-space: nowrap; min-width: 140px; }
+-h3 { font-size: 14px; margin: 16px 0 8px; }
+-/* scans */
+-.scans { border: 1px solid var(--line, #e3e7ec); border-radius: 8px; padding: 10px 12px; margin: 8px 0 12px; background: #fafbfc; }
+-.scan-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+-.scan-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+-/* skip link, search and New */
+-.skip { position: fixed; top: -60px; inset-inline-start: 12px; z-index: 60; background: #fff; padding: 10px 14px; border-radius: 0 0 8px 8px; }
+-.skip:focus { top: 0; }
+-.toast button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; margin-inline-start: 10px; }
+-kbd { font: inherit; font-size: 11px; color: var(--mut); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+-.palette { width: min(620px, calc(100vw - 24px)); margin-top: 10vh; border: 1px solid var(--line); border-radius: 12px; padding: 14px; color: var(--ink); }
+-.palette::backdrop { background: rgba(20,30,45,.4); }
+-.palette-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+-.palette-head input { flex: 1; font-size: 16px; }
+-.palette ul { list-style: none; margin: 0 0 8px; padding: 2px; max-height: 50vh; overflow-y: auto; border-radius: 8px; }
+-.palette li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 7px; cursor: pointer; }
+-.palette li.on { background: #e6effa; }
+diff --git a/web/src/ui.tsx b/web/src/ui.tsx
+index 08f419d..07747b7 100644
+--- a/web/src/ui.tsx
++++ b/web/src/ui.tsx
+@@ -1,32 +1,53 @@
+ /* Reusable UI pieces: layout blocks, tables, form fields, generic record form. */
+ import { useState, type FormEvent, type ReactNode } from "react";
+ import { t } from "./i18n";
+-import { fmtDate, money, setQuery, monthStart, todayStr, useRoute } from "./lib";
++import { fmtDate, money, setQuery, monthStart, todayStr, useAuth, useRoute } from "./lib";
++import { placeOf } from "./nav";
+ 
+-export function Page({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
++/** The title of every page, with its place in the menu above it. `at` names the menu page when the address alone does not say it. */
++export function Page({ title, sub, at, actions, children }: { title: string; sub?: ReactNode; at?: string; actions?: ReactNode; children: ReactNode }) {
++  const { parts, query } = useRoute();
++  const { biz, allows } = useAuth();
++  const [path, q] = (at ?? "").split("?");
++  const place = placeOf(at ? path.split("/").filter(Boolean) : parts, at ? new URLSearchParams(q) : query);
++  const top = !at && !!place?.top;
++  const about = sub ?? (top && place.item.about ? t(place.item.about) : null);
+   return (
+     <div className="page">
+-      <div className="page-head"><h1>{title}</h1>{actions && <div className="row noprint">{actions}</div>}</div>
++      {biz && place?.group.label && <nav className="crumb noprint" aria-label={t("nav.path")}>
++        <a href="#/">{t("nav.dashboard")}</a><span>{t(place.group.label)}</span>
++        {top || !allows(place.item) ? <span>{t(place.item.label)}</span> : <a href={"#" + place.item.to}>{t(place.item.label)}</a>}
++      </nav>}
++      <div className="page-head"><div><h1>{title}</h1>{about && <p className="noprint">{about}</p>}</div>{actions && <div className="row noprint">{actions}</div>}</div>
+       {children}
+     </div>
+   );
+ }
++/** "Nexa Typing Services" → NT */
++export const initials = (name: string) => name.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, "")[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
++/** A row of facts above a table or document; the values come from the page, nothing is worked out here. */
++export const Facts = ({ items, className = "" }: { items: [string, ReactNode][]; className?: string }) => <div className={"facts " + className}>{items.map(([l, v]) => <div key={l}><small>{l}</small><b>{v}</b></div>)}</div>;
++/** Takes back the filters of the address; only there when one is set. */
++export function ClearFilters({ keys }: { keys: string[] }) {
++  const { query } = useRoute();
++  return keys.some((k) => query.get(k)) ? <button type="button" className="lnk" onClick={() => setQuery(Object.fromEntries(keys.map((k) => [k, null])))}>{t("ui.clearFilters")}</button> : null;
++}
+ export const Card = ({ title, children, actions, className }: { title?: ReactNode; children: ReactNode; actions?: ReactNode; className?: string }) => (
+   <section className={"card " + (className ?? "")}>
+     {(title || actions) && <div className="card-head">{title && <h2>{title}</h2>}{actions && <div className="row noprint">{actions}</div>}</div>}
+     {children}
+   </section>
+ );
+-export const Loading = () => <div className="muted pad" role="status">{t("ui.loading")}</div>;
++export const Loading = () => <div className="muted pad loading" role="status">{t("ui.loading")}</div>;
+ export const ErrorBox = ({ error }: { error: string }) => <div className="err-box" role="alert">{error}</div>;
+-export const Empty = ({ text = t("ui.empty") }: { text?: string }) => <div className="muted pad">{text}</div>;
++export const Empty = ({ text = t("ui.empty") }: { text?: string }) => <div className="muted pad empty">{text}</div>;
+ export const Money = ({ v, className }: { v: number | null | undefined; className?: string }) => <span className={"num " + (className ?? "") + ((v ?? 0) < 0 ? " neg" : "")}>{money(v)}</span>;
+ export const D = ({ v }: { v: string | null | undefined }) => <>{fmtDate(v)}</>;
+ export function Badge({ text, tone = "grey" }: { text: string; tone?: "green" | "red" | "amber" | "blue" | "grey" }) {
+   return <span className={"badge " + tone}>{text}</span>;
+ }
+-export const Stat = ({ label, value, tone, sub }: { label: string; value: ReactNode; tone?: string; sub?: ReactNode }) => (
+-  <div className={"stat " + (tone ?? "")}><div className="stat-label">{label}</div><div className="stat-value">{value}</div>{sub && <div className="stat-sub">{sub}</div>}</div>
++export const Stat = ({ label, value, tone, sub, to }: { label: string; value: ReactNode; tone?: string; sub?: ReactNode; /** the page behind this figure */ to?: string }) => (
++  <div className={"stat " + (tone ?? "")}><div className="stat-label">{to ? <a href={"#" + to}>{label}</a> : label}</div><div className="stat-value">{value}</div>{sub && <div className="stat-sub">{sub}</div>}</div>
+ );
+ 
+ export interface Col<T> { h: string; r?: boolean; c: (row: T) => ReactNode; total?: (rows: T[]) => number }
+@@ -40,7 +61,8 @@ export function Table<T>({ cols, rows, empty, rowKey, onRow }: { cols: Col<T>[];
+         <thead><tr>{cols.map((c, i) => <th key={i} className={c.r ? "r" : ""}>{c.h}</th>)}</tr></thead>
+         <tbody>
+           {rows.map((r, i) => (
+-            <tr key={rowKey ? rowKey(r, i) : i} className={onRow ? "click" : ""} onClick={onRow ? () => onRow(r) : undefined}>
++            <tr key={rowKey ? rowKey(r, i) : i} className={onRow ? "click" : ""} onClick={onRow ? () => onRow(r) : undefined}
++              tabIndex={onRow ? 0 : undefined} onKeyDown={onRow ? (e) => { if (e.key === "Enter" && e.target === e.currentTarget) { e.preventDefault(); onRow(r); } } : undefined}>
+               {cols.map((c, j) => <td key={j} className={c.r ? "r" : ""}>{c.c(r)}</td>)}
+             </tr>
+           ))}
+@@ -55,7 +77,7 @@ export function Table<T>({ cols, rows, empty, rowKey, onRow }: { cols: Col<T>[];
+ export const sum = <T,>(rows: T[], f: (r: T) => number) => rows.reduce((a, r) => a + (Number(f(r)) || 0), 0);
+ 
+ export function Tabs({ tabs, value, onChange }: { tabs: [string, string][]; value: string; onChange: (v: string) => void }) {
+-  return <div className="tabs noprint">{tabs.map(([k, l]) => <button key={k} type="button" className={k === value ? "on" : ""} onClick={() => onChange(k)}>{l}</button>)}</div>;
++  return <div className="tabs noprint">{tabs.map(([k, l]) => <button key={k} type="button" className={k === value ? "on" : ""} aria-pressed={k === value} onClick={() => onChange(k)}>{l}</button>)}</div>;
+ }
+ 
+ /** From / to filter kept in the URL (?from=&to=). */
+@@ -85,6 +107,11 @@ export interface FieldSpec {
+   o?: Opt[]; req?: boolean; blank?: string; help?: string; wide?: boolean; step?: string; nullable?: boolean;
+ }
+ 
++/** The name of a field that must be filled. */
++export const Must = ({ children }: { children: ReactNode }) => <span className="lbl">{children}<b className="req" title={t("ui.required")}>*</b></span>;
++/** A heading between the fields of a long form. */
++export const Part = ({ children }: { children: ReactNode }) => <h3 className="form-part">{children}</h3>;
++
+ export function Field({ f, value, onChange }: { f: FieldSpec; value: unknown; onChange: (v: unknown) => void }) {
+   const kind = f.t ?? "text";
+   const label = <span className="lbl">{f.l}{f.req && <b className="req">*</b>}</span>;

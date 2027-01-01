@@ -1,0 +1,8 @@
+PASS [old period] profit-loss: no note for the present period 
+PASS [old period] profit-loss: an ended period says it is a provisional view -> "/reports/pl"
+PASS [old period] partners: no note for the present period 
+PASS [old period] partners: an ended period says it is a provisional view -> "/partners"
+PASS [old period] vat: no note for the present period 
+PASS [old period] vat: an ended period says it is a provisional view -> "/vat"
+PASS [old period] no unexpected errors in the browser 
+7 of 7 passed

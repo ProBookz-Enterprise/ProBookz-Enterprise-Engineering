@@ -1,0 +1,16 @@
+$ git diff --exit-code 20d47a04f9c8fe902dd25f550add5086d6388e77 HEAD -- api/ web/package.json web/package-lock.json web/index.html web/vite.config.ts web/tsconfig.json web/src/api.ts web/src/lib.tsx web/src/i18n.ts web/src/ask.tsx web/src/files.tsx .gitignore
+exit code 0, no output
+
+Git object of each path (P04 = P04.1):
+48b6a0c941b26e362ea969c9ff326cb904b09f8f  48b6a0c941b26e362ea969c9ff326cb904b09f8f  api/
+c85620a7e67335cba8465a4c809544359efb1442  c85620a7e67335cba8465a4c809544359efb1442  web/package.json
+e0b25c559dc7f19033c444b809fa6af83d25f67e  e0b25c559dc7f19033c444b809fa6af83d25f67e  web/package-lock.json
+bdb4b6e40f8465249e72f7e6b7c2cbdf166dbd2e  bdb4b6e40f8465249e72f7e6b7c2cbdf166dbd2e  web/index.html
+90a2c4d93b47a83fc4632e60de0b8c8c77bc6183  90a2c4d93b47a83fc4632e60de0b8c8c77bc6183  web/vite.config.ts
+482564d70fea876c05acbc57551bf59cb95dab2a  482564d70fea876c05acbc57551bf59cb95dab2a  web/tsconfig.json
+35f1c10f8bab5f931ed84e9a14dd394314502fae  35f1c10f8bab5f931ed84e9a14dd394314502fae  web/src/api.ts
+fbafce8ac20078a04be7209d1eae4e65b7ab9f06  fbafce8ac20078a04be7209d1eae4e65b7ab9f06  web/src/lib.tsx
+14f974bdd5803c7f83c3ac91defad3a71172ca22  14f974bdd5803c7f83c3ac91defad3a71172ca22  web/src/i18n.ts
+6450db67c986c12bf26afd3c623c52594bf9f655  6450db67c986c12bf26afd3c623c52594bf9f655  web/src/ask.tsx
+44f907333df5ea2eda0e3f5c6b830c424a1a5ca0  44f907333df5ea2eda0e3f5c6b830c424a1a5ca0  web/src/files.tsx
+24a2ada30a95af249b86e00387aba30db5652de4  24a2ada30a95af249b86e00387aba30db5652de4  .gitignore

@@ -1,0 +1,165 @@
+164 calls in P04, 164 in P04.1, the same list:
+"/adjustments"
+"/adjustments"
+"/admin/stats"
+"/admin/tenants"
+"/admin/users/reset-link"
+"/auth/accept-invite"
+"/auth/change-password"
+"/auth/login"
+"/auth/logout"
+"/auth/register"
+"/auth/reset"
+"/auth/switch"
+"/bank-lines/import"
+"/bulk-entry/preview"
+"/bulk-entry/save"
+"/card-statements"
+"/cards"
+"/cash-books/summary"
+"/cash-books/summary"
+"/companies"
+"/company-employees"
+"/company-employees"
+"/dashboard"
+"/data/export"
+"/data/import"
+"/expenses"
+"/hr/attendance"
+"/hr/leave"
+"/hr/leave"
+"/hr/staff-overview"
+"/invoices"
+"/loans"
+"/lookups"
+"/office/overview"
+"/opening"
+"/opening/correct"
+"/opening/date"
+"/opening/preview"
+"/opening/save"
+"/payments"
+"/payroll"
+"/quick-entry"
+"/reconciliations"
+"/reconciliations"
+"/records/review"
+"/records/review"
+"/reports/agents"
+"/reports/commission/pay"
+"/reports/customers"
+"/reports/receivables"
+"/service-rules"
+"/service-rules"
+"/service-rules/names"
+"/service-rules/switch"
+"/service-rules/switch"
+"/services"
+"/settings"
+"/settings"
+"/settings"
+"/settings"
+"/settings"
+"/settings/revisions"
+"/settings/revisions"
+"/team"
+"/team/audit?take=300"
+"/team/invitations"
+"/vat/returns"
+`${path}/${editing.id}`
+`${path}/${r.id}`
+`${path}/${row.id}/archive`
+`${spec.api}/${(editing as Row).id}`
+`${spec.api}/${r.id}`
+`/adjustments/${x.id}/approve`
+`/adjustments/${x.id}/reject`
+`/admin/tenants/${edit.id}`
+`/auth/invite/${encodeURIComponent(token)}`
+`/auth/reset/${encodeURIComponent(token)}`
+`/bank-lines/${l.id}/book`
+`/bank-lines/${l.id}/match`
+`/bank-lines/${l.id}`
+`/bank-lines?cashBookId=${book}`
+`/bulk-entry/batches${archived ? "
+`/bulk-entry/batches/${b.id}/archive`
+`/bulk-entry/batches/${b.id}/file?what=${what}`
+`/bulk-entry/batches/${id}`
+`/cards/${pay.id}/pay`
+`/cash-books/${id}/statement${qs({ from, to })}`
+`/customers/${customerId}/credit${qs({ extra: Math.max(0, extra) })}`
+`/entity-documents/${r.id}/archive`
+`/expenses${qs({ from, to, type })}`
+`/expenses/${r.expense.id}`
+`/files/${f.id}`
+`/files/${f.id}`
+`/files?ownerType=${ownerType}&ownerId=${ownerId}`
+`/hr/attendance?month=${month}`
+`/hr/leave/${l.id}/approve`
+`/hr/leave/${l.id}/cancel`
+`/hr/leave/${l.id}/reject`
+`/invoices${filter}`
+`/invoices/${id}/close`
+`/invoices/${id}/convert`
+`/invoices/${id}/payments`
+`/invoices/${id}/reopen`
+`/invoices/${id}/versions/${versionId}`
+`/invoices/${id}/void`
+`/invoices/${id}`
+`/invoices/${id}`
+`/invoices/${id}`
+`/invoices/export${filter}`
+`/loans/${l.cashBook.id}/details`
+`/loans/${l.cashBook.id}/pay`
+`/loans/${l.cashBook.id}/schedule`
+`/office/bills/${r.id}/pay`
+`/office/cheques-in/${r.id}/${path}`
+`/office/cheques-out/${r.id}/${path}`
+`/office/documents/${r.id}/renew`
+`/office/rents/${r.id}/cheques`
+`/office/rents/${r.id}/renew`
+`/payments${qs({ from, to })}`
+`/payments/${id}`
+`/payments/${r.id}`
+`/payroll/${data.run.month}`
+`/payroll/${id}/approve`
+`/payroll/${id}/pay-all`
+`/payroll/${id}/sif`
+`/payroll/${id}/unapprove`
+`/payroll/${id}`
+`/payroll/${id}`
+`/payroll/${month}`
+`/payroll/lines/${l.line.id}/pay`
+`/payroll/lines/${line.id}`
+`/records/${r.id}/approve`
+`/records/${r.id}/history`
+`/records/${r.id}/people`
+`/records/${r.id}/restore`
+`/records/${r.id}`
+`/records/${r.id}`
+`/records/export${qs(filter)}`
+`/records/page${qs({ ...filter, page: query.get("
+`/records/review-set${qs({ ...filter, step })}`
+`/reports/agents/${id}/statement${qs({ from, to })}`
+`/reports/commission${qs({ from, to })}`
+`/reports/customers/${id}/statement${qs({ from, to })}`
+`/reports/expiry?days=${days}`
+`/reports/partners${qs({ from, to })}`
+`/reports/profit-loss${qs({ from, to })}`
+`/reports/staff${qs({ from, to })}`
+`/search${qs({ q: text })}`
+`/service-rules/${confirming.id}/approve`
+`/service-rules/${r.id}/approve`
+`/service-rules/${r.id}/stop`
+`/service-rules/${r.id}`
+`/service-rules/resolve${qs({ ...q })}`
+`/settings/revisions/${r.id}/${d}`
+`/staff-reminders/${r.id}/close`
+`/team/invitations/${i.id}`
+`/team/members/${m.id}/reset-link`
+`/team/members/${m.id}`
+`/team/members/${m.id}`
+`/tracked-documents/${r.id}/move`
+`/tracked-documents/${r.id}/return`
+`/vat?date=${date}`
+`/work-items${qs({ show, q, customer, expiry, days })}`
+`/work-items/${r.id}`

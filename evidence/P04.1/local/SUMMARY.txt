@@ -1,0 +1,16 @@
+﻿Commit: ef46cccebd05f9cc45ac3593d513881bd96a5b9d
+Tree: 3069f777e8538d72046d1fc377b320f7fec6818a (the same as the tree tested by Claude)
+Date: 2027-01-01 22:25
+dotnet: 10.0.401
+node: v24.12.0
+Source of this commit, compared with the package of P04.1: 133 of 133 files have the same text; different or missing: none; extra: none
+P04 commit: 20d47a04f9c8fe902dd25f550add5086d6388e77, compared with its package: 132 of 132 files have the same text; different or missing: none; extra: none
+Backend and protected files compared with P04: unchanged
+Tracked build files: 0
+1_dotnet_build: PASSED
+2_dotnet_test: PASSED
+3_packages: PASSED
+4_npm_ci: PASSED
+5_npm_build: PASSED
+Tests: Passed!  - Failed:     0, Passed:   284, Skipped:     0, Total:   284, Duration: 1 m 50 s - ProBookz.Tests.dll (net10.0)
+Files changed by the build: 0

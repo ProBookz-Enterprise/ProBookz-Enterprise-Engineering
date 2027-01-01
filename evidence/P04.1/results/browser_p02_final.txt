@@ -1,0 +1,52 @@
+PASS [opening] cells pasted from Excel fill the table 
+PASS [opening] “12,5” is refused, not read as 125 
+PASS [opening] one wrong row: said in the row, and Save stays closed -> "They owe us: enter the amount without a minus."
+PASS [opening] an edit removes the old preview 
+PASS [opening] the CSV template fills every table, typed rows stay 
+PASS [rules] a name from old entries is added to the service list 
+PASS [opening] typed rows are still there after visiting another page 
+PASS [parties] a customer gets a group 
+PASS [opening] a preview saves nothing; Save all saves everything together -> "9 accounts saved."
+PASS [opening] PB-T32: cash 200, card used 300 of 5,000, loan 7,000 -> {"Car Loan":[7000,null],"Card, blue":[300,4700],"Cash":[200,null]}
+PASS [parties] a PRO is linked to a company 
+PASS [settings] a manager's tax change is sent for approval and not used yet -> "Sent to the owner or CFO for approval."
+PASS [settings] a manager sees it waiting and can't approve it 
+PASS [opening] a correction with a reason changes the balance and stays in the log 
+PASS [settings] a manager saves a phone number directly 
+PASS [opening] the log shows the value before and after 
+PASS [settings] open points are listed 
+PASS [opening] the customer form has no opening field and saves without touching it 
+PASS [parties] an entry keeps the employee and the PRO 
+PASS [opening] after that save the balance is the same 
+PASS [opening] no failed request or page error -> []
+PASS [parties] a used customer is archived with a reason 
+PASS [settings] after the approval the rate is 6 and the version is higher -> "Settings version 2"
+PASS [settings] a later first day plans the change and changes nothing today -> "Planned for 10 Feb 2027."
+PASS [settings] two saves after each other work 
+PASS [settings] no failed request -> []
+PASS [rules] an accountant makes drafts and can't approve them 
+PASS [rules] accountant: no failed request -> []
+PASS [layout] the new pages fit 390, 768 and 1366 px in three test languages -> []
+PASS [layout] no cut-off buttons, tabs or badges -> []
+PASS [layout] no failed request -> []
+PASS [keyboard] every control of the new pages has a name -> []
+PASS [rules] amount step: 3,650.76 counts as Tasheel, 3,650.77 as Tawjeeh -> ["Counts asService chargeDiscountCommission to usAgent feeTasheel75.00not set60.005.00Govt fee 3,650.76 (from 0.00) counts as Tasheel.","Counts asService chargeDiscountCommission to usAgent feeTawjeehnot setnot set20.000.00Govt fee 3,650.77 (from 3,650.77) counts as Tawjeeh."]
+PASS [rules] the owner turns automatic rules on 
+PASS [rules] staff quick entry: commission 60, fee 5 and charge 75 come from the rules and are closed for staff -> {"commission":"60","fee":"5","charge":"75","locked":true}
+PASS [rules] staff can save it 
+PASS [rules] bulk entry row: rule Tawjeeh with commission 20 
+PASS [rules] bulk entry is saved 
+PASS [rules] staff: no failed request -> []
+PASS [rules] a manager saves another commission with a reason 
+PASS [parties] it leaves the list 
+PASS [parties] Show archived brings it back with the reason 
+PASS [parties] it can't be chosen for new work 
+PASS [parties] old entries still show the name 
+PASS [parties] Restore makes it available again 
+PASS [parties] companies can be archived too 
+PASS [parties] no failed request -> []
+PASS [rules] the entry keeps the reason 
+PASS [rules] the entry form shows by which rule it was saved 
+PASS [rules] PRO chooses an agent on a work item without a dead end -> ["Saved."]
+PASS [rules] owner: no failed request -> []
+51 passed, 0 failed

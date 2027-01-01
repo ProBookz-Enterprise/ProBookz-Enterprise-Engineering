@@ -1,0 +1,17 @@
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+> probookz-web@1.0.0 typecheck
+> tsc --noEmit
+
+dist/assets/index-4sU1I-DA.css   20.69 kB │ gzip:   5.66 kB
+dist/assets/index-UoJ_jZwW.js   515.37 kB │ gzip: 150.23 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 738ms
+ 1203 texts still inside screens; 696 texts in src/locales/en.ts
+found 0 vulnerabilities

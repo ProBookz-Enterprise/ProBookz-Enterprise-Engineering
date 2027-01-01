@@ -1,0 +1,135 @@
+file,side,source tree,address,role,language,viewport,sideways overflow px,browser errors,priority screen,reference screen
+account-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/account,owner,en,1440x900,0,,D08,Shared tables and forms
+account-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/account,owner,en,1440x900,0,,D08,Shared tables and forms
+agents-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/reports/agents,owner,en,1440x900,0,,D08,Shared tables and forms
+agents-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/reports/agents,owner,en,1440x900,0,,D08,Shared tables and forms
+audit-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/audit,owner,en,1440x900,0,,D08,Shared tables and forms
+audit-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/audit,owner,en,1440x900,0,,D08,Shared tables and forms
+bulk-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/bulk,staff,en,1440x900,0,,D05,Bulk entry
+bulk-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/bulk,staff,en,1440x900,0,,D05,Bulk entry
+bulk-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/bulk,staff,en,390x844,0,,D05,Bulk entry
+bulk-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/bulk,staff,en,390x844,0,,D05,Bulk entry
+bulk-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/bulk,staff,x-rtl,1440x900,0,,D05,Bulk entry
+bulk-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/bulk,staff,x-rtl,1440x900,0,,D05,Bulk entry
+bulk-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/bulk,staff,x-rtl,390x844,0,,D05,Bulk entry
+bulk-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/bulk,staff,x-rtl,390x844,0,,D05,Bulk entry
+bulk-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/bulk,staff,en,1024x768,0,,D05,Bulk entry
+bulk-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/bulk,staff,en,1024x768,0,,D05,Bulk entry
+cards-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/cards,owner,en,1440x900,0,,D08,Shared tables and forms
+cards-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/cards,owner,en,1440x900,0,,D08,Shared tables and forms
+cash-books-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/cash-books,owner,en,1440x900,0,,D08,Shared tables and forms
+cash-books-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/cash-books,owner,en,1440x900,0,,D08,Shared tables and forms
+companies-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/companies,pro,en,1440x900,0,,D08,Shared tables and forms
+companies-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/companies,pro,en,1440x900,0,,D08,Shared tables and forms
+customer-statement-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/customers/{c}?from={jan},owner,en,1440x900,0,,D02,Customers
+customer-statement-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/customers/{c}?from={jan},owner,en,1440x900,0,,D02,Customers
+customers-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/customers,owner,en,1440x900,0,,D02,Customers
+customers-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/customers,owner,en,1440x900,0,,D02,Customers
+customers-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/customers,owner,en,390x844,0,,D02,Customers
+customers-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/customers,owner,en,390x844,0,,D02,Customers
+customers-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/customers,owner,x-rtl,1440x900,0,,D02,Customers
+customers-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/customers,owner,x-rtl,1440x900,0,,D02,Customers
+customers-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/customers,owner,x-rtl,390x844,0,,D02,Customers
+customers-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/customers,owner,x-rtl,390x844,0,,D02,Customers
+customers-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/customers,owner,en,1024x768,0,,D02,Customers
+customers-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/customers,owner,en,1024x768,0,,D02,Customers
+dashboard-accountant-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,accountant,en,1440x900,0,,D01,Dashboard and shell
+dashboard-accountant-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,accountant,en,1440x900,0,,D01,Dashboard and shell
+dashboard-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,owner,en,1440x900,0,,D01,Dashboard and shell
+dashboard-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,owner,en,1440x900,0,,D01,Dashboard and shell
+dashboard-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,owner,en,390x844,0,,D01,Dashboard and shell
+dashboard-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,owner,en,390x844,0,,D01,Dashboard and shell
+dashboard-pro-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,pro,en,1440x900,0,,D01,Dashboard and shell
+dashboard-pro-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,pro,en,1440x900,0,,D01,Dashboard and shell
+dashboard-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,owner,x-rtl,1440x900,0,,D01,Dashboard and shell
+dashboard-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,owner,x-rtl,1440x900,0,,D01,Dashboard and shell
+dashboard-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,owner,x-rtl,390x844,0,,D01,Dashboard and shell
+dashboard-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,owner,x-rtl,390x844,0,,D01,Dashboard and shell
+dashboard-staff-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,staff,en,1440x900,0,,D01,Dashboard and shell
+dashboard-staff-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,staff,en,1440x900,0,,D01,Dashboard and shell
+dashboard-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/,owner,en,1024x768,0,,D01,Dashboard and shell
+dashboard-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/,owner,en,1024x768,0,,D01,Dashboard and shell
+data-pool-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/data-pool?period=all,manager,en,1440x900,0,,D07,Data pool
+data-pool-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/data-pool?period=all,manager,en,1440x900,0,,D07,Data pool
+data-pool-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/data-pool?period=all,manager,en,390x844,0,,D07,Data pool
+data-pool-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/data-pool?period=all,manager,en,390x844,0,,D07,Data pool
+data-pool-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/data-pool?period=all,manager,x-rtl,1440x900,0,,D07,Data pool
+data-pool-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/data-pool?period=all,manager,x-rtl,1440x900,0,,D07,Data pool
+data-pool-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/data-pool?period=all,manager,x-rtl,390x844,0,,D07,Data pool
+data-pool-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/data-pool?period=all,manager,x-rtl,390x844,0,,D07,Data pool
+data-pool-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/data-pool?period=all,manager,en,1024x768,0,,D07,Data pool
+data-pool-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/data-pool?period=all,manager,en,1024x768,0,,D07,Data pool
+empty-list-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/loans,owner,en,1440x900,0,,D08,Shared tables and forms
+empty-list-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/loans,owner,en,1440x900,0,,D08,Shared tables and forms
+expenses-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/expenses,accountant,en,1440x900,0,,D08,Shared tables and forms
+expenses-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/expenses,accountant,en,1440x900,0,,D08,Shared tables and forms
+hr-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/hr,owner,en,1440x900,0,,D08,Shared tables and forms
+hr-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/hr,owner,en,1440x900,0,,D08,Shared tables and forms
+invoice-new-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices/new,owner,en,1440x900,0,,D03,Invoices / quotations
+invoice-new-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices/new,owner,en,1440x900,0,,D03,Invoices / quotations
+invoice-new-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices/new,owner,en,390x844,0,,D03,Invoices / quotations
+invoice-new-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices/new,owner,en,390x844,0,,D03,Invoices / quotations
+invoice-new-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices/new,owner,x-rtl,1440x900,0,,D03,Invoices / quotations
+invoice-new-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices/new,owner,x-rtl,1440x900,0,,D03,Invoices / quotations
+invoice-new-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices/new,owner,x-rtl,390x844,0,,D03,Invoices / quotations
+invoice-new-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices/new,owner,x-rtl,390x844,0,,D03,Invoices / quotations
+invoice-new-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices/new,owner,en,1024x768,0,,D03,Invoices / quotations
+invoice-new-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices/new,owner,en,1024x768,0,,D03,Invoices / quotations
+invoice-view-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices/{i},owner,en,1440x900,0,,D03,Invoices / quotations
+invoice-view-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices/{i},owner,en,1440x900,0,,D03,Invoices / quotations
+invoices-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices?from={jan},owner,en,1440x900,0,,D03,Invoices / quotations
+invoices-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices?from={jan},owner,en,1440x900,0,,D03,Invoices / quotations
+invoices-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices?from={jan},owner,en,390x844,0,,D03,Invoices / quotations
+invoices-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices?from={jan},owner,en,390x844,0,,D03,Invoices / quotations
+invoices-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices?from={jan},owner,x-rtl,1440x900,0,,D03,Invoices / quotations
+invoices-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices?from={jan},owner,x-rtl,1440x900,0,,D03,Invoices / quotations
+invoices-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices?from={jan},owner,x-rtl,390x844,0,,D03,Invoices / quotations
+invoices-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices?from={jan},owner,x-rtl,390x844,0,,D03,Invoices / quotations
+invoices-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices?from={jan},owner,en,1024x768,0,,D03,Invoices / quotations
+invoices-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices?from={jan},owner,en,1024x768,0,,D03,Invoices / quotations
+no-access-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/vat,staff,en,1440x900,0,,D08,Shared tables and forms
+no-access-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/vat,staff,en,1440x900,0,,D08,Shared tables and forms
+office-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/office,owner,en,1440x900,0,,D08,Shared tables and forms
+office-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/office,owner,en,1440x900,0,,D08,Shared tables and forms
+opening-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/opening,owner,en,1440x900,0,,D08,Shared tables and forms
+opening-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/opening,owner,en,1440x900,0,,D08,Shared tables and forms
+payments-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/payments,owner,en,1440x900,0,,D08,Shared tables and forms
+payments-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/payments,owner,en,1440x900,0,,D08,Shared tables and forms
+pl-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/reports/pl,owner,en,1440x900,0,,D08,Shared tables and forms
+pl-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/reports/pl,owner,en,1440x900,0,,D08,Shared tables and forms
+quick-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/quick,staff,en,1440x900,0,,D04,Quick entry
+quick-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/quick,staff,en,1440x900,0,,D04,Quick entry
+quick-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/quick,staff,en,390x844,0,,D04,Quick entry
+quick-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/quick,staff,en,390x844,0,,D04,Quick entry
+quick-owner-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/quick,owner,en,1440x900,0,,D04,Quick entry
+quick-owner-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/quick,owner,en,1440x900,0,,D04,Quick entry
+quick-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/quick,staff,x-rtl,1440x900,0,,D04,Quick entry
+quick-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/quick,staff,x-rtl,1440x900,0,,D04,Quick entry
+quick-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/quick,staff,x-rtl,390x844,0,,D04,Quick entry
+quick-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/quick,staff,x-rtl,390x844,0,,D04,Quick entry
+quick-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/quick,staff,en,1024x768,0,,D04,Quick entry
+quick-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/quick,staff,en,1024x768,0,,D04,Quick entry
+quotations-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/invoices?kind=quotation&from={jan},owner,en,1440x900,0,,D03,Invoices / quotations
+quotations-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/invoices?kind=quotation&from={jan},owner,en,1440x900,0,,D03,Invoices / quotations
+receivables-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/receivables,owner,en,1440x900,0,,D08,Shared tables and forms
+receivables-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/receivables,owner,en,1440x900,0,,D08,Shared tables and forms
+service-rules-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/rules,owner,en,1440x900,0,,D08,Shared tables and forms
+service-rules-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/rules,owner,en,1440x900,0,,D08,Shared tables and forms
+settings-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/settings,owner,en,1440x900,0,,D08,Shared tables and forms
+settings-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/settings,owner,en,1440x900,0,,D08,Shared tables and forms
+team-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/team,owner,en,1440x900,0,,D08,Shared tables and forms
+team-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/team,owner,en,1440x900,0,,D08,Shared tables and forms
+tracker-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/tracker,owner,en,1440x900,0,,D08,Shared tables and forms
+tracker-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/tracker,owner,en,1440x900,0,,D08,Shared tables and forms
+vat-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/vat,cfo,en,1440x900,0,,D08,Shared tables and forms
+vat-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/vat,cfo,en,1440x900,0,,D08,Shared tables and forms
+work-desktop-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/work?show=all,manager,en,1440x900,0,,D06,Work queue
+work-desktop-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/work?show=all,manager,en,1440x900,0,,D06,Work queue
+work-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/work?show=all,manager,en,390x844,0,,D06,Work queue
+work-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/work?show=all,manager,en,390x844,0,,D06,Work queue
+work-rtl-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/work?show=all,manager,x-rtl,1440x900,0,,D06,Work queue
+work-rtl-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/work?show=all,manager,x-rtl,1440x900,0,,D06,Work queue
+work-rtl-mobile-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/work?show=all,manager,x-rtl,390x844,0,,D06,Work queue
+work-rtl-mobile-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/work?show=all,manager,x-rtl,390x844,0,,D06,Work queue
+work-tablet-after.png,P04.1,3069f777e8538d72046d1fc377b320f7fec6818a,/work?show=all,manager,en,1024x768,0,,D06,Work queue
+work-tablet-before.png,P04,22e4fb29b80a16499dc6d9a685f84769eea791f0,/work?show=all,manager,en,1024x768,0,,D06,Work queue

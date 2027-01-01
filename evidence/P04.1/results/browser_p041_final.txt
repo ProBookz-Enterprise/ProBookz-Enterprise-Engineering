@@ -1,0 +1,89 @@
+PASS [menu] owner: the same 48 pages as in P04, each once -> 48
+PASS [menu] owner: groups of the reference in its order, none empty -> {"Sales & CRM":5,"Service Operations":7,"Financial Management":9,"Accounting & VAT":6,"Document Management":4,"HR & Administration":5,"Customer Experience":3,"Business Management":8}
+PASS [menu] owner: the header shows the real role -> "Owner"
+PASS [menu] owner: no control to change or try another role 
+PASS [menu] manager: the same 43 pages as in P04, each once -> 43
+PASS [menu] manager: groups of the reference in its order, none empty -> {"Sales & CRM":5,"Service Operations":7,"Financial Management":9,"Accounting & VAT":5,"Document Management":4,"HR & Administration":5,"Customer Experience":3,"Business Management":4}
+PASS [menu] manager: the header shows the real role -> "Manager"
+PASS [menu] manager: no control to change or try another role 
+PASS [print] 60 lines: all lines, the total, no menu, header row on each page, not more pages than P04 -> [{"side":"before","pages":3,"lines":59,"head":3,"menu":true,"total":true},{"side":"after","pages":3,"lines":60,"head":3,"menu":false,"total":true}]
+PASS [menu] cfo: the same 47 pages as in P04, each once -> 47
+PASS [menu] cfo: groups of the reference in its order, none empty -> {"Sales & CRM":5,"Service Operations":7,"Financial Management":9,"Accounting & VAT":6,"Document Management":4,"HR & Administration":5,"Customer Experience":3,"Business Management":7}
+PASS [menu] cfo: the header shows the real role -> "CFO"
+PASS [menu] cfo: no control to change or try another role 
+PASS [menu] pro: the same 10 pages as in P04, each once -> 10
+PASS [menu] pro: groups of the reference in its order, none empty -> {"Service Operations":1,"Document Management":4,"HR & Administration":2,"Customer Experience":2}
+PASS [menu] pro: the header shows the real role -> "PRO"
+PASS [menu] pro: no control to change or try another role 
+PASS [menu] staff: the same 28 pages as in P04, each once -> 28
+PASS [keyboard] a group opens with Enter, Tab goes to its first page, Enter opens it, focus goes to the page -> {"opened":"true","next":"Companies"}
+PASS [menu] staff: groups of the reference in its order, none empty -> {"Sales & CRM":4,"Service Operations":4,"Financial Management":6,"Accounting & VAT":2,"Document Management":4,"HR & Administration":3,"Customer Experience":3,"Business Management":1}
+PASS [menu] staff: the header shows the real role -> "Staff"
+PASS [menu] accountant: the same 37 pages as in P04, each once -> 37
+PASS [menu] staff: no control to change or try another role 
+PASS [menu] accountant: groups of the reference in its order, none empty -> {"Sales & CRM":5,"Service Operations":6,"Financial Management":9,"Accounting & VAT":5,"Document Management":4,"HR & Administration":3,"Customer Experience":3,"Business Management":1}
+PASS [menu] accountant: the header shows the real role -> "Accountant"
+PASS [menu] accountant: no control to change or try another role 
+PASS [keyboard] a closed group is skipped by Tab 
+PASS [keyboard] the focused control has a visible ring -> "solid3px"
+PASS [place] an invoice shows its place and marks Invoices in the menu -> "Dashboard > Sales & CRM > Invoices"
+PASS [place] the path goes back to the list 
+PASS [place] the Back key of the browser works 
+PASS [keyboard] Enter on a row of a list opens it 
+PASS [filters] Clear filters takes the filters away and then goes away -> {"few":1,"all":3}
+PASS [keyboard] Ctrl+K finds pages and Escape closes it 
+PASS [bulk] Next problem goes through the wrong rows and starts again -> ["1","2","4","1"]
+PASS [bulk] nothing was saved by checking 
+PASS [shell] no unexpected errors in the browser 
+PASS [session] an ended session goes to the sign-in page and shows no business data 
+PASS [states] a failed list says so and shows no old rows 
+PASS [direct address] owner: all 57 addresses answer as in P04 -> {"opens":55,"refused":0,"different":[],"errors":[]}
+PASS [menu] owner: no link without a target 
+PASS [states] while loading the page says so 
+PASS [direct address] manager: all 57 addresses answer as in P04 -> {"opens":50,"refused":5,"different":[],"errors":[]}
+PASS [menu] manager: no link without a target 
+PASS [direct address] pro: all 57 addresses answer as in P04 -> {"opens":12,"refused":43,"different":[],"errors":[]}
+PASS [menu] pro: no link without a target 
+PASS [direct address] staff: all 57 addresses answer as in P04 -> {"opens":34,"refused":21,"different":[],"errors":[]}
+PASS [menu] staff: no link without a target 
+PASS [direct address] cfo: all 57 addresses answer as in P04 -> {"opens":54,"refused":1,"different":[],"errors":[]}
+PASS [menu] cfo: no link without a target 
+PASS [direct address] accountant: all 57 addresses answer as in P04 -> {"opens":43,"refused":12,"different":[],"errors":[]}
+PASS [menu] accountant: no link without a target 
+PASS [look 1440?lang=x-rtl] no unexpected errors in the browser 
+PASS [look 390?lang=x-long] no unexpected errors in the browser 
+PASS [look 390?lang=x-rtl] no unexpected errors in the browser 
+PASS [look 1024?lang=x-long] no unexpected errors in the browser 
+PASS [rtl] the menu comes from the right -> 390
+PASS [look 1440] no unexpected errors in the browser 
+PASS [look 1024] no unexpected errors in the browser 
+PASS [look 390] no unexpected errors in the browser 
+PASS [mobile] the menu opens and Escape closes it 
+PASS [look] 59 pages x 7 sizes and test languages: nothing wider than the screen -> []
+PASS [look] all text has a contrast of at least 4.5 to 1 -> []
+PASS [look] every control has a name -> []
+PASS [look] main buttons are at least 32 px high -> []
+PASS [menu] smaller plan: the same shorter menu, groups without a page are gone -> {"smaller":36,"full":48,"groups":["Sales & CRM","Service Operations","Financial Management","Accounting & VAT","Document Management","HR & Administration","Customer Experience","Business Management"]}
+PASS [figures] no unexpected errors in the browser 
+PASS [figures] no unexpected errors in the browser 
+PASS [figures] 128 screens (owner and staff): every one of 479 amounts of P04 is on the new screen -> []
+PASS [figures] no amount is on the new screen that P04 does not show on it -> []
+PASS [figures] the screens ask the server the same questions -> []
+PASS [journeys] invoice without a service: same request, same answer, same message -> ["POST \"/invoices\" 400","Add at least one line with a service."]
+PASS [journeys] invoice with too much discount: same request, same answer, same message -> ["POST \"/invoices\" 400","A discount can't be more than the service charge."]
+PASS [journeys] invoice saved: same request, same answer, same message -> ["POST \"/invoices\" 200",""]
+PASS [journeys] quick entry without a service: same request, same answer, same message -> [""]
+PASS [journeys] quick entry saved: same request, same answer, same message -> ["POST \"/quick-entry\" 200","Saved INV-00002 — total 122.50."]
+PASS [journeys] quick entry a second time: same request, same answer, same message -> ["POST \"/quick-entry\" 200","Saved INV-00003 — total 122.50."]
+PASS [journeys] bulk entry with a wrong row: same request, same answer, same message -> ["POST \"/bulk-entry/preview\" 200","1 row needs a look. Nothing was saved."]
+PASS [journeys] bulk entry saved: same request, same answer, same message -> ["POST \"/bulk-entry/preview\" 200","POST \"/bulk-entry/save\" 200","2 rows saved (BAT-00001)."]
+PASS [journeys] bulk entry the same job again: same request, same answer, same message -> ["POST \"/bulk-entry/preview\" 200","1 row needs a look. Nothing was saved."]
+PASS [journeys] manager approves: same request, same answer, same message -> ["POST \"/records/id11/approve\" 200","INV-00003 approved."]
+PASS [journeys] manager rejects with a reason: same request, same answer, same message -> ["POST \"/records/review\" 200","1 rejected. It no longer counts."]
+PASS [journeys] work done: same request, same answer, same message -> ["POST \"/work-items/id14\" 200","Marked as done."]
+PASS [journeys] payment saved: same request, same answer, same message -> ["POST \"/payments\" 200","Payment saved."]
+PASS [journeys] bulk entry with 200 rows from a file: same request, same answer, same message -> ["POST \"/bulk-entry/preview\" 200","POST \"/bulk-entry/save\" 200","POST \"/invoices\" 200","200 rows read from the file. Check them, then save. | 200 rows saved (BAT-00002)."]
+PASS [journeys] quotation converted once: same request, same answer, same message -> ["POST \"/invoices/id17/convert\" 200","undefined undefined",""]
+PASS [journeys] the saved entries and balances are the same -> {"entries":206,"customer":[["Alpha Trading LLC",24879.7,24904.7]]}
+PASS [journeys] the audit log has the same 236 lines with the same values -> {"modified Invoice":1,"added Record":206,"added InvoiceLine":5,"added Invoice":5,"credit_warning Customer":2,"added EntryBatch":2,"added Payment":1,"modified Record":3,"rejected Record":1,"approved Record":1,"added CashBook":2,"added Customer":1,"joined Membership":2,"invited Invitation":2,"modified Settings":1,"created Tenant":1}
+88 of 88 passed

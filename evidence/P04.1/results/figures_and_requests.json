@@ -1,0 +1,1282 @@
+[
+ {
+  "role": "staff",
+  "page": "/",
+  "amountsInP04": 5,
+  "amountsInP041": 5,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/",
+  "amountsInP04": 8,
+  "amountsInP041": 8,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/account",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/account",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/adjustments",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/adjustments",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/admin",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/admin",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/audit",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/audit",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/backup",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/backup",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/bank",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/bank",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/bulk",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/bulk",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/cards",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/cards",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/cash-books",
+  "amountsInP04": 2,
+  "amountsInP041": 2,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/cash-books",
+  "amountsInP04": 2,
+  "amountsInP041": 2,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/companies",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/companies",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/customers",
+  "amountsInP04": 6,
+  "amountsInP041": 6,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/customers",
+  "amountsInP04": 6,
+  "amountsInP041": 6,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/data-pool",
+  "amountsInP04": 47,
+  "amountsInP041": 47,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/data-pool",
+  "amountsInP04": 52,
+  "amountsInP041": 52,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/employees",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/employees",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/expenses",
+  "amountsInP04": 2,
+  "amountsInP041": 2,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/expenses",
+  "amountsInP04": 2,
+  "amountsInP041": 2,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/expiry",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/expiry",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/hr",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/hr",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/invoices",
+  "amountsInP04": 8,
+  "amountsInP041": 8,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/invoices",
+  "amountsInP04": 8,
+  "amountsInP041": 8,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/invoices/new",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/invoices/new",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/invoices/new?kind=quotation",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/invoices/new?kind=quotation",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/invoices?kind=quotation",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/invoices?kind=quotation",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/agents",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/agents",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/cash-books",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/cash-books",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/customer-groups",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/customer-groups",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/customers?new=1",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/customers?new=1",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/departments",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/departments",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/enquiries",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/enquiries?new=1",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/enquiries",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/hub-contacts",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/enquiries?new=1",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/hub-contacts",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/hub-services",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/owners",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/hub-services",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/packages",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/owners",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/packages",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/referral-groups",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/referral-groups",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/reminders",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/reminders",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/reminders?new=1",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/reminders?new=1",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/representatives",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/services",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/representatives",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/staff",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/services",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/lists/staff-reminders",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/staff",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/lists/staff-reminders",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/loans",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/loans",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/nothing-here",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/nothing-here",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/office",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/office",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/opening",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/opening",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/partners",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/partners",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/payments",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/payments",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/quick",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/quick",
+  "amountsInP04": 1,
+  "amountsInP041": 1,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/receivables",
+  "amountsInP04": 5,
+  "amountsInP041": 5,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/receivables",
+  "amountsInP04": 5,
+  "amountsInP041": 5,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/reports/agents",
+  "amountsInP04": 3,
+  "amountsInP041": 3,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/reports/agents",
+  "amountsInP04": 3,
+  "amountsInP041": 3,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/reports/commission",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/reports/commission",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/reports/pl",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/reports/pl",
+  "amountsInP04": 29,
+  "amountsInP041": 29,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/reports/staff",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/reports/staff",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/rules",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/rules",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/settings",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/settings",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/team",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/team",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/tracker",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/tracker",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/vat",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/vat",
+  "amountsInP04": 29,
+  "amountsInP041": 29,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/work",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/work",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/customers/{id}",
+  "amountsInP04": 13,
+  "amountsInP041": 13,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/customers/{id}",
+  "amountsInP04": 13,
+  "amountsInP041": 13,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/invoices/{id}",
+  "amountsInP04": 13,
+  "amountsInP041": 13,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/invoices/{id}",
+  "amountsInP04": 13,
+  "amountsInP041": 13,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/invoices/{id}/edit",
+  "amountsInP04": 8,
+  "amountsInP041": 8,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/invoices/{id}/edit",
+  "amountsInP04": 8,
+  "amountsInP041": 8,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/cash-books/{id}",
+  "amountsInP04": 30,
+  "amountsInP041": 30,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/cash-books/{id}",
+  "amountsInP04": 30,
+  "amountsInP041": 30,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/reports/agents/{id}",
+  "amountsInP04": 7,
+  "amountsInP041": 7,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/reports/agents/{id}",
+  "amountsInP04": 7,
+  "amountsInP041": 7,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/work?show=all",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/work?show=all",
+  "amountsInP04": 0,
+  "amountsInP041": 0,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "staff",
+  "page": "/data-pool?period=all",
+  "amountsInP04": 47,
+  "amountsInP041": 47,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ },
+ {
+  "role": "owner",
+  "page": "/data-pool?period=all",
+  "amountsInP04": 52,
+  "amountsInP041": 52,
+  "missing": [],
+  "added": [],
+  "requestsMissing": [],
+  "requestsAdded": []
+ }
+]

@@ -1,14 +1,15 @@
 # Cumulative Gap Register
 
-**Updated after the independent P04 review (2027-01-01). 102 gaps: 59 Resolved, 41 Open, 2 Deferred, 0 Accepted.**
-Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are reported by the developer. 0 Critical does not mean that a reviewer has verified it.
+**Updated with P04.1 (2027-01-01). 105 gaps: 59 Resolved, 44 Open, 2 Deferred, 0 Accepted.**
+Still open or deferred: 0 Critical, 11 High, 23 Medium, 12 Low. These numbers are reported by the developer. 0 Critical does not mean that a reviewer has verified it.
 
-- GAP-001 to GAP-032 come from P00. GAP-033 to GAP-055 were added in P01, GAP-056 and GAP-057 after the P00 review, GAP-058 to GAP-068 in P02, GAP-069 to GAP-073 after the P01 review, GAP-074 to GAP-085 in P03, GAP-094 to GAP-098 after the P02 review, GAP-086 to GAP-093 and GAP-099 in P04, GAP-100 after the P03 follow-up, and GAP-101 and GAP-102 after the P04 review. No number was reused or removed.
+- GAP-001 to GAP-032 come from P00. GAP-033 to GAP-055 were added in P01, GAP-056 and GAP-057 after the P00 review, GAP-058 to GAP-068 in P02, GAP-069 to GAP-073 after the P01 review, GAP-074 to GAP-085 in P03, GAP-094 to GAP-098 after the P02 review, GAP-086 to GAP-093 and GAP-099 in P04, GAP-100 after the P03 follow-up, GAP-101 and GAP-102 after the P04 review, and GAP-103 to GAP-105 in P04.1. No number was reused or removed.
 - P02 changed GAP-023 (resolved), GAP-029, GAP-030, GAP-040, GAP-047 and one typing mistake in GAP-057. After the P01 review: GAP-012, GAP-015, GAP-017, GAP-029, GAP-030, GAP-045, GAP-051 and GAP-057.
 - P03 resolved GAP-011, 013, 018, 019, 027, 031, 064, 068, 074, 075, 083 and 094 to 098, and changed GAP-001, 002, 014, 029, 030, 051, 057, 063 and 065. The P02 review arrived on 2026-12-31: `P02_REVIEW_RESPONSE.md`.
 - P04 resolved GAP-003, 010, 012, 014, 079, 080, 086, 087 and 099, and changed GAP-021, 029, 030, 040, 047, 063, 064, 066, 076 and 081. The P03 review arrived later on the same day: `P03_REVIEW_RESPONSE.md`. It changed GAP-002, 027, 029, 057, 068, 081, 082 and 085 and the reviewer status of all gaps it names. Its findings belong to these existing gaps, so no new number was needed. P04 was reviewed on 2027-01-01.
 - The review of this follow-up arrived on 2027-01-01: `P03_FOLLOWUP_REVIEW_RESPONSE.md`. It changed GAP-027 and the reviewer status of all gaps it names. GAP-100 was found by us and is new.
 - The independent P04 review arrived on 2027-01-01: `P04_REVIEW_RESPONSE.md`. It changed GAP-003, 012, 014, 018 and the reviewer status of all gaps it names. GAP-101 comes from that review. GAP-102 was found by us.
+- P04.1 (screens only) arrived on 2027-01-01 with the last P04 review. It opened GAP-057 again, as that review asked, changed GAP-040, 041, 047, 049 and 102, and added GAP-103 to 105. It closes no gap of an earlier phase.
 - Three different things are kept apart: resolved by the developer, source and evidence inspected by the reviewer, and independently verified. No gap has reached the third one.
 - **Independent reviewer status**: Text in quotes is from the P01 or P02 review. The words after "P03 review" are a short form of that review. "Correction evidenced" means that the reviewer inspected source and submitted evidence. The reviewer ran no tests, so no gap is independently reproduced, and no gap is formally accepted as a limitation of its own.
 - **Resolved** means corrected and tested by us. It is not an independent acceptance: every resolved gap says "Independent verification: PENDING" until the reviewer confirms it.
@@ -76,7 +77,7 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 | GAP-054 | P00 and P01 checks had run on the baseline ZIP, not on the Git commit | Testing and regression | Medium | P00 | P01 | Resolved |
 | GAP-055 | Support can make a password link for any user | Security and tenant isolation | Medium | P01 | P10 | Open |
 | GAP-056 | Code analyzer crashed on every build | Engineering quality | Low | P00 | P01 | Resolved |
-| GAP-057 | P00 Repomix was not complete and its checksum was not verified by the reviewer | Testing and regression | Low | P00 | P01 | Resolved |
+| GAP-057 | P00 Repomix was not complete and its checksum was not verified by the reviewer | Testing and regression | Low | P00 | Next review (was P01) | Open |
 | GAP-058 | Changing a card limit changed the debt of the card | Financial correctness | High | P02 | P02 | Resolved |
 | GAP-059 | Changing how an agent settles changed old balances | Financial correctness | High | P02 | P02 | Resolved |
 | GAP-060 | Opening balances could be changed in the normal forms | Financial correctness | High | P02 | P02 | Resolved |
@@ -121,7 +122,10 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 | GAP-099 | The reason for another price was lost on a quotation | Financial correctness | Low | P04 | P04 | Resolved |
 | GAP-100 | Two tests had December 2026 typed in | Engineering quality | Low | P04 | P04 | Resolved |
 | GAP-101 | Going back to the database before P04 loses data | Database and performance | High | P04 | P12 | Open |
-| GAP-102 | Approving payroll, leave and a service rule does not say which version was seen | Security and tenant isolation | Medium | P04 | P09 | Open |
+| GAP-102 | Approving payroll, leave and a service rule does not say which version was seen | Security and tenant isolation | Medium | P04 | When service rules are next authorized; payroll and leave P09 | Open |
+| GAP-103 | "Skip to the content" is printed over invoice lines | UI/UX | Low | P04 | P04.1 | Resolved |
+| GAP-104 | Small points of the look that are left | UI/UX | Low | P04.1 | P10 | Open |
+| GAP-105 | The web app loads as one file | Engineering quality | Low | P04.1 | P12 | Open |
 
 ## By category
 
@@ -130,14 +134,14 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 | Clean Architecture | 1 | 1 |
 | Database and performance | 4 | 4 |
 | Deployment readiness | 2 | 2 |
-| Engineering quality | 11 | 3 |
+| Engineering quality | 12 | 4 |
 | Financial correctness | 25 | 8 |
 | Functional parity | 14 | 7 |
 | Pending approvals | 7 | 6 |
 | Security | 1 | 0 |
 | Security and tenant isolation | 23 | 5 |
-| Testing and regression | 7 | 3 |
-| UI/UX | 7 | 4 |
+| Testing and regression | 7 | 4 |
+| UI/UX | 9 | 5 |
 
 ## Details
 
@@ -873,7 +877,7 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 - **Owner:** Development
 - **Target phase:** P02 to P10
 - **Status:** Open
-- **Closure evidence:** None yet. P04: the new screens have their texts in the language file: 607 texts there, 1,202 still inside older screens (P03: 363 and 1,255).
+- **Closure evidence:** None yet. P04: the new screens have their texts in the language file: 607 texts there, 1,202 still inside older screens (P03: 363 and 1,255). P04.1: 696 there, 1,203 inside screens. New labels are in the language file.
 - **Independent reviewer status:** P01 review, section 8: retain. P03 review: not named. Not independently reproduced.
 
 ### GAP-041: Arabic and right-to-left are not released
@@ -890,7 +894,7 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 - **Owner:** Customer owner and Product owner
 - **Target phase:** P10
 - **Status:** Deferred
-- **Closure evidence:** None yet.
+- **Closure evidence:** None yet. P04.1: the new screens were checked from right to left with the test language, on desktop and phone (`evidence/P04.1/screens/*-rtl-*`). There is still no Arabic text.
 - **Independent reviewer status:** P01 review, section 8: retain. Not independently reproduced.
 
 ### GAP-042: Staff could see profit figures of entries
@@ -994,7 +998,7 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 - **Owner:** Customer owner
 - **Target phase:** P04
 - **Status:** Deferred
-- **Closure evidence:** None yet.
+- **Closure evidence:** None yet. P04.1: the HTML of the project lead is the reference for shell and main screens; decisions are in `P04.1_SCREEN_MAP.md`. The customer has not seen it, and the old screens are still missing (ST-02).
 - **Independent reviewer status:** P01 review, section 7: ST-02 stays NOT_RUN. P02 review, section 12: retain; ST-02 is NOT_RUN. P03 review: not named. P04 review: ST-02 stays NOT_RUN (section 14). Not independently reproduced.
 
 ### GAP-048: Basic plan in the code differs from the README
@@ -1028,7 +1032,7 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 - **Owner:** Development
 - **Target phase:** P11
 - **Status:** Open
-- **Closure evidence:** None yet.
+- **Closure evidence:** None yet. P04.1: all 59 pages checked for contrast, names of controls and width in the browser; rows and menu work with the keyboard. Screen readers and real phones are not tried, so the gap stays open.
 - **Independent reviewer status:** Not named in the P01 review. Not independently reproduced.
 
 ### GAP-050: No automatic build and test on each push
@@ -1164,10 +1168,10 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 - **Provisional decision:** A new Repomix is made in P01.
 - **Proposed correction:** Include every tracked file and compare each one with the commit.
 - **Owner:** Development
-- **Target phase:** P01
-- **Status:** Resolved
-- **Closure evidence:** evidence/repomix-P01.xml has all 96 files; each was compared with the source. To check the file: Get-FileHash evidence\repomix-P01.xml and compare with P01_SUBMISSION.md. The same check is possible for evidence/repomix-P02.xml. The reviewer has not recalculated a checksum yet (Low, next review). Independent verification: PENDING. For P03: Get-FileHash evidence\repomix-P03.xml, compare with P03_SUBMISSION.md. For P04: evidence\repomix-P04.xml with P04_SUBMISSION.md, and evidence\repomix-P04-followup.xml with P03_REVIEW_RESPONSE.md. For the second follow-up: evidence\repomix-P04-followup2.xml with P03_FOLLOWUP_REVIEW_RESPONSE.md. For the P04 review: evidence\repomix-P04-review.xml with P04_REVIEW_RESPONSE.md.
-- **Independent reviewer status:** P01 review, section 10: "Improved coverage; independent checksum verification remains pending". P02 review, section 14: independent checksum verification, Low, next review. P03 review: full checksum verification, Low, next review (section 12). P03 follow-up review: header and structure inspected; full checksum and coverage verification pending, retain (section 8). P04 review: retain (section 12). Not independently reproduced.
+- **Target phase:** Next review (was P01)
+- **Status:** Open. Opened again in P04.1: the file is complete since P01, but nobody else has checked a checksum
+- **Closure evidence:** evidence/repomix-P01.xml has all 96 files; each was compared with the source. To check the file: Get-FileHash evidence\repomix-P01.xml and compare with P01_SUBMISSION.md. The same check is possible for evidence/repomix-P02.xml. The reviewer has not recalculated a checksum yet (Low, next review). Independent verification: PENDING. For P03: Get-FileHash evidence\repomix-P03.xml, compare with P03_SUBMISSION.md. For P04: evidence\repomix-P04.xml with P04_SUBMISSION.md, and evidence\repomix-P04-followup.xml with P03_REVIEW_RESPONSE.md. For the second follow-up: evidence\repomix-P04-followup2.xml with P03_FOLLOWUP_REVIEW_RESPONSE.md. For the P04 review: evidence\repomix-P04-review.xml with P04_REVIEW_RESPONSE.md. For P04.1: evidence\repomix-P04.1.xml with P04.1_SUBMISSION.md.
+- **Independent reviewer status:** P01 review, section 10: "Improved coverage; independent checksum verification remains pending". P02 review, section 14: independent checksum verification, Low, next review. P03 review: full checksum verification, Low, next review (section 12). P03 follow-up review: header and structure inspected; full checksum and coverage verification pending, retain (section 8). P04 review: retain (section 12). Final P04 review: reconcile the status, independent verification pending. Not independently reproduced.
 - **Source at P00:** P00 independent review. **Requirement:** Section 10
 
 ### GAP-058: Changing a card limit changed the debt of the card
@@ -1930,7 +1934,58 @@ Still open or deferred: 0 Critical, 11 High, 23 Medium, 9 Low. These numbers are
 - **Provisional decision:** Not changed now: these screens are outside the bounded correction that was asked for. The owner or manager looks again after approving.
 - **Proposed correction:** Give these three the same mandatory version as the entries, with the same tests.
 - **Owner:** Development
-- **Target phase:** P09
+- **Target phase:** Service rules: when that workflow is next authorized, not later than P09. Payroll and leave: P09
+- **Status:** Open
+- **Closure evidence:** None yet. P04.1 may not change the backend.
+- **Independent reviewer status:** Found by us after the P04 review. Final P04 review: correct the service rule part when that workflow is next authorized. Not independently reproduced.
+
+### GAP-103: "Skip to the content" is printed over invoice lines
+
+- **Originating phase:** P04
+- **Category:** UI/UX
+- **Description:** The hidden link for keyboard users was printed at the top of every page of a printed invoice. On page 2 and 3 it lay over a line.
+- **Evidence:** `evidence/P04.1/more_screens/invoice-60-lines-before.pdf`, pages 2 and 3
+- **Commit:** Found on 20d47a04f9c8fe902dd25f550add5086d6388e77. Corrected in Git tree 3069f777e8538d72046d1fc377b320f7fec6818a
+- **Severity:** Low
+- **Business and technical impact:** A customer could get a printed invoice with a line that is hard to read.
+- **Provisional decision:** Corrected in P04.1, because it is only presentation.
+- **Proposed correction:** The link is not printed.
+- **Owner:** Development
+- **Target phase:** P04.1
+- **Status:** Resolved
+- **Closure evidence:** `invoice-60-lines-after.pdf` in the same folder; check "print" in `ui_check_p041.cjs`. Independent verification: PENDING.
+- **Independent reviewer status:** Found by us in P04.1. Not reviewed yet.
+
+### GAP-104: Small points of the look that are left
+
+- **Originating phase:** P04.1
+- **Category:** UI/UX
+- **Description:** Ten questions in secondary screens still use the window of the browser. The card "Cash & bank total" is green when the total is below zero; the amount itself is right. Lists can't be sorted by clicking a column.
+- **Evidence:** `window.confirm` and `prompt` in `web/src/pages`; `evidence/P04.1/screens/cash-books-desktop-after.png`
+- **Commit:** Git tree 3069f777e8538d72046d1fc377b320f7fec6818a
+- **Severity:** Low
+- **Business and technical impact:** Looks less even. No wrong figure and no lost function.
+- **Provisional decision:** Left as in P04: the questions belong to actions whose workflow is not part of this phase.
+- **Proposed correction:** Use the own dialog when the workflow of each screen is authorized. Sorting needs the server.
+- **Owner:** Development
+- **Target phase:** P10
 - **Status:** Open
 - **Closure evidence:** None yet.
-- **Independent reviewer status:** Found by us after the P04 review. Not reviewed yet.
+- **Independent reviewer status:** Found by us in P04.1. Not reviewed yet.
+
+### GAP-105: The web app loads as one file
+
+- **Originating phase:** P04.1
+- **Category:** Engineering quality
+- **Description:** The script file is 515 kB (150 kB compressed), 499 kB before. The build tool gives a notice above 500 kB.
+- **Evidence:** `evidence/P04.1/logs/web_build_final.txt`
+- **Commit:** Git tree 3069f777e8538d72046d1fc377b320f7fec6818a
+- **Severity:** Low
+- **Business and technical impact:** The first start on a slow phone connection takes longer. Not measured.
+- **Provisional decision:** Nothing is changed now.
+- **Proposed correction:** Load the pages in parts, and measure on a real phone.
+- **Owner:** Development
+- **Target phase:** P12
+- **Status:** Open
+- **Closure evidence:** None yet.
+- **Independent reviewer status:** Found by us in P04.1. Not reviewed yet.

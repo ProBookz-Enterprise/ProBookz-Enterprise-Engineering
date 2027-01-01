@@ -1,0 +1,44 @@
+PASS [states] trial ended: banner shown, New is not offered 
+PASS [approved] owner: cannot edit an entry with final approval (P04: locked for everybody), sees the profit -> {"finalEdit":0,"waitingEdit":1,"profit":1,"bad":[]}
+PASS [search] finds customer, invoice, work item and company of this business only -> ["Alpha Trading LLC · 0500000001Customer","INV-00001 · Alpha Trading LLCInvoice","Visa typing · Alpha-APP-1Work item","Alpha Client CompanyCompany"]
+PASS [layout] en: phone menu opens and closes with Escape 
+PASS [keyboard] arrow keys and Enter open a result -> "#/invoices/ba2fe028-9501-422a-94e1-88e85847baf0"
+PASS [switch] after switching business the dashboard shows the new business only -> {"oldFigureStillShown":false,"newFigureShown":true}
+PASS [approved] manager: cannot edit an entry with final approval (P04: locked for everybody), sees the profit -> {"finalEdit":0,"waitingEdit":1,"profit":1,"bad":[]}
+PASS [search] text of another business gives a truthful empty answer -> "CloseNothing found for “beta”."
+PASS [keyboard] Escape closes search 
+PASS [roles] platform admin without a business sees only the platform page -> []
+PASS [keyboard] first Tab stop is the skip link 
+PASS [keyboard] skip link moves to the content 
+PASS [keyboard] every shell and dashboard control has a name -> []
+PASS [approved] staff: cannot edit an entry with final approval (P04: locked for everybody), does not see the profit -> {"finalEdit":0,"waitingEdit":1,"profit":0,"bad":[]}
+PASS [states] dashboard failure shows an error and no figures 
+PASS [approved] staff: Quick entry shows no profit 
+PASS [states] server not reachable: says so instead of showing the sign-in page 
+PASS [states] Try again continues without a new sign-in 
+PASS [roles] accountant: every one of 37 menu pages opens, no refused or failed request -> []
+PASS [roles] accountant: typing /team shows a clear message and asks the server nothing -> []
+PASS [roles] owner: every one of 48 menu pages opens, no refused or failed request -> []
+PASS [switch] two tabs in two businesses: a save after a token refresh goes to the business shown in that tab -> {"shownBusiness":"1","otherBusiness":"0"}
+PASS [access] removed while working: the app asks for another business 
+PASS [new] accountant: every New item opens (9) -> []
+PASS [locale] long: amounts are identical to English 
+PASS [new] owner: every New item opens (9) -> []
+PASS [layout] rtl: phone menu opens and closes with Escape 
+PASS [roles] staff: every one of 28 menu pages opens, no refused or failed request -> []
+PASS [locale] rtl: amounts are identical to English 
+PASS [locale] rtl: menu is on the right 
+PASS [layout] shell and dashboard fit 390, 768 and 1366 px in all three test languages -> []
+PASS [layout] no cut-off menu, button or label text -> []
+PASS [roles] staff: typing /vat shows a clear message and asks the server nothing -> []
+PASS [new] staff: every New item opens (9) -> []
+PASS [roles] manager: every one of 43 menu pages opens, no refused or failed request -> []
+PASS [roles] manager: typing /audit shows a clear message and asks the server nothing -> []
+PASS [roles] pro: every one of 10 menu pages opens, no refused or failed request -> []
+PASS [new] manager: every New item opens (9) -> []
+PASS [roles] pro: typing /customers shows a clear message and asks the server nothing -> []
+PASS [new] pro: every New item opens (1) -> []
+PASS [roles] cfo: every one of 47 menu pages opens, no refused or failed request -> []
+PASS [roles] cfo: typing /lists/owners shows a clear message and asks the server nothing -> []
+PASS [new] cfo: every New item opens (9) -> []
+43 passed, 0 failed

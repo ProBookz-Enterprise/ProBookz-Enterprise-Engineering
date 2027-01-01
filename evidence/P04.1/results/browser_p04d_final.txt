@@ -1,0 +1,16 @@
+PASS [half finished rows] eight untouched rows with today's date are blank 
+PASS [half finished rows] a row with only a customer, a date or an unticked VAT box stops the save -> "3 rows need a look. Nothing was saved."
+PASS [half finished rows] each of them says what is missing -> ["Enter the service or an amount.","Choose the customer. Enter the service or an amount.","Choose the customer. Enter the service or an amount."]
+PASS [half finished rows] saving the good one keeps the three here -> "1 row saved (BAT-00001). 3 still here: correct and save again."
+PASS [half finished rows] from a file: no date, only a date and only VAT are problems, and nothing is saved -> {"rows":4,"f":"3 rows need a look. Nothing was saved.","says":["Enter the date.","Choose the customer. Enter the service or an amount.","Enter the date. Choose the customer. Enter the service or an amount."]}
+PASS [half finished rows] the saved batch counts 4 rows sent and 1 saved -> [4,1]
+PASS [half finished rows] no unexpected errors in the browser 
+PASS [decisions] a second person with an old page does not give the final approval by mistake -> "Someone else changed this record. Reload and try again."
+PASS [decisions] reject and restore work from the screen 
+PASS [decisions] delete works from the screen 
+PASS [decisions] cancelling an invoice works from the screen -> "void"
+PASS [decisions] an adjustment is approved and rejected from the screen -> ["approved","rejected"]
+PASS [decisions] every decision was sent with a version -> ["approve true","approve true","review true","restore true","8be9d3ef true","void true","approve true","reject true"]
+PASS [decisions] no unexpected errors in the browser 
+PASS [decisions] no unexpected errors in the browser 
+15 of 15 passed

@@ -1,0 +1,31 @@
+PASS [save once] three fast clicks on Convert make one invoice and show no error -> 1
+PASS [save once] answer lost, person presses Save again: one payment -> {"first":"Can't reach the server. Check your internet connection and try again.","second":"Payment saved.","payments":1}
+PASS [save once] the same payment again on purpose is a new one 
+PASS [save once] no other errors -> []
+PASS [two people] saving an old page is refused with a clear message -> "Someone else changed this record. Reload and try again."
+PASS [two people] approving figures that changed is refused, then the page shows the new ones -> "Someone else changed this record. Reload and try again."
+PASS [two people] after that the approval works 
+PASS [two people] no other errors -> []
+PASS [documents] the issued invoice keeps the customer's name 
+PASS [documents] the edit form shows the invoice's own VAT rate 
+PASS [documents] a line can be added to a saved invoice (GAP-011), 5% stays -> [167.5,5]
+PASS [documents] a new invoice uses today's rate 
+PASS [documents] no errors -> []
+PASS [money] P&L says how much commission is on unfinished work -> "Staff / PRO commission20.0020.00 of it on work not yet doneExpenses0.00Net profit-"
+PASS [money] a discount above the charge with VAT is refused and says why -> "1 row needs a look. Nothing was saved."
+PASS [money] the typed row is still there 
+PASS [money] no other errors -> []
+PASS [review] the settings page has no switch for the rules any more 
+PASS [review] switching on asks who confirmed the rules 
+PASS [review] the rules are on and the page says so -> "Automatic rules are on."
+PASS [review] invoice form: price 100 and discount 10 come from the rule -> ["100","10"]
+PASS [review] staff can't save another price, and the message says why -> "Typing: The rule says service charge 100.00, not 130.00. Ask the owner, a manager or the CFO if this job is different."
+PASS [review] with the price of the rule it is saved -> "Total94.50Paid0.00Balance due94.50Thank you for your business."
+PASS [review] quick entry: staff can't type over the price of the rule 
+PASS [review] a manager saves another price with a reason -> "Total126.00Paid0.00Balance due126.00Thank you for your business."
+PASS [review] manager: no failed request -> []
+PASS [review] the history warns before the day comes 
+PASS [review] the change did not start, and the page says why 
+PASS [review] the owner approves it over the present value -> 6
+PASS [review] owner: no failed request -> []
+30 of 30 passed

@@ -1,0 +1,2 @@
+﻿git diff --name-only 20d47a04f9c8fe902dd25f550add5086d6388e77 ef46cccebd05f9cc45ac3593d513881bd96a5b9d -- api/ web/package.json web/package-lock.json web/index.html web/vite.config.ts web/tsconfig.json web/src/api.ts web/src/lib.tsx web/src/i18n.ts web/src/ask.tsx web/src/files.tsx .gitignore
+Result: unchanged

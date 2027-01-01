@@ -1,0 +1,131 @@
+{
+ "P5 bulk-entry": {
+  "before_reject": {
+   "customer_due": 1094.5,
+   "book_outflow": 1000.0,
+   "agent_payable": 0.0,
+   "agent_receivable": 25.0,
+   "profit": 115.0,
+   "output_vat": 4.5,
+   "taxable": 90.0,
+   "referral": 20.0,
+   "receivables": 1094.5,
+   "today_sales": 1094.5
+  },
+  "after_reject": {
+   "customer_due": 0.0,
+   "book_outflow": 0.0,
+   "agent_payable": 0.0,
+   "agent_receivable": 0.0,
+   "profit": 0,
+   "output_vat": 0,
+   "taxable": 0,
+   "referral": 0,
+   "receivables": 0,
+   "today_sales": 0
+  }
+ },
+ "P5 invoice line": {
+  "before_reject": {
+   "customer_due": 1094.5,
+   "book_outflow": 1000.0,
+   "agent_payable": 0.0,
+   "agent_receivable": 25.0,
+   "profit": 115.0,
+   "output_vat": 4.5,
+   "taxable": 90.0,
+   "referral": 20.0,
+   "receivables": 1094.5,
+   "today_sales": 1094.5
+  },
+  "after_reject": {
+   "customer_due": 0.0,
+   "book_outflow": 0.0,
+   "agent_payable": 0.0,
+   "agent_receivable": 0.0,
+   "profit": 0,
+   "output_vat": 0,
+   "taxable": 0,
+   "referral": 0,
+   "receivables": 0,
+   "today_sales": 0
+  }
+ },
+ "P7": {
+  "work pending": {
+   "fixed": 20.0,
+   "percent": 0,
+   "profit": 0,
+   "referral": 20.0,
+   "net": -20.0
+  },
+  "work completed": {
+   "fixed": 20.0,
+   "percent": 10,
+   "profit": 100.0,
+   "referral": 30.0,
+   "net": 70.0
+  },
+  "rejected": {
+   "fixed": 0,
+   "percent": 0,
+   "profit": 0,
+   "referral": 0,
+   "net": 0
+  }
+ },
+ "Negative tax": {
+  "bulk-entry service 50 discount 100": {
+   "http": 400,
+   "reply": {
+    "error": "Row 1: VAT would be negative, because the discount is more than the service charge. The rule for this case is not decided yet, so it can't be saved with VAT."
+   }
+  },
+  "quick-entry service 50 discount 100": {
+   "http": 400,
+   "reply": {
+    "error": "A discount can't be more than the service charge."
+   }
+  },
+  "invoice service 50 discount 100": {
+   "http": 400,
+   "reply": {
+    "error": "A discount can't be more than the service charge."
+   }
+  },
+  "bulk-entry service 0 discount 40": {
+   "http": 400,
+   "reply": {
+    "error": "Row 1: VAT would be negative, because the discount is more than the service charge. The rule for this case is not decided yet, so it can't be saved with VAT."
+   }
+  },
+  "quick-entry service 0 discount 40": {
+   "http": 400,
+   "reply": {
+    "error": "A discount can't be more than the service charge."
+   }
+  },
+  "invoice service 0 discount 40": {
+   "http": 400,
+   "reply": {
+    "error": "A discount can't be more than the service charge."
+   }
+  },
+  "VAT report: normal 100 sale plus the negative row": {
+   "output": 5.0,
+   "taxable": 100.0,
+   "net": 5.0,
+   "rows_listed": 1
+  }
+ },
+ "T10 settled": {
+  "customer_due": 0.0,
+  "book_outflow": -115.0,
+  "agent_payable": 0.0,
+  "agent_receivable": 0.0,
+  "profit": 115.0,
+  "output_vat": 0.0,
+  "taxable": 0,
+  "business_cash": 115.0
+ }
+}

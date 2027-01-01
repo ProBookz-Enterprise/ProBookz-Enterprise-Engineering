@@ -1,0 +1,36 @@
+ README.md                   |   8 ++
+ docs/ARCHITECTURE.md        |   3 +-
+ web/src/App.tsx             |  69 ++++++-----
+ web/src/Palette.tsx         |   8 +-
+ web/src/icons.tsx           |  20 ++++
+ web/src/locales/en.ts       |  33 ++++-
+ web/src/nav.ts              | 165 +++++++++++++------------
+ web/src/pages/Admin.tsx     |   4 +-
+ web/src/pages/Bulk.tsx      |  16 ++-
+ web/src/pages/Dashboard.tsx |  47 ++++----
+ web/src/pages/DataPool.tsx  |   7 +-
+ web/src/pages/Hr.tsx        |   3 +-
+ web/src/pages/Money.tsx     |  11 +-
+ web/src/pages/Reports.tsx   |  22 ++--
+ web/src/pages/Sales.tsx     | 120 +++++++++++--------
+ web/src/styles.css          | 286 ++++++++++++++++++++++++++------------------
+ web/src/ui.tsx              |  45 +++++--
+ 17 files changed, 536 insertions(+), 331 deletions(-)
+
+:100644 100644 8b3f8981e67872f9086485cc4ac82f1e9e54f680 2030118b864236d555f0bfcd45f269e07e02ce4b M	README.md
+:100644 100644 58b2aabfede50b7e10b87c06c066c7aef8912b8a bf02a4d90bcf70f0dd1123f9561eb40fb4781dad M	docs/ARCHITECTURE.md
+:100644 100644 35958328b74ecacd886aa4cdd61fcb1b9e582701 9d436a01f12d14229df6f13975d867e2bc6a4eb3 M	web/src/App.tsx
+:100644 100644 52df5892eea1eb12838f52ba961853c72f3c8f94 a8ee5c8fd0a4b981def4266addc11dced1e974aa M	web/src/Palette.tsx
+:000000 100644 0000000000000000000000000000000000000000 ae3fb48a642e539a6ae95d88ddbe03be695b251f A	web/src/icons.tsx
+:100644 100644 4c99966db49eea044d93fa77275675dc8d013b0c 369b0975e96454e6e051471287fb147f2dc501e2 M	web/src/locales/en.ts
+:100644 100644 0f10cada33a67d919a20b59b6a48f3ce1b4c63e1 9161a5870aa90e74dc418af1b5cacf45db47a5a8 M	web/src/nav.ts
+:100644 100644 366e0bd9aef5807e02fde8b3533baa59400abbd0 f8b0337a6b395a7dcb519716d9d34a23a01ac140 M	web/src/pages/Admin.tsx
+:100644 100644 f94243bb0b66324ae7137084d32e44b8afc3dab9 f7c18fa1e1f137621c520461a640d4bd6596e61c M	web/src/pages/Bulk.tsx
+:100644 100644 c980d470d6c9ad5bb89b1e0c3056b7bb738c8f1a b6eb1e88e0a40c7793336d5c923cd598daa879e4 M	web/src/pages/Dashboard.tsx
+:100644 100644 39d12b25b5f496adaac0bfb5e37bf81d979bcca8 3de4039f4eb75a3a064837b735bb79922d09c8d7 M	web/src/pages/DataPool.tsx
+:100644 100644 083ff67f23b6ada88615f16d7a2cce6bd23f579d 601db5c817382110e069a00a6252d0e69bdd9b01 M	web/src/pages/Hr.tsx
+:100644 100644 897a0f3022ec5195962ac156b629ee31117cd5f5 d943a92f094097f8b4be18d2882b555d050ebbf7 M	web/src/pages/Money.tsx
+:100644 100644 97dfcbb0562dc3b7d37dae02a86ca5d6fa01ec44 2b86e82d1c559419e618abd474aaa16ca3431fe6 M	web/src/pages/Reports.tsx
+:100644 100644 2b876e37d3e0910b4c27e685f7aec80a72f65525 46e9228da876f0b0ef2e1353a66454973c153cec M	web/src/pages/Sales.tsx
+:100644 100644 da9eac8771a6dd6a567d8f33e1bb67339ee1860b c42be6a857fe67150b2c5271f2d681476d19f7e7 M	web/src/styles.css
+:100644 100644 08f419debc839fbc9292a3c8a3e6366976912da1 07747b7cffc0e9cae4e6912288b7a4146e6f6fb9 M	web/src/ui.tsx

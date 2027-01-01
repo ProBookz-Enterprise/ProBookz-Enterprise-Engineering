@@ -1,0 +1,46 @@
+# P04.1 COMPLETION — Enterprise UI/UX Alignment
+
+Status: Submitted for independent review
+Recommended outcome: PASS WITH ACCEPTED LIMITATIONS
+
+## Repositories and exact revisions
+- Application URL: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Business-Management
+- P04 starting SHA: 20d47a04f9c8fe902dd25f550add5086d6388e77
+- Final tested SHA: <PASTE APP SHA>
+- Engineering URL and evidence SHA: https://github.com/ProBookz-Enterprise/ProBookz-Enterprise-Engineering , <PASTE ENGINEERING SHA>
+- Approved instruction revision: FDE documentation v1.1.1, P04.1 phase post, feeder v1.0.0
+- Input and Repomix hashes:
+  HTML reference 404f9257b67b8b0e5796bfc3d910be2f46bb7d3878765aeb12873ee97a506324
+  Feeder 092262ad609301397ec10a91eb402ac0640ea310c8cd11b97f0d1ac604dc7acb
+  P04 Repomix a0344e7b2c8fd85cc7b46ade4c7ee4936d504411f369a3dfc7b0dcc430d0f32b
+  P04.1 Repomix (evidence/repomix-P04.1.xml, 133 files) e58459e017c106522d0d5078ec561faeaaf526cf8642a6b14ad6fdb9941d3310
+
+## Work packages
+| Work | Delivered behavior | Evidence | Status |
+|---|---|---|---|
+| W01 | Inventory of 48 menu entries and 6 roles, Adopt / Adapt / Defer decisions, P04 baseline | P04.1_SCREEN_MAP.md | Done |
+| W02 | Eight-group menu, real role and business at the top, path and title on each page, phone menu | evidence/P04.1/screens | Done |
+| W03 | Dashboard, customers, quotations, invoices, quick entry, bulk entry, work items, data pool | evidence/P04.1/results/journeys.json | Done |
+| W04 | Shared tables, filters, forms, messages, print and right-to-left on all screens | P04.1_VALIDATION.md, section 5 | Done, Arabic text not available |
+| W05 | Backend unchanged, same results in both versions | P04.1_CHANGE_BOUNDARY.md | Done |
+
+## Preservation evidence
+- Changed-file manifest and protected-path diff: 17 files, all in web/src except README and ARCHITECTURE. Nothing under api/, no package changed. P04.1_CHANGE_BOUNDARY.md
+- Build/typecheck/localization checks: passed, 0 warnings in the backend
+- Backend regression results (baseline/final, total/pass/fail/skip): 284/284/0/0 and 284/284/0/0
+- Existing browser regression and new P04.1 journeys: 243 of 243 before and after; 88 of 88 new checks
+- Finance/workbook parity: workbook 43 of 43, finance 32 match and 3 refused as expected; result files identical before and after. Finance has not signed them
+- API/state/audit and role/tenant comparisons: same requests, answers, entries, balances and audit lines; 57 addresses for 6 roles answer as in P04
+- English/Arabic, RTL, desktop/mobile screenshots: 134 pictures, English and right-to-left test language. Arabic NOT RUN: the app has no Arabic text (PB-Q49)
+- Screens deferred and why: P04.1_SCREEN_MAP.md, section 2
+
+## Open gaps and customer decisions
+- Register links: GAP_REGISTER.md, CUSTOMER_REGISTER.md (engineering repository)
+- Critical/high items: 0 Critical, 11 High open, all from earlier phases
+- Accepted limitations carried forward: all of P04, including ST-02, ST-03 and ST-04
+- Items awaiting independent verification or customer confirmation: checksum of the Repomix (GAP-057), languages (PB-Q49), places in the menu (A59), finance signature (GAP-085), publication permission (GAP-051)
+
+## Review request
+Review exact tested source, previous-to-final diff, Repomix,
+visual alignment and preservation evidence. Confirm the P04.1
+disposition and applicable P05 continuation.
